@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>Feature Selection Methods | Deniz Dogu</title><meta charset="utf-8"/><link rel="preload" href="../../index-29320cad.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&amp;family=Manrope:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Deniz Dogu"/><meta property="og:title" content="Feature Selection Methods | Deniz Dogu"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Feature Selection Methods | Deniz Dogu"/><meta name="twitter:description" content="Feature selection keeps the useful input variables and drops the rest."/><meta property="og:description" content="Feature selection keeps the useful input variables and drops the rest."/><meta property="og:image:alt" content="Feature selection keeps the useful input variables and drops the rest."/><meta property="twitter:domain" content="denizdogu.me"/><meta property="og:url" content="https://denizdogu.me/machine-learning/foundations/feature-selection-methods"/><meta property="twitter:url" content="https://denizdogu.me/machine-learning/foundations/feature-selection-methods"/><link rel="canonical" href="https://denizdogu.me/machine-learning/foundations/feature-selection-methods"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Feature selection keeps the useful input variables and drops the rest."/><meta name="generator" content="Quartz"/><link href="../../index-29320cad.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7f220492.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-5355ef26.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-3211082a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree%3Awght%40500%3B600%3B700&amp;family=Manrope%3Aital%2Cwght%400%2C400%3B0%2C500%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C500%3B1%2C600%3B1%2C700&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://denizdogu.me/machine-learning/foundations/feature-selection-methods-og-image.webp"/><meta property="og:image:url" content="https://denizdogu.me/machine-learning/foundations/feature-selection-methods-og-image.webp"/><meta name="twitter:image" content="https://denizdogu.me/machine-learning/foundations/feature-selection-methods-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="machine-learning/foundations/feature-selection-methods" data-basepath><div id="quartz-root" class="page" data-frame="harbor"><div id="quartz-body"><div class="harbor-topbar"><div class="harbor-topbar-inner"><a class="harbor-brand" href="../..">Deniz Dogu</a><nav class="harbor-nav" aria-label="Primary"><a href="../../">Home</a><a href="../../experience">Experience</a><a href="../../portfolio/">Portfolio</a><a href="../../toc">Knowledge Base</a></nav><div class="harbor-actions"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div></div><div class="left sidebar"><div class="mobile-only"><div class="spacer"></div></div><div class="explorer nav-files-container" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-154" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-154" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../machine-learning/">Machine Learning</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../machine-learning/foundations/">Foundations</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Feature Selection Methods</a></div></nav><h1 class="article-title">Feature Selection Methods</h1><p show-comma="true" class="content-meta"><time datetime="2026-11-21T20:27:10.000Z">Nov 21, 2026</time><span>10 min read</span></p><ul class="tags"><li><a href="../../tags/machine-learning" class="internal tag-link">machine-learning</a></li><li><a href="../../tags/feature-selection" class="internal tag-link">feature-selection</a></li><li><a href="../../tags/statistics" class="internal tag-link">statistics</a></li><li><a href="../../tags/preprocessing" class="internal tag-link">preprocessing</a></li><li><a href="../../tags/auto-captured" class="internal tag-link">auto-captured</a></li></ul></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><p><strong>Feature selection</strong> keeps the useful input variables and drops the rest. It reduces overfitting, speeds up training, cuts storage and measurement cost, and makes models easier to interpret. It differs from dimensionality reduction (such as PCA), which builds new features instead of keeping a subset of the originals.</p>
+<h2 id="why-not-use-all-features">Why Not Use All Features?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-not-use-all-features" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>A natural question is why not hand every feature to the model and let it decide. Four reasons:</p>
+<ul>
+<li><strong>Overfitting:</strong> with more features than samples (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>), a model can fit the training data perfectly by also fitting the noise. Training scores look excellent while test scores collapse.</li>
+<li><strong>Occam’s razor:</strong> simpler models with fewer inputs are easier to explain and trust.</li>
+<li><strong>Garbage in, garbage out:</strong> non-informative features distract the learning process and degrade the output.</li>
+<li><strong>Cost:</strong> every extra feature adds training time, memory, and often a real-world cost to measure or collect it.</li>
+</ul>
+<h2 id="three-families">Three Families<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#three-families" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Family</th><th>How it works</th><th>Strengths</th><th>Weaknesses</th><th>Examples</th></tr></thead><tbody><tr><td><strong>Filter</strong></td><td>Score each feature with a statistic, independent of any model</td><td>fast, scalable, model-independent</td><td>ignores interactions between features</td><td>variance, correlation, chi-square, mutual information</td></tr><tr><td><strong>Wrapper</strong></td><td>Search subsets by training a model on each candidate</td><td>captures interactions, often the most accurate</td><td>expensive; overfits unless cross-validated</td><td>forward selection, backward elimination, RFE</td></tr><tr><td><strong>Embedded</strong></td><td>Selection happens during training</td><td>efficient, built into model fitting</td><td>tied to one model and its tuning</td><td>Lasso (L1), decision trees, random forest importance</td></tr></tbody></table></div>
+<p>Filter methods scale to large data, but most score features one at a time, so they miss interactions between features. Wrapper methods are covered in their own section below; for ranking features by how much a trained model relies on them, see <a href="../../machine-learning/foundations/feature-importance-methods" class="internal internal-link alias" data-slug="machine-learning/foundations/feature-importance-methods">Feature Importance Methods</a>.</p>
+<h2 id="summary">Summary<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#summary" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Method</th><th>Question it asks</th><th>Feature type</th><th>Target type</th></tr></thead><tbody><tr><td><strong>Variance</strong></td><td>Does the feature vary at all?</td><td>numeric</td><td>none (unsupervised)</td></tr><tr><td><strong>Correlation</strong></td><td>Is it linearly related to the target, or to another feature?</td><td>numeric</td><td>numeric or binary</td></tr><tr><td><strong>Chi-square</strong></td><td>Are the feature and the class independent?</td><td>non-negative or categorical</td><td>categorical</td></tr><tr><td><strong>Mutual information</strong></td><td>How much does the feature reduce uncertainty about the target?</td><td>any</td><td>any</td></tr></tbody></table></div>
+<h2 id="variance-method">Variance Method<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#variance-method" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Drop features whose variance is below a threshold. A constant feature has variance 0 and cannot separate anything.</p>
+<ul>
+<li><strong>Unsupervised:</strong> it ignores the target, which makes it a cheap first cleanup for constant columns and near-constant flags (for example a column that is 99.9% zeros).</li>
+<li><strong>Scale matters:</strong> variance depends on units, so a feature measured in thousands always outscores one measured in fractions. Compare variances only after min-max scaling (see <a href="../../machine-learning/foundations/scaling-techniques" class="internal internal-link alias" data-slug="machine-learning/foundations/scaling-techniques">Scaling Techniques</a>), or on binary features, where the variance is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mclose">)</span></span></span></span>.</li>
+<li><strong>Tool:</strong> <code>sklearn.feature_selection.VarianceThreshold</code>.</li>
+</ul>
+<h2 id="correlation">Correlation<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#correlation" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><strong>Feature vs. target:</strong> keep features with a high absolute correlation (Pearson for linear, Spearman for monotonic relations). See <a href="../../data-science/statistics/correlation-coefficients" class="internal internal-link alias" data-slug="data-science/statistics/correlation-coefficients">Correlation Coefficients</a>.</li>
+<li><strong>Feature vs. feature:</strong> if two features correlate above about 0.9, they carry the same information. Drop one to reduce multicollinearity.</li>
+<li><strong>Limit:</strong> it detects only linear or monotonic relations. A feature with <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4831em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> can still be strongly related to the target (see the figure below).</li>
+</ul>
+<h2 id="chi-square-test">Chi-Square Test<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#chi-square-test" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Tests whether a feature and a categorical target are independent, using the contingency table of counts:</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">χ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.4539em;vertical-align:-0.345em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1089em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">O</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="mclose mtight"><span class="mclose mtight">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-2.931em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span></span></span></span> is the observed count in a cell and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> the count expected if feature and class were independent. A large <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">χ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> (small p-value) means dependence, so the feature is kept.</p>
+<ul>
+<li><strong>Requirements:</strong> non-negative features (counts, frequencies, or min-max scaled values) and a categorical target. Numeric features are often binned first.</li>
+<li><strong>Typical use:</strong> text classification, ranking words by how strongly they depend on the class.</li>
+<li><strong>Limit:</strong> unreliable when expected cell counts are very small (below about 5).</li>
+<li><strong>Tool:</strong> <code>sklearn.feature_selection.chi2</code>.</li>
+</ul>
+<h2 id="mutual-information">Mutual Information<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#mutual-information" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mpunct">;</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.53em;vertical-align:-0.52em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0017em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">x</span><span class="mclose mtight">)</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mathnormal mtight">p</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span><span class="mclose mtight">)</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">x</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.52em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></p>
+<p>It measures how far the joint distribution is from independence. It is zero if and only if <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span> and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span> are independent, and it grows with <strong>any</strong> kind of dependence, including nonlinear.</p>
+<ul>
+<li><strong>Flexible:</strong> works for numeric and categorical features, for classification and regression targets.</li>
+<li><strong>Limit:</strong> for continuous features it is estimated (nearest-neighbor methods), so it is noisier and slower than correlation. It does not give the direction of a relation.</li>
+<li><strong>Tools:</strong> <code>mutual_info_classif</code>, <code>mutual_info_regression</code>.</li>
+</ul>
+<h2 id="correlation-vs-mutual-information">Correlation vs. Mutual Information<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#correlation-vs-mutual-information" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><img src="../../assets/correlation-vs-mutual-information.png" alt width="auto" height="auto"/></p>
+<p>Correlation catches the linear case and misses the quadratic one entirely (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.06</span></span></span></span> although <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> is almost determined by <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>). Mutual information is high for both and near zero for pure noise. Use it when nonlinear relations are plausible. The MI values here are in nats, from scikit-learn’s estimator on 400 synthetic points.</p>
+<h2 id="example-breast-cancer-dataset">Example: Breast Cancer Dataset<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#example-breast-cancer-dataset" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>569 samples, 30 numeric features, benign vs. malignant, computed with scikit-learn:</p>
+<ul>
+<li><strong>Variance:</strong> raw variances range from 0.00001 (<code>smoothness error</code>) to 324,167 (<code>worst area</code>), purely a scale artifact. After min-max scaling the smallest variance is about 0.006, so no feature is constant.</li>
+<li><strong>Correlation with the target:</strong> the top feature is <code>worst concave points</code> at <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">∣</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.79</span></span></span></span>. Among features, <code>mean radius</code> and <code>mean perimeter</code> correlate at 0.998, so one of them is redundant.</li>
+<li><strong>Chi-square (after scaling):</strong> the top feature is <code>mean concave points</code> (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">χ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">52</span></span></span></span>).</li>
+<li><strong>Mutual information:</strong> the top three are <code>worst perimeter</code>, <code>worst area</code> and <code>worst radius</code> (about 0.45 to 0.47). The lowest are near zero: <code>mean fractal dimension</code> (0.01) and <code>texture error</code> (0.001).</li>
+</ul>
+<p>The methods agree on which features are strong but rank them differently, so compare rankings instead of trusting one score.</p>
+<h2 id="wrapper-methods">Wrapper Methods<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#wrapper-methods" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Wrappers search over feature subsets by training a model on each candidate. All of them are <strong>greedy</strong> (a decision is never reconsidered), <strong>costly</strong> (many model fits), and must run <strong>inside cross-validation</strong> to avoid leakage.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Method</th><th>Start</th><th>Step</th><th>Stops when</th></tr></thead><tbody><tr><td><strong>Forward selection</strong></td><td>no features</td><td>add the feature that most improves the criterion (CV score, AIC, p-value)</td><td>no addition helps, or <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> features reached</td></tr><tr><td><strong>Backward elimination</strong></td><td>all features</td><td>remove the weakest feature by a statistical criterion (highest p-value, best AIC/BIC/CV score)</td><td>all remaining features are significant, or no removal helps</td></tr><tr><td><strong>Recursive feature elimination (RFE)</strong></td><td>all features</td><td>remove the feature(s) with the smallest model importance (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">∣</span><span class="mord text"><span class="mord">coef</span></span><span class="mclose">∣</span></span></span></span> or <code>feature_importances_</code>)</td><td>a preset number of features remains (RFECV picks it by CV)</td></tr></tbody></table></div>
+<p><strong>RFE vs. backward elimination.</strong> Both shrink the set one step at a time, and on a linear model they behave almost the same. The difference is the removal rule: backward elimination uses a statistical test, while RFE uses whatever importance the model exposes, so it works with linear models, SVMs and trees. RFE also returns a full ranking and can drop several features per step (<code>step</code> parameter). Because it ranks by coefficient size, <strong>standardize features before RFE</strong>.</p>
+<p><strong>Classic backward example:</strong> fit OLS, drop the feature with p = 0.82, refit, and repeat until every p &lt; 0.05. Selecting by p-value makes the final model’s p-values look better than they really are, so validate on held-out data.</p>
+<p><strong>Forward vs. backward.</strong> Backward elimination sees all features together from the start, so it handles features that matter only in combination better than forward selection. It needs more samples than features, though.</p>
+<h2 id="embedded-methods">Embedded Methods<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#embedded-methods" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>The model selects features as a side effect of training.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Method</th><th>How it selects</th><th>Strengths</th><th>Weaknesses</th></tr></thead><tbody><tr><td><strong>Lasso (L1)</strong></td><td>the penalty <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1858em;vertical-align:-0.4358em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.162em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mopen">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">∣</span></span></span></span> drives some weights to exactly zero</td><td>automatic, fast, good for high-dimensional sparse data (text, genomics)</td><td>drops one of a group of correlated features arbitrarily; result depends on <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span></td></tr><tr><td><strong>Decision tree</strong></td><td>features that split the data well earn high impurity-reduction scores</td><td>nonlinear, no scaling needed</td><td>single trees overfit; biased toward features with many levels</td></tr><tr><td><strong>Random forest</strong></td><td>averages tree importances over many trees</td><td>more robust to noise than one tree</td><td>higher cost on large data; less interpretable</td></tr></tbody></table></div>
+<p><strong>Penalty strength sets the feature count.</strong> On the diabetes regression dataset (10 standardized features), Lasso keeps:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th><code>alpha</code></th><th>0.01</th><th>0.1</th><th>1</th><th>5</th><th>10</th><th>20</th></tr></thead><tbody><tr><td>Non-zero coefficients</td><td>10</td><td>9</td><td>7</td><td>5</td><td>4</td><td>3</td></tr></tbody></table></div>
+<p>Tune <code>alpha</code> by cross-validation (<code>LassoCV</code>) rather than picking it by hand. See <a href="../../machine-learning/foundations/regularization" class="internal internal-link" data-slug="machine-learning/foundations/regularization">Regularization</a> for why L1 produces exact zeros.</p>
+<p><strong>Common snippet pitfall.</strong> <code>SelectFromModel(LogisticRegression(penalty=&quot;l1&quot;))</code> raises an error in current scikit-learn, because the default <code>lbfgs</code> solver supports only L2. Pass <code>solver=&quot;liblinear&quot;</code> or <code>solver=&quot;saga&quot;</code>. With <code>max_features=k</code>, also set <code>threshold=-np.inf</code> to get exactly the top <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> by importance.</p>
+<h2 id="scikit-learn-patterns">scikit-learn Patterns<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#scikit-learn-patterns" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Tested on the breast cancer dataset with a stratified 70/30 split:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Goal</th><th>Code</th><th>Result</th></tr></thead><tbody><tr><td>Drop near-constant features</td><td><code>VarianceThreshold(threshold=0.01)</code> on min-max scaled data</td><td>kept 29 of 30</td></tr><tr><td>Top-k by score</td><td><code>SelectKBest(mutual_info_classif, k=10)</code>; <code>SelectKBest(chi2, k=10)</code> needs non-negative input</td><td><code>scores_</code>, <code>pvalues_</code> give per-feature scores</td></tr><tr><td>Top percent</td><td><code>SelectPercentile(f_classif, percentile=25)</code></td><td>kept 8</td></tr><tr><td>RFE</td><td><code>Pipeline([StandardScaler(), RFE(LogisticRegression(), n_features_to_select=8, step=2)])</code></td><td><code>support_</code>, <code>ranking_</code> (1 = kept)</td></tr><tr><td>RFE with CV</td><td><code>RFECV(LogisticRegression(), cv=5, scoring=&quot;roc_auc&quot;)</code></td><td>chose 7 features</td></tr><tr><td>Forward/backward</td><td><code>SequentialFeatureSelector(est, direction=&quot;forward&quot;, n_features_to_select=5, cv=5)</code></td><td>forward picked <code>area error</code>, <code>worst texture</code>, <code>worst perimeter</code>, <code>worst smoothness</code>, <code>worst concave points</code></td></tr><tr><td>Embedded (L1)</td><td><code>SelectFromModel(LogisticRegression(penalty=&quot;l1&quot;, solver=&quot;liblinear&quot;, C=0.1))</code></td><td>kept 7</td></tr><tr><td>Embedded (trees)</td><td><code>SelectFromModel(RandomForestClassifier(), threshold=&quot;median&quot;)</code></td><td>kept 15</td></tr></tbody></table></div>
+<p>Regression targets use <code>f_regression</code> or <code>mutual_info_regression</code>. Sequential selection fits many models and is slow on large feature sets.</p>
+<p><strong>Leakage-safe evaluation:</strong></p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="python" data-theme="github-light github-dark"><code data-language="python" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">pipe </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="function"> Pipeline([(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">&quot;scale&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">, StandardScaler()),</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="function">                 (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">&quot;select&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">, SelectKBest(f_classif, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70;" data-token-type="important">k</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">10</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">)),</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="function">                 (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">&quot;clf&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">, LogisticRegression())])</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="function">cross_val_score(pipe, X, y, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70;" data-token-type="important">cv</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70;" data-token-type="important">scoring</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">&quot;roc_auc&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">)</span></span></code></pre></figure>
+<p>This gave AUC 0.987, versus 0.995 with all 30 features and no selection. Selection did not improve accuracy here; its payoff is speed, interpretability, and robustness on noisy high-dimensional data.</p>
+<h2 id="evaluating-a-selection">Evaluating a Selection<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#evaluating-a-selection" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>A selected subset is only as good as what it does to the final model. Compare models with and without selection on:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Criterion</th><th>What to measure</th></tr></thead><tbody><tr><td><strong>Predictive performance</strong></td><td>accuracy, F1, RMSE on cross-validation or a hold-out set</td></tr><tr><td><strong>Cost</strong></td><td>training and inference time, memory</td></tr><tr><td><strong>Simplicity</strong></td><td>number of features kept</td></tr><tr><td><strong>Generalization</strong></td><td>gap between training and validation scores; a smaller gap means less overfitting</td></tr><tr><td><strong>Stability</strong></td><td>whether the same features are chosen across data splits or bootstrap samples</td></tr></tbody></table></div>
+<p>Stability is the criterion most often skipped. Measure it by running the selector on bootstrap samples and computing the average pairwise <strong>Jaccard similarity</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">∣</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mclose">∣</span><span class="mord">/</span><span class="mopen">∣</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mclose">∣</span></span></span></span> of the selected sets.</p>
+<p><img src="../../assets/feature-selection-stability.png" alt width="auto" height="auto"/></p>
+<p>Breast cancer dataset, top 10 of 30 features on 20 bootstrap samples. Univariate filters were the most stable (0.93 and 0.89), random forest next (0.83), L1 lower (0.73) and RFE the least stable (0.57). The data has many near-duplicate features (radius, perimeter and area), and model-based methods swap between them from sample to sample. Low stability does not mean low accuracy: the swapped features carry the same information. It does mean the individual feature names should not be over-interpreted.</p>
+<h2 id="feature-selection-at-big-data-scale">Feature Selection at Big Data Scale<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#feature-selection-at-big-data-scale" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><strong>Filters parallelize easily</strong>, since each feature is scored independently, so they are the usual first step on very wide data.</li>
+<li><strong>Wrappers become expensive</strong> because each step retrains a model on the full dataset. Prefer embedded methods or RFE with a large <code>step</code>.</li>
+<li><strong>Spark MLlib</strong> provides <code>VarianceThresholdSelector</code>, <code>UnivariateFeatureSelector</code> (F-test or chi-square depending on whether features and label are continuous or categorical, keeping top-<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>, a percentile, or by false-positive/discovery rate), and <code>ChiSqSelector</code>. L1 selection uses <code>LogisticRegression</code> or <code>LinearRegression</code> with <code>elasticNetParam=1.0</code>, and tree models expose <code>featureImportances</code>. In a local test, <code>UnivariateFeatureSelector(numTopFeatures=5)</code> on the breast cancer data returned the first five columns instead of the strongest ones, so check Spark selectors against a known ranking. Code and details in <a href="../../data-science/big-data/pyspark-cheat-sheet" class="internal internal-link alias" data-slug="data-science/big-data/pyspark-cheat-sheet">PySpark Cheat Sheet</a>; architecture in <a href="../../data-science/big-data/apache-spark" class="internal internal-link alias" data-slug="data-science/big-data/apache-spark">Apache Spark</a>.</li>
+</ul>
+<h2 id="applications">Applications<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#applications" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><strong>Bioinformatics:</strong> pick a few genes or proteins out of thousands for disease or cancer-subtype classification.</li>
+<li><strong>Finance:</strong> select the key indicators for credit scoring and risk models.</li>
+<li><strong>Text classification:</strong> keep the most informative words or n-grams for spam detection or sentiment analysis.</li>
+<li><strong>Sensors and IoT:</strong> choose the most informative signals for predictive maintenance or health monitoring with wearables.</li>
+<li><strong>Marketing:</strong> find the variables that drive churn or campaign response.</li>
+</ul>
+<h2 id="choosing-and-using">Choosing and Using<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#choosing-and-using" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li><strong>Start with variance</strong>, then drop highly correlated feature pairs.</li>
+<li><strong>Pick the score by data type:</strong> correlation for linear relations, mutual information when relations may be nonlinear, chi-square for categorical features and target.</li>
+<li><strong>Select inside cross-validation.</strong> Choosing features on the full dataset before splitting leaks test information and inflates scores. Put the selector in a <code>Pipeline</code>.</li>
+<li><strong>Choose the number of features</strong> (<code>SelectKBest(k=...)</code> or <code>SelectPercentile</code>) by validation performance, not by a fixed cutoff.</li>
+<li><strong>Match the family to the budget.</strong> Filters for very wide data or a quick first pass, embedded methods when the model is already chosen, wrappers when accuracy matters most and the feature count is modest.</li>
+<li><strong>Know the blind spot.</strong> A feature that looks useless alone can matter in combination, such as an XOR pattern where neither input predicts the target alone. Wrapper and embedded methods can catch these.</li>
+</ol>
+<h2 id="related-notes">Related Notes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#related-notes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../../data-science/statistics/correlation-coefficients" class="internal internal-link alias" data-slug="data-science/statistics/correlation-coefficients">Correlation Coefficients</a>: Pearson, Spearman and Kendall in detail.</li>
+<li><a href="../../machine-learning/foundations/regularization" class="internal internal-link" data-slug="machine-learning/foundations/regularization">Regularization</a>: L1 as an embedded selection method.</li>
+<li><a href="../../machine-learning/foundations/feature-importance-methods" class="internal internal-link alias" data-slug="machine-learning/foundations/feature-importance-methods">Feature Importance Methods</a>: coefficients, impurity, permutation importance and SHAP.</li>
+<li><a href="../../machine-learning/foundations/exploratory-data-analysis" class="internal internal-link alias" data-slug="machine-learning/foundations/exploratory-data-analysis">Exploratory Data Analysis</a>: inspecting features before selecting.</li>
+<li><a href="../../machine-learning/classical-ml/principal-component-analysis-(pca)" class="internal internal-link alias" data-slug="machine-learning/classical-ml/principal-component-analysis-(pca)">Principal Component Analysis (PCA)</a>: reducing dimensionality by building new features instead.</li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc"><button type="button" class="toc-header" aria-controls="toc-124" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#why-not-use-all-features" data-for="why-not-use-all-features">Why Not Use All Features?</a></li><li class="depth-0"><a href="#three-families" data-for="three-families">Three Families</a></li><li class="depth-0"><a href="#summary" data-for="summary">Summary</a></li><li class="depth-0"><a href="#variance-method" data-for="variance-method">Variance Method</a></li><li class="depth-0"><a href="#correlation" data-for="correlation">Correlation</a></li><li class="depth-0"><a href="#chi-square-test" data-for="chi-square-test">Chi-Square Test</a></li><li class="depth-0"><a href="#mutual-information" data-for="mutual-information">Mutual Information</a></li><li class="depth-0"><a href="#correlation-vs-mutual-information" data-for="correlation-vs-mutual-information">Correlation vs. Mutual Information</a></li><li class="depth-0"><a href="#example-breast-cancer-dataset" data-for="example-breast-cancer-dataset">Example: Breast Cancer Dataset</a></li><li class="depth-0"><a href="#wrapper-methods" data-for="wrapper-methods">Wrapper Methods</a></li><li class="depth-0"><a href="#embedded-methods" data-for="embedded-methods">Embedded Methods</a></li><li class="depth-0"><a href="#scikit-learn-patterns" data-for="scikit-learn-patterns">scikit-learn Patterns</a></li><li class="depth-0"><a href="#evaluating-a-selection" data-for="evaluating-a-selection">Evaluating a Selection</a></li><li class="depth-0"><a href="#feature-selection-at-big-data-scale" data-for="feature-selection-at-big-data-scale">Feature Selection at Big Data Scale</a></li><li class="depth-0"><a href="#applications" data-for="applications">Applications</a></li><li class="depth-0"><a href="#choosing-and-using" data-for="choosing-and-using">Choosing and Using</a></li><li class="depth-0"><a href="#related-notes" data-for="related-notes">Related Notes</a></li><li class="overflow-end"></li></ul></div></div><footer class="harbor-footer"><nav class="harbor-footer-links" aria-label="Social"><a href="https://www.linkedin.com/in/engindenizdogu/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/engindenizdogu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://x.com/denizdou" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:e.denizdogu@gmail.com">Email</a></nav><a class="harbor-top-button" href="#quartz-root" data-no-popover="true">Back to top <span aria-hidden="true">↑</span></a></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-474558e9.js" type="module" data-persist="true"></script></html>

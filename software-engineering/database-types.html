@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>Database Types | Deniz Dogu</title><meta charset="utf-8"/><link rel="preload" href="../index-29320cad.css" as="style"/><link rel="preload" href="../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&amp;family=Manrope:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Deniz Dogu"/><meta property="og:title" content="Database Types | Deniz Dogu"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Database Types | Deniz Dogu"/><meta name="twitter:description" content="A comprehensive reference of major database categories, their data models, strengths, weaknesses, and ideal use cases."/><meta property="og:description" content="A comprehensive reference of major database categories, their data models, strengths, weaknesses, and ideal use cases."/><meta property="og:image:alt" content="A comprehensive reference of major database categories, their data models, strengths, weaknesses, and ideal use cases."/><meta property="twitter:domain" content="denizdogu.me"/><meta property="og:url" content="https://denizdogu.me/software-engineering/database-types"/><meta property="twitter:url" content="https://denizdogu.me/software-engineering/database-types"/><link rel="canonical" href="https://denizdogu.me/software-engineering/database-types"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="A comprehensive reference of major database categories, their data models, strengths, weaknesses, and ideal use cases."/><meta name="generator" content="Quartz"/><link href="../index-29320cad.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-7f220492.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-5355ef26.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-3211082a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree%3Awght%40500%3B600%3B700&amp;family=Manrope%3Aital%2Cwght%400%2C400%3B0%2C500%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C500%3B1%2C600%3B1%2C700&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://denizdogu.me/software-engineering/database-types-og-image.webp"/><meta property="og:image:url" content="https://denizdogu.me/software-engineering/database-types-og-image.webp"/><meta name="twitter:image" content="https://denizdogu.me/software-engineering/database-types-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="software-engineering/database-types" data-basepath><div id="quartz-root" class="page" data-frame="harbor"><div id="quartz-body"><div class="harbor-topbar"><div class="harbor-topbar-inner"><a class="harbor-brand" href="..">Deniz Dogu</a><nav class="harbor-nav" aria-label="Primary"><a href="../">Home</a><a href="../experience">Experience</a><a href="../portfolio/">Portfolio</a><a href="../toc">Knowledge Base</a></nav><div class="harbor-actions"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div></div><div class="left sidebar"><div class="mobile-only"><div class="spacer"></div></div><div class="explorer nav-files-container" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-239" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-239" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../software-engineering/">Software Engineering</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Database Types</a></div></nav><h1 class="article-title">Database Types</h1><p show-comma="true" class="content-meta"><time datetime="2026-09-30T03:26:55.000Z">Sep 30, 2026</time><span>6 min read</span></p><ul class="tags"><li><a href="../tags/software" class="internal tag-link">software</a></li><li><a href="../tags/databases" class="internal tag-link">databases</a></li><li><a href="../tags/architecture" class="internal tag-link">architecture</a></li><li><a href="../tags/system-design" class="internal tag-link">system-design</a></li></ul></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><p>A comprehensive reference of major database categories, their data models, strengths, weaknesses, and ideal use cases. This note complements <a href="../software-engineering/database-selection" class="internal internal-link alias" data-slug="software-engineering/database-selection">Database Selection</a> by providing the detail needed to compare specific engine families.</p>
+<hr/>
+<h2 id="relational-databases-rdbms">Relational Databases (RDBMS)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#relational-databases-rdbms" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>Data Model:</strong> Structured tables with rows and columns, linked by foreign keys. Enforces a rigid schema.</p>
+<p><strong>Examples:</strong> PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, SQLite</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Full ACID compliance for transactional integrity.</li>
+<li>Mature ecosystem with decades of optimization, tooling, and community support.</li>
+<li>Standardized query language (SQL) with powerful join, aggregation, and window function capabilities.</li>
+<li>Strong support for complex, multi-table queries.</li>
+<li>PostgreSQL in particular has expanded to handle JSON (<code>jsonb</code>), full-text search, and vector embeddings (<code>pgvector</code>), narrowing the gap with specialized engines.</li>
+</ul>
+<p><strong>Weaknesses:</strong></p>
+<ul>
+<li>Vertical scaling by default; horizontal scaling (sharding) is complex and often requires application-level logic.</li>
+<li>Schema rigidity can slow iteration in early-stage products with rapidly evolving data models.</li>
+<li>Not ideal for hierarchical or deeply nested data structures.</li>
+</ul>
+<p><strong>Best for:</strong> Financial systems, e-commerce, SaaS platforms, ERP/CRM, any application where data integrity and relational querying are paramount.</p>
+<hr/>
+<h2 id="document-databases">Document Databases<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#document-databases" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>Data Model:</strong> Semi-structured documents (typically JSON or BSON), stored in collections. Schema-flexible — each document in a collection can have different fields.</p>
+<p><strong>Examples:</strong> MongoDB, Couchbase, Amazon DocumentDB, Firestore</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Flexible schema allows rapid iteration without migrations.</li>
+<li>Natural fit for hierarchical or nested data (e.g., a blog post with embedded comments).</li>
+<li>Built for horizontal scaling with native sharding.</li>
+<li>Developer-friendly; data shape often mirrors application objects directly.</li>
+</ul>
+<p><strong>Weaknesses:</strong></p>
+<ul>
+<li>Limited join capabilities compared to relational databases. Denormalization is common, which can lead to data duplication and update anomalies.</li>
+<li>Eventual consistency by default in distributed configurations (though tunable).</li>
+<li>Complex cross-document transactions are possible but less performant than in RDBMS.</li>
+</ul>
+<p><strong>Best for:</strong> Content management systems, user profiles, product catalogs, mobile app backends, and applications with rapidly evolving schemas.</p>
+<hr/>
+<h2 id="key-value-stores">Key-Value Stores<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#key-value-stores" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>Data Model:</strong> Simple key-to-value mappings. The value is opaque to the database — it can be a string, a serialized object, a list, or a hash.</p>
+<p><strong>Examples:</strong> Redis, Amazon DynamoDB, Memcached, etcd, Riak</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Extremely fast reads and writes, often sub-millisecond (especially in-memory stores like Redis).</li>
+<li>Simple API: <code>GET</code>, <code>SET</code>, <code>DELETE</code>.</li>
+<li>Highly scalable horizontally via consistent hashing.</li>
+<li>Redis extends the model with data structures (sorted sets, streams, pub/sub).</li>
+</ul>
+<p><strong>Weaknesses:</strong></p>
+<ul>
+<li>No query language — you can only retrieve data by its exact key.</li>
+<li>No support for complex queries, joins, or aggregations.</li>
+<li>In-memory stores (Redis, Memcached) are limited by available RAM unless configured for disk persistence.</li>
+</ul>
+<p><strong>Best for:</strong> Session management, caching, feature flags, rate limiting, leaderboards, real-time counters.</p>
+<hr/>
+<h2 id="wide-column-stores">Wide-Column Stores<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#wide-column-stores" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>Data Model:</strong> Data organized into rows and column families. Each row can have a different set of columns. Designed for sparse, distributed datasets.</p>
+<p><strong>Examples:</strong> Apache Cassandra, ScyllaDB, HBase, Google Bigtable</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Designed for massive horizontal scale across hundreds or thousands of nodes.</li>
+<li>High write throughput with tunable consistency.</li>
+<li>Excellent for time-series-like workloads with known access patterns.</li>
+<li>Cassandra offers masterless architecture with no single point of failure.</li>
+</ul>
+<p><strong>Weaknesses:</strong></p>
+<ul>
+<li>Data modeling is query-driven and counterintuitive for developers used to relational design.</li>
+<li>Limited ad-hoc query capability; schema must be designed around specific access patterns upfront.</li>
+<li>Operational complexity is high.</li>
+</ul>
+<p><strong>Best for:</strong> IoT data at scale, messaging platforms, event logging, recommendation feeds, any workload requiring extreme write throughput across geographically distributed clusters.</p>
+<hr/>
+<h2 id="graph-databases">Graph Databases<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#graph-databases" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>Data Model:</strong> Nodes (entities) and edges (relationships), both of which can carry properties. Relationships are first-class citizens stored directly, not computed via joins.</p>
+<p><strong>Examples:</strong> Neo4j, Amazon Neptune, ArangoDB, JanusGraph</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Queries involving deep, multi-hop relationships (e.g., “friends of friends who liked X”) are orders of magnitude faster than equivalent SQL joins.</li>
+<li>Intuitive data modeling for relationship-rich domains.</li>
+<li>Cypher (Neo4j) and Gremlin (TinkerPop) provide expressive graph query languages.</li>
+</ul>
+<p><strong>Weaknesses:</strong></p>
+<ul>
+<li>Not suited for bulk analytical scans or simple CRUD workloads.</li>
+<li>Scaling horizontally is harder than in document or key-value stores.</li>
+<li>Smaller ecosystem and community compared to RDBMS or MongoDB.</li>
+</ul>
+<p><strong>Best for:</strong> Social networks, recommendation engines, fraud detection, knowledge graphs, network topology analysis, identity and access management.</p>
+<hr/>
+<h2 id="time-series-databases">Time-Series Databases<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#time-series-databases" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>Data Model:</strong> Optimized for data points indexed by timestamps. Stores measurements sequentially and supports efficient time-range queries and rollups.</p>
+<p><strong>Examples:</strong> InfluxDB, TimescaleDB (PostgreSQL extension), QuestDB, Prometheus</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Purpose-built for extremely high write (ingest) throughput of timestamped data.</li>
+<li>Efficient compression and downsampling of time-series data.</li>
+<li>Native support for time-windowed aggregations (<code>avg over last 5 minutes</code>).</li>
+<li>Automatic data retention policies (e.g., delete data older than 90 days).</li>
+</ul>
+<p><strong>Weaknesses:</strong></p>
+<ul>
+<li>Not general-purpose; poor fit for non-temporal queries or complex relational logic.</li>
+<li>Limited transaction support.</li>
+</ul>
+<p><strong>Best for:</strong> Infrastructure monitoring (CPU, memory, network metrics), IoT sensor data, financial market tick data, application performance management (APM).</p>
+<hr/>
+<h2 id="newsql-databases">NewSQL Databases<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#newsql-databases" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>Data Model:</strong> Relational (SQL interface) but built on a distributed, horizontally scalable architecture. Aims to combine the best of RDBMS and NoSQL.</p>
+<p><strong>Examples:</strong> CockroachDB, Google Spanner, TiDB, YugabyteDB</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Full ACID compliance with horizontal scalability — the “holy grail” that traditional RDBMS and NoSQL each sacrifice one side of.</li>
+<li>Standard SQL interface, making migration from traditional RDBMS easier.</li>
+<li>Designed for global distribution with strong consistency (Spanner uses TrueTime; CockroachDB uses hybrid logical clocks).</li>
+</ul>
+<p><strong>Weaknesses:</strong></p>
+<ul>
+<li>Higher latency per-transaction compared to a local, single-node RDBMS due to distributed consensus overhead.</li>
+<li>Relatively newer ecosystem; less battle-tested community tooling.</li>
+<li>Can be expensive, especially managed offerings.</li>
+</ul>
+<p><strong>Best for:</strong> High-traffic, globally distributed applications that require both ACID transactions and horizontal scalability (e.g., global financial platforms, multi-region SaaS).</p>
+<hr/>
+<h2 id="vector-databases">Vector Databases<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#vector-databases" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>Data Model:</strong> Stores high-dimensional vector embeddings and supports efficient approximate nearest neighbor (ANN) search.</p>
+<p><strong>Examples:</strong> Pinecone, Milvus, Weaviate, Qdrant, Chroma, PostgreSQL (<code>pgvector</code>)</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Purpose-built for semantic similarity search, enabling queries like “find items most similar to this embedding.”</li>
+<li>Critical infrastructure for LLM-powered applications, particularly Retrieval Augmented Generation (RAG).</li>
+<li>Support metadata filtering and hybrid search (combining vector similarity with traditional filters).</li>
+</ul>
+<p><strong>Weaknesses:</strong></p>
+<ul>
+<li>Not a general-purpose database; intended as a specialized layer alongside a primary store.</li>
+<li>ANN search is approximate, not exact — accuracy depends on the index algorithm (HNSW, IVF, etc.).</li>
+<li>Rapidly evolving space with shifting best practices.</li>
+</ul>
+<p><strong>Best for:</strong> Semantic search, recommendation engines, RAG pipelines for LLMs, image/audio similarity, anomaly detection.</p>
+<hr/>
+<h2 id="summary-comparison">Summary Comparison<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#summary-comparison" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Type</th><th style="text-align:left;">Data Model</th><th style="text-align:left;">Consistency</th><th style="text-align:left;">Scaling</th><th style="text-align:left;">Query Complexity</th><th style="text-align:left;">Maturity</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>Relational</strong></td><td style="text-align:left;">Tables, Rows, Foreign Keys</td><td style="text-align:left;">Strong (ACID)</td><td style="text-align:left;">Vertical (default)</td><td style="text-align:left;">Very High (SQL)</td><td style="text-align:left;">Very High</td></tr><tr><td style="text-align:left;"><strong>Document</strong></td><td style="text-align:left;">JSON/BSON Documents</td><td style="text-align:left;">Tunable</td><td style="text-align:left;">Horizontal</td><td style="text-align:left;">Moderate</td><td style="text-align:left;">High</td></tr><tr><td style="text-align:left;"><strong>Key-Value</strong></td><td style="text-align:left;">Key → Value</td><td style="text-align:left;">Tunable</td><td style="text-align:left;">Horizontal</td><td style="text-align:left;">Very Low</td><td style="text-align:left;">High</td></tr><tr><td style="text-align:left;"><strong>Wide-Column</strong></td><td style="text-align:left;">Row + Column Families</td><td style="text-align:left;">Tunable</td><td style="text-align:left;">Horizontal</td><td style="text-align:left;">Low-Moderate</td><td style="text-align:left;">High</td></tr><tr><td style="text-align:left;"><strong>Graph</strong></td><td style="text-align:left;">Nodes + Edges</td><td style="text-align:left;">Varies</td><td style="text-align:left;">Moderate</td><td style="text-align:left;">High (traversals)</td><td style="text-align:left;">Moderate</td></tr><tr><td style="text-align:left;"><strong>Time-Series</strong></td><td style="text-align:left;">Timestamped Points</td><td style="text-align:left;">Varies</td><td style="text-align:left;">Horizontal</td><td style="text-align:left;">Moderate (time)</td><td style="text-align:left;">Moderate</td></tr><tr><td style="text-align:left;"><strong>NewSQL</strong></td><td style="text-align:left;">Tables (distributed)</td><td style="text-align:left;">Strong (ACID)</td><td style="text-align:left;">Horizontal</td><td style="text-align:left;">Very High (SQL)</td><td style="text-align:left;">Growing</td></tr><tr><td style="text-align:left;"><strong>Vector</strong></td><td style="text-align:left;">Embeddings</td><td style="text-align:left;">Varies</td><td style="text-align:left;">Horizontal</td><td style="text-align:left;">Specialized (ANN)</td><td style="text-align:left;">Early</td></tr></tbody></table></div>
+<hr/>
+<h2 id="related-notes">Related Notes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#related-notes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../software-engineering/database-selection" class="internal internal-link alias" data-slug="software-engineering/database-selection">Database Selection</a> - Framework for choosing the right database for your application.</li>
+<li><a href="../software-engineering/database-indexing-strategies" class="internal internal-link alias" data-slug="software-engineering/database-indexing-strategies">Database Indexing Strategies</a> - B-Tree, LSM Tree, and Hash Index internals.</li>
+</ul>
+<hr/>
+<p><em>Sources:</em></p>
+<ul>
+<li><em><a href="https://www.splunk.com/en_us/blog/learn/database-types.html" class="external external-link" target="_blank">Database Types Comparison<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> - Splunk</em></li>
+<li><em><a href="https://www.datacamp.com/blog/sql-vs-nosql-databases" class="external external-link" target="_blank">SQL vs NoSQL<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> - DataCamp</em></li>
+<li><em><a href="https://neo4j.com/use-cases/" class="external external-link" target="_blank">When to Use Graph Databases<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> - Neo4j</em></li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc"><button type="button" class="toc-header" aria-controls="toc-197" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#relational-databases-rdbms" data-for="relational-databases-rdbms">Relational Databases (RDBMS)</a></li><li class="depth-0"><a href="#document-databases" data-for="document-databases">Document Databases</a></li><li class="depth-0"><a href="#key-value-stores" data-for="key-value-stores">Key-Value Stores</a></li><li class="depth-0"><a href="#wide-column-stores" data-for="wide-column-stores">Wide-Column Stores</a></li><li class="depth-0"><a href="#graph-databases" data-for="graph-databases">Graph Databases</a></li><li class="depth-0"><a href="#time-series-databases" data-for="time-series-databases">Time-Series Databases</a></li><li class="depth-0"><a href="#newsql-databases" data-for="newsql-databases">NewSQL Databases</a></li><li class="depth-0"><a href="#vector-databases" data-for="vector-databases">Vector Databases</a></li><li class="depth-0"><a href="#summary-comparison" data-for="summary-comparison">Summary Comparison</a></li><li class="depth-0"><a href="#related-notes" data-for="related-notes">Related Notes</a></li><li class="overflow-end"></li></ul></div></div><footer class="harbor-footer"><nav class="harbor-footer-links" aria-label="Social"><a href="https://www.linkedin.com/in/engindenizdogu/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/engindenizdogu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://x.com/denizdou" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:e.denizdogu@gmail.com">Email</a></nav><a class="harbor-top-button" href="#quartz-root" data-no-popover="true">Back to top <span aria-hidden="true">↑</span></a></footer></div></div></body><script src="../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../postscript-474558e9.js" type="module" data-persist="true"></script></html>

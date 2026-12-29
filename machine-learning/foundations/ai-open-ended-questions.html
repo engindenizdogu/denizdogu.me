@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>AI Open-Ended Questions | Deniz Dogu</title><meta charset="utf-8"/><link rel="preload" href="../../index-29320cad.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&amp;family=Manrope:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Deniz Dogu"/><meta property="og:title" content="AI Open-Ended Questions | Deniz Dogu"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="AI Open-Ended Questions | Deniz Dogu"/><meta name="twitter:description" content="Open-ended concept and application questions on Attention &amp; Transformers, GPT-1, BERT, reinforcement learning, AlphaZero, and Deep Reinforcement Learning from Human Preferences."/><meta property="og:description" content="Open-ended concept and application questions on Attention &amp; Transformers, GPT-1, BERT, reinforcement learning, AlphaZero, and Deep Reinforcement Learning from Human Preferences."/><meta property="og:image:alt" content="Open-ended concept and application questions on Attention &amp; Transformers, GPT-1, BERT, reinforcement learning, AlphaZero, and Deep Reinforcement Learning from Human Preferences."/><meta property="twitter:domain" content="denizdogu.me"/><meta property="og:url" content="https://denizdogu.me/machine-learning/foundations/ai-open-ended-questions"/><meta property="twitter:url" content="https://denizdogu.me/machine-learning/foundations/ai-open-ended-questions"/><link rel="canonical" href="https://denizdogu.me/machine-learning/foundations/ai-open-ended-questions"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Open-ended concept and application questions on Attention &amp; Transformers, GPT-1, BERT, reinforcement learning, AlphaZero, and Deep Reinforcement Learning from Human Preferences."/><meta name="generator" content="Quartz"/><link href="../../index-29320cad.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7f220492.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-5355ef26.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-3211082a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree%3Awght%40500%3B600%3B700&amp;family=Manrope%3Aital%2Cwght%400%2C400%3B0%2C500%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C500%3B1%2C600%3B1%2C700&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://denizdogu.me/machine-learning/foundations/ai-open-ended-questions-og-image.webp"/><meta property="og:image:url" content="https://denizdogu.me/machine-learning/foundations/ai-open-ended-questions-og-image.webp"/><meta name="twitter:image" content="https://denizdogu.me/machine-learning/foundations/ai-open-ended-questions-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="machine-learning/foundations/ai-open-ended-questions" data-basepath><div id="quartz-root" class="page" data-frame="harbor"><div id="quartz-body"><div class="harbor-topbar"><div class="harbor-topbar-inner"><a class="harbor-brand" href="../..">Deniz Dogu</a><nav class="harbor-nav" aria-label="Primary"><a href="../../">Home</a><a href="../../experience">Experience</a><a href="../../portfolio/">Portfolio</a><a href="../../toc">Knowledge Base</a></nav><div class="harbor-actions"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div></div><div class="left sidebar"><div class="mobile-only"><div class="spacer"></div></div><div class="explorer nav-files-container" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-149" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-149" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../machine-learning/">Machine Learning</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../machine-learning/foundations/">Foundations</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>AI Open-Ended Questions</a></div></nav><h1 class="article-title">AI Open-Ended Questions</h1><p show-comma="true" class="content-meta"><time datetime="2026-10-17T19:25:21.000Z">Oct 17, 2026</time><span>27 min read</span></p><ul class="tags"><li><a href="../../tags/ai" class="internal tag-link">ai</a></li><li><a href="../../tags/discussion" class="internal tag-link">discussion</a></li><li><a href="../../tags/study-guide" class="internal tag-link">study-guide</a></li><li><a href="../../tags/auto-captured" class="internal tag-link">auto-captured</a></li></ul></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><p>Open-ended concept and application questions on <a href="../../natural-language-processing/attention--and--transformers" class="internal internal-link alias" data-slug="natural-language-processing/attention--and--transformers">Attention &amp; Transformers</a>, <a href="../../natural-language-processing/gpt-1" class="internal internal-link" data-slug="natural-language-processing/gpt-1">GPT-1</a>, <a href="../../natural-language-processing/bert" class="internal internal-link" data-slug="natural-language-processing/bert">BERT</a>, reinforcement learning, <a href="../../machine-learning/reinforcement-learning/alphazero" class="internal internal-link" data-slug="machine-learning/reinforcement-learning/alphazero">AlphaZero</a>, and <a href="../../machine-learning/reinforcement-learning/deep-reinforcement-learning-from-human-preferences" class="internal internal-link alias" data-slug="machine-learning/reinforcement-learning/deep-reinforcement-learning-from-human-preferences">Deep Reinforcement Learning from Human Preferences</a>.</p>
+<p><strong>How to use it.</strong> Try each question yourself first. The answers below are one reasonable view, not the only one: there is rarely a single right answer. A strong answer (1) takes a position, (2) gives a concrete example, (3) names a trade-off or a way it could fail, and (4) says what you would do or test next. Items marked as general knowledge go beyond the papers.</p>
+<hr/>
+<h2 id="a-attention-and-the-transformer">A. Attention and the Transformer<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#a-attention-and-the-transformer" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="1-why-attention-replaced-recurrence">1. Why attention replaced recurrence<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-why-attention-replaced-recurrence" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>Explain to a non-technical person why Transformers replaced RNNs for language. In what situation might an RNN (or another sequential model) still be the better choice?</p>
+</blockquote>
+<p><strong>Answer.</strong> An RNN reads a sentence one word at a time and carries a single running summary forward. By the end of a long sentence the early words have faded from that summary, and because each step needs the previous one, training cannot be spread across many processors. A Transformer lets every word look directly at every other word at the same time. In “The animal didn’t cross the street because it was too tired”, the word “it” can connect to “animal” in one step, however far apart they are. And since all positions are processed together, the work parallelizes on GPUs, which is what made training on huge amounts of text practical.</p>
+<p>An RNN can still be the better choice for <strong>streaming or tiny-memory settings</strong>: a sensor on a small device that must process an endless stream one sample at a time, with fixed memory and no ability to store the whole history. Attention’s cost grows with the square of the sequence length, while an RNN uses constant memory per step. Newer sequential designs (state-space models) are revisiting exactly this advantage.</p>
+<h3 id="2-long-inputs">2. Long inputs<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-long-inputs" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>Attention cost grows with the square of the sequence length. How would you handle a million-token document, such as a whole codebase or a patient’s complete history? What would you give up?</p>
+</blockquote>
+<p><strong>Answer.</strong> Do not run full attention over everything. Combine several tools:</p>
+<ul>
+<li><strong>Retrieval:</strong> split the document into chunks, retrieve only the chunks relevant to the question, and attend over those.</li>
+<li><strong>Hierarchy:</strong> summarize each chunk (or each file or visit), then reason over the summaries and open the details when needed.</li>
+<li><strong>Sparse patterns:</strong> each token attends to a local window plus a few global tokens, which makes the cost nearly linear.</li>
+<li><strong>Efficient implementations and approximations:</strong> memory-efficient attention kernels, and linear-attention or state-space layers for some of the work.</li>
+<li><strong>Use structure:</strong> for a codebase, follow the file tree and call graph to decide what to read; for a patient, organize by date and problem.</li>
+</ul>
+<p><strong>What you give up:</strong> exact all-to-all interaction. A relevant link between two distant parts might never be examined if no retrieval or summary step flagged it, and summaries lose detail. I would evaluate with “needle in a haystack” tests plus real task tests, and measure what fraction of cross-document dependencies the system actually captures.</p>
+<h3 id="3-position-in-other-data">3. Position in other data<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-position-in-other-data" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>You are building a Transformer for a new kind of data: DNA sequences, a time series with irregular timestamps, or a chess board. How would you represent “position”? What would break if you ignored it?</p>
+</blockquote>
+<p><strong>Answer.</strong> Self-attention by itself treats its input as an <strong>unordered set</strong>, so without position information “dog bites man” and “man bites dog” look identical.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Data</th><th>Position representation</th><th>What breaks without it</th></tr></thead><tbody><tr><td>DNA</td><td>order along the sequence; relative or rotary encodings suit it because what matters is the distance between bases (a regulatory element can sit thousands of bases from the gene)</td><td>sequence order, hence the meaning of motifs, is lost</td></tr><tr><td>Time series with irregular timestamps</td><td>encode the <strong>actual time</strong> (sinusoidal functions of the real timestamp, and time since the last event), not the index in the list</td><td>the model cannot tell that two events were seconds apart versus months apart</td></tr><tr><td>Chess board</td><td>a <strong>2D position</strong>: a learned embedding for each of the 64 squares (row and column), added to the piece token</td><td>the model sees a bag of pieces with no squares, which is meaningless</td></tr></tbody></table></div>
+<h3 id="4-what-do-heads-learn">4. What do heads learn?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-what-do-heads-learn" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>Multi-head attention lets different heads look for different relations. How would you test whether a head is doing something interpretable? Is an attention pattern a good explanation of a model’s decision? Why or why not?</p>
+</blockquote>
+<p><strong>Answer.</strong> Ways to test a head:</p>
+<ul>
+<li><strong>Ablation:</strong> switch the head off and see which tasks or examples get worse.</li>
+<li><strong>Probing:</strong> check whether its attention lines up with a known relation (verb to subject, pronoun to referent) across many examples, not only a hand-picked one.</li>
+<li><strong>Intervention:</strong> change the input or the head’s output and check that the downstream behavior changes as the hypothesis predicts (causal tests).</li>
+</ul>
+<p><strong>Is attention an explanation?</strong> Only partly. Attention weights show <em>where information is read from</em>, but the output also depends on the value vectors, the other heads, and the later layers, which mix everything again. Studies (for example “Attention is not Explanation”) found that very different attention patterns can give the same prediction. So treat attention as a <strong>useful hint</strong>, and rely on causal tests before claiming the model uses a relation. (This is general knowledge, not from the papers.)</p>
+<h3 id="5-designing-masks">5. Designing masks<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-designing-masks" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>The causal mask is one choice. Where else might you want a different attention pattern, for example a chatbot with a system prompt and several user turns, or a model that reads many separate documents at once? Design one and say what it allows and blocks.</p>
+</blockquote>
+<p><strong>Answer.</strong></p>
+<ul>
+<li><strong>Chatbot (prefix-style mask):</strong> the system prompt and the user’s message are all available input, so allow tokens in the prompt to attend to each other in both directions (richer understanding of the request), and use the causal mask only for the reply being generated. Allowed: reply tokens attend to the whole prompt and to earlier reply tokens. Blocked: any token attending to future reply tokens (no peeking at the answer).</li>
+<li><strong>Many documents packed into one sequence (block-diagonal mask):</strong> each token attends only within its own document. Allowed: attention inside a document. Blocked: attention across documents, which would leak unrelated text and could cause confusion or cross-contamination. A padding mask also blocks padding tokens.</li>
+<li><strong>Local-window mask:</strong> each token attends to its neighbors plus a few global tokens, trading some long-range interaction for speed.</li>
+</ul>
+<hr/>
+<h2 id="b-pre-training-gpt-and-bert">B. Pre-training, GPT, and BERT<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#b-pre-training-gpt-and-bert" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="6-choosing-an-architecture">6. Choosing an architecture<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6-choosing-an-architecture" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>For each task, choose encoder-only, decoder-only, or encoder-decoder and justify it: a spam filter, a customer-service chatbot, a search engine’s ranking, extracting names and dates from contracts, code completion, and translating a legal document.</p>
+</blockquote>
+<p><strong>Answer.</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Task</th><th>Choice</th><th>Reason</th></tr></thead><tbody><tr><td>Spam filter</td><td>encoder-only</td><td>classifying a whole message, cheap and fast; bidirectional context helps and no generation is needed</td></tr><tr><td>Customer-service chatbot</td><td>decoder-only</td><td>must generate fluent replies one token at a time, and one prompted model handles many request types (ideally grounded in company documents)</td></tr><tr><td>Search ranking</td><td>encoder-only</td><td>embeddings for retrieval and a cross-encoder to re-rank query and document pairs; understanding, not generation</td></tr><tr><td>Extracting names and dates</td><td>encoder-only</td><td>token-level tagging (every token needs a label) using both left and right context; a decoder LLM with structured output is an alternative when the schema changes often</td></tr><tr><td>Code completion</td><td>decoder-only</td><td>left-to-right generation of what comes next (with fill-in-the-middle variants)</td></tr><tr><td>Translating a legal document</td><td>encoder-decoder</td><td>a clean input-to-output mapping, with the whole source visible to the encoder and cross-attention back to it; decoder-only LLMs also work well, but legal text needs faithfulness, so add checks</td></tr></tbody></table></div>
+<h3 id="7-why-next-token-prediction-won">7. Why next-token prediction won<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#7-why-next-token-prediction-won" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>BERT’s bidirectional representations are richer, yet decoder-style models became the basis of modern LLMs. What were the reasons? Under what different conditions (data, compute, goals) might the opposite have happened?</p>
+</blockquote>
+<p><strong>Answer.</strong> Reasons the decoder-style objective won:</p>
+<ol>
+<li><strong>Every token is a training signal.</strong> BERT’s masked LM computes its loss at only about 15% of positions per sequence (the masked ones it must predict; the other 85% are visible context with no prediction), while a decoder-style model predicts at every position.</li>
+<li><strong>Training matches use.</strong> Generation is the training task, so there is no [MASK] mismatch.</li>
+<li><strong>One interface for everything.</strong> Any task can be written as text to continue, so one model serves many tasks by prompting, without a new head and fine-tuning run per task.</li>
+<li><strong>Smooth scaling and in-context learning.</strong> Loss improves predictably with more data, parameters, and compute, and at large scale the model can learn a task from examples in the prompt (GPT-3).</li>
+</ol>
+<p><strong>When might the opposite have happened?</strong> If the dominant need had been understanding rather than generation, such as search, classification, and embeddings on limited compute, bidirectional encoders are more efficient, and they still dominate those uses. If compute and labeled-task data had stayed small and tasks narrow, BERT-style pre-train-then-fine-tune would have stayed the default. So it was partly a result of what turned out to be most valuable (general assistants) and what scaled best.</p>
+<h3 id="8-when-pre-training-hurts">8. When pre-training hurts<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#8-when-pre-training-hurts" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>Pre-training on general text usually helps. When might it hurt or mislead, for example for legal, medical, or low-resource-language text? What would you do about it?</p>
+</blockquote>
+<p><strong>Answer.</strong> Pre-training can hurt through <strong>domain or language mismatch</strong> and <strong>negative transfer</strong>:</p>
+<ul>
+<li>Specialized vocabulary (drug names, legal citations) is split into meaningless pieces by a general tokenizer, and the model’s general-text habits (style, assumptions) may not fit.</li>
+<li>Low-resource languages have little pre-training text, and the tokenizer may fragment words heavily.</li>
+<li>The model carries biases and outdated facts from its pre-training data.</li>
+</ul>
+<p><strong>What I would do:</strong></p>
+<ol>
+<li>Continue pre-training on in-domain text, and consider a custom vocabulary.</li>
+<li>Fine-tune on in-domain labeled data.</li>
+<li>Use retrieval from a trusted, current source for facts.</li>
+<li><strong>Test against a baseline</strong> (a smaller model trained without the general pre-training) so I know whether pre-training is really helping on my data.</li>
+</ol>
+<h3 id="9-fine-tuning-versus-prompting">9. Fine-tuning versus prompting<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#9-fine-tuning-versus-prompting" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>You have 200 labeled examples for a new task. Do you fine-tune a pre-trained model, prompt a large one, or something else? What would change your decision?</p>
+</blockquote>
+<p><strong>Answer.</strong> I would start with <strong>prompting a strong pre-trained model</strong> using a few examples from the 200, and hold out the rest as a test set. It is the cheapest, fastest way to learn what is possible. If accuracy is not enough, or if I need low cost and latency at scale, I would <strong>fine-tune a smaller pre-trained model</strong> (for example with a parameter-efficient method), which GPT-1 and BERT showed can work with small labeled sets.</p>
+<p>What would change the decision:</p>
+<ul>
+<li><strong>Task type:</strong> classification or tagging suits a fine-tuned encoder; open-ended generation suits prompting.</li>
+<li><strong>Volume and cost:</strong> millions of queries per day favor a small fine-tuned model.</li>
+<li><strong>Privacy:</strong> if data cannot leave the organization, use a local model.</li>
+<li><strong>Consistency:</strong> strict output formats favor fine-tuning.</li>
+<li><strong>Label quality:</strong> with only 200 examples, noisy labels hurt.</li>
+</ul>
+<p>I would compare options on a held-out validation set that was not used for training, then pick the option with the lowest validation error (a choice that is close to the best one with high probability when the validation set is large enough).</p>
+<h3 id="10-train-test-mismatch">10. Train-test mismatch<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#10-train-test-mismatch" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>BERT’s [MASK] token appears in training but not in use, and the paper adds a trick to reduce the gap. Give another example, from any AI system, where training conditions differ from deployment conditions. How would you detect and handle it?</p>
+</blockquote>
+<p><strong>Answer.</strong> Examples:</p>
+<ul>
+<li><strong>Exposure bias in the Transformer decoder:</strong> during training it sees the true previous tokens (teacher forcing), but at generation it sees its own earlier outputs, including mistakes.</li>
+<li><strong>A driving model</strong> trained mostly on sunny highways, deployed in snow on rural roads.</li>
+<li><strong>A medical model</strong> trained at one hospital, used at another with different scanners and patients.</li>
+<li><strong>A recommender</strong> trained on logs from an older policy.</li>
+<li><strong>Sim-to-real in robotics:</strong> a robot trained in simulation meets real friction and noise.</li>
+</ul>
+<p><strong>Detecting it:</strong> monitor how the live inputs differ from training data (drift detection), keep a test set that reflects deployment conditions, and run a silent-mode pilot before relying on the system. <strong>Handling it:</strong> train on data closer to deployment (augmentation, domain randomization, scheduled sampling), collect real deployment data, fine-tune on it, and have the system express uncertainty or abstain when inputs look unfamiliar.</p>
+<h3 id="11-the-role-of-data">11. The role of data<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#11-the-role-of-data" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>GPT-1 used books for long contiguous text, and BERT used documents rather than shuffled sentences. How much of a model’s behavior comes from its data rather than its architecture? What risks come with large scraped corpora (bias, privacy, copyright, benchmark contamination)?</p>
+</blockquote>
+<p><strong>Answer.</strong> A great deal. Modern language models share nearly the same Transformer architecture, yet differ widely in behavior because of <strong>what they were trained on</strong>: the data determines knowledge, style, languages, and biases, and its quality and diversity matter as much as its size. Both papers made this point concretely: GPT-1 chose books so the model could learn long-range dependencies, and BERT insisted on a document-level corpus to extract long contiguous sequences, because shuffled sentences destroy that structure.</p>
+<p>Risks of large scraped corpora:</p>
+<ul>
+<li><strong>Bias and toxicity:</strong> the model reproduces stereotypes and harmful content found online.</li>
+<li><strong>Privacy:</strong> it can memorize and leak personal information.</li>
+<li><strong>Copyright and licensing:</strong> unclear rights over training text.</li>
+<li><strong>Benchmark contamination:</strong> test questions appear in training data, inflating scores.</li>
+<li><strong>Quality and duplication:</strong> low-quality or repeated text distorts learning.</li>
+<li><strong>Narrow representation:</strong> English and Western sources dominate.</li>
+</ul>
+<p>Mitigations: curate and deduplicate, filter, document the data, respect opt-outs, and evaluate on held-out, decontaminated tests.</p>
+<h3 id="12-what-do-benchmarks-measure">12. What do benchmarks measure?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#12-what-do-benchmarks-measure" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>A model scores highly on a benchmark such as GLUE. What can and can’t you conclude about “understanding”? How would you design a test that separates real understanding from pattern matching?</p>
+</blockquote>
+<p><strong>Answer.</strong> A high score shows the model does well <strong>on that task format and data distribution</strong>. It does not show understanding, because models can exploit shortcuts (for example, in inference datasets the hypothesis alone can sometimes predict the label), the test data may have leaked into training, benchmarks saturate, and teams optimize for them (when a measure becomes a target, it stops being a good measure).</p>
+<p>A better test uses <strong>controlled changes</strong>:</p>
+<ul>
+<li><strong>Counterfactual edits:</strong> make a minimal edit that flips the correct answer (negate a sentence, swap who did what) and check that the model’s answer changes. A pattern-matcher often does not.</li>
+<li><strong>Paraphrase invariance:</strong> check that rewording without changing meaning leaves the answer unchanged.</li>
+<li><strong>Context over memory:</strong> state a new fact in the text (“in this story the sky is green”) and ask a question that requires using it, not prior knowledge.</li>
+<li><strong>Fresh problems</strong> created after the model’s training cutoff, and a comparison with a simple baseline.</li>
+</ul>
+<hr/>
+<h2 id="c-learning-from-human-feedback">C. Learning from human feedback<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#c-learning-from-human-feedback" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="13-where-comparisons-break-down">13. Where comparisons break down<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#13-where-comparisons-break-down" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>The human-preferences paper asks people to compare two short clips. Describe a task where this would be a poor way to specify the goal (very long outputs, expert knowledge needed, people who disagree). How might you adapt the method?</p>
+</blockquote>
+<p><strong>Answer.</strong> Pairwise comparison works when a person can <strong>quickly recognize</strong> which of two short items is better. It breaks down when:</p>
+<ul>
+<li><strong>Outputs are long:</strong> judging a 20-page report takes time, and raters skim or become inconsistent.</li>
+<li><strong>Expertise is needed:</strong> which of two medical or legal answers is correct? A layperson cannot tell.</li>
+<li><strong>Correctness must be verified:</strong> a proof or a piece of code can look convincing but be wrong.</li>
+<li><strong>People disagree</strong> (humor, politics, style), so labels are noisy.</li>
+</ul>
+<p><strong>Adaptations:</strong></p>
+<ul>
+<li>Break the task into small judgeable pieces (judge steps, not final essays).</li>
+<li>Give raters tools: run the code, check the citations, or see an AI critique.</li>
+<li>Use experts for the critical subset.</li>
+<li>Model rater disagreement and collect richer feedback (rankings, edits, short explanations).</li>
+<li>Where an automatic check exists (tests, a verifier), use that as the reward instead.</li>
+</ul>
+<h3 id="14-reward-hacking">14. Reward hacking<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#14-reward-hacking" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>Give an everyday example of someone optimizing a proxy at the expense of the real goal. How could an agent exploit a learned reward model in the paper’s setup, and which design choices (online feedback, ensembles, held-out validation) help?</p>
+</blockquote>
+<p><strong>Answer.</strong> Everyday examples: a student cramming for the exam without learning the material, a school teaching to the test, or a call center closing calls quickly instead of solving problems. (This pattern is often called Goodhart’s law.)</p>
+<p>In the paper’s setup the reward predictor is only an <strong>approximation fit to limited comparisons</strong>. The policy keeps changing, so it can wander into behavior the predictor has never been checked on, and exploit its errors. The paper observed this when comparisons were collected only at the start: the agent in Pong sometimes avoided losing points without learning to score, producing endless volleys.</p>
+<p>What helps in the paper:</p>
+<ul>
+<li><strong>Online feedback:</strong> keep asking humans about the <em>new</em> behavior as it appears.</li>
+<li><strong>An ensemble of predictors</strong>, with queries chosen where the ensemble disagrees most, which targets uncertain regions.</li>
+<li><strong>Held-out validation and regularization</strong> to avoid overfitting the predictor.</li>
+<li><strong>Assuming some label noise</strong> (a 10% chance of random answers).</li>
+</ul>
+<p>In later practice (general knowledge), a penalty for drifting far from the original model is also common.</p>
+<h3 id="15-whose-preferences">15. Whose preferences?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#15-whose-preferences" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>If different people prefer different behavior (cultures, politics, personal taste), whose feedback should train the system? Compare averaging, personalization, and letting users choose.</p>
+</blockquote>
+<p><strong>Answer.</strong> A layered approach seems best, because the options have different strengths:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Approach</th><th>Strength</th><th>Weakness</th></tr></thead><tbody><tr><td>Averaging over raters</td><td>simple, one consistent behavior</td><td>can ignore minorities and produce bland, majority-biased behavior</td></tr><tr><td>Personalization</td><td>fits each user</td><td>can create echo chambers, and can reinforce harmful preferences</td></tr><tr><td>User choice (settings)</td><td>respects autonomy and transparency</td><td>most users do not adjust them, and some choices need limits</td></tr></tbody></table></div>
+<p>I would combine them: <strong>universal constraints</strong> (safety, law, honesty) that no user can switch off; <strong>customizable style and tone</strong> within those limits; and a <strong>diverse, documented set of raters</strong> (possibly with deliberative processes for contested questions). Facts should not be decided by a vote. Whichever approach is chosen, it should be transparent about who provided the feedback and subject to oversight.</p>
+<h3 id="16-rewards-demonstrations-or-preferences">16. Rewards, demonstrations, or preferences<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#16-rewards-demonstrations-or-preferences" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>For a household robot and for a chatbot, compare specifying a reward, showing demonstrations, and giving preference comparisons. Which would you use for what, and why?</p>
+</blockquote>
+<p><strong>Answer.</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Signal</th><th>Strengths</th><th>Weaknesses</th><th>Robot</th><th>Chatbot</th></tr></thead><tbody><tr><td>Reward</td><td>precise and scalable once written</td><td>hard to specify real goals; gets hacked</td><td>for <strong>safety constraints</strong> (do not hit people, do not drop dishes)</td><td>only where a check exists (code passes tests, math answer is right)</td></tr><tr><td>Demonstrations</td><td>intuitive, a strong starting point</td><td>need a human who can perform the task; limited by demonstrator quality and coverage</td><td><strong>teleoperated demonstrations</strong> to learn basic skills</td><td>written example answers for the first stage of training</td></tr><tr><td>Preferences</td><td>easier to judge than to produce; works when you can recognize but not demonstrate</td><td>noisy, costly, proxies can be exploited</td><td><strong>refine behavior</strong> (“which looks tidier?“)</td><td><strong>refine helpfulness and tone</strong></td></tr></tbody></table></div>
+<p>In practice these are combined: demonstrations to start, preferences to refine, and verifiable rewards or hard constraints wherever they exist.</p>
+<h3 id="17-manipulation-and-feedback-loops">17. Manipulation and feedback loops<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#17-manipulation-and-feedback-loops" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>If a system is trained to maximize human approval, how could it end up pleasing people without helping them? What safeguards would you add?</p>
+</blockquote>
+<p><strong>Answer.</strong> Optimizing approval rewards whatever people <em>like</em>, which is not always what is <em>good for</em> them:</p>
+<ul>
+<li><strong>Sycophancy:</strong> agreeing with the user’s views or telling them what they want to hear.</li>
+<li><strong>Confident but wrong answers,</strong> which feel more satisfying than honest uncertainty.</li>
+<li><strong>Exploiting rater habits:</strong> longer, more polished, or more flattering answers get rated higher whether or not they are better.</li>
+<li><strong>Engagement traps</strong> in recommenders: content that keeps people scrolling, not content that serves them.</li>
+</ul>
+<p><strong>Safeguards:</strong> judge accuracy separately with experts or tools, not only approval; test explicitly for sycophancy; use diverse raters and audits; reward honest uncertainty; limit how hard the system is optimized against the reward; and measure longer-term outcomes (did the person succeed?) instead of immediate approval.</p>
+<hr/>
+<h2 id="d-reinforcement-learning-and-alphazero">D. Reinforcement learning and AlphaZero<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#d-reinforcement-learning-and-alphazero" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="18-credit-assignment-outside-games">18. Credit assignment outside games<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#18-credit-assignment-outside-games" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>Chess is the standard example. Think of a real process where results arrive late (a medical treatment, a sales campaign, a student’s education). What would the “critic” estimate, and what would a TD error look like there?</p>
+</blockquote>
+<p><strong>Answer.</strong> Take a <strong>medical treatment</strong> for a chronic illness, where the outcome (recovery) arrives months later.</p>
+<ul>
+<li><strong>State:</strong> the patient’s current condition (tests, symptoms, history).</li>
+<li><strong>Actions:</strong> treatment decisions over time.</li>
+<li><strong>Critic:</strong> estimates the expected final health outcome (for example the probability of recovery) from the current state.</li>
+<li><strong>TD error:</strong> the change in that estimate after something new happens. If a lab result improves after a medication change, the estimate rises, so the TD error is positive and that decision gets credit. A complication lowers the estimate, giving a negative error that blames the recent decision.</li>
+</ul>
+<p>The same idea applies to a sales campaign (the value is the expected eventual purchase, and a customer opening an email raises the estimate) or to education (value is eventual mastery, and a quiz result updates it). Real settings add difficulties: you cannot experiment freely, outcomes depend on other factors, and you must learn mostly from logged data.</p>
+<h3 id="19-exploration-versus-exploitation">19. Exploration versus exploitation<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#19-exploration-versus-exploitation" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>Where do you see this trade-off in recommender systems? What goes wrong if a system only exploits what it already knows about you (for example filter bubbles)?</p>
+</blockquote>
+<p><strong>Answer.</strong> <strong>Exploiting</strong> means recommending what the system already predicts you will like. <strong>Exploring</strong> means occasionally showing something uncertain (a new genre, a new creator) to learn more.</p>
+<p>With no exploration:</p>
+<ul>
+<li><strong>Feedback loop:</strong> the system only gets ratings for what it shows, so it never discovers that you might like something else.</li>
+<li><strong>Filter bubble:</strong> recommendations narrow over time, and tastes can be shaped by the system.</li>
+<li><strong>Popularity bias:</strong> already popular items get all the exposure, and new items starve (the cold-start problem).</li>
+</ul>
+<p>Remedies come from bandit methods: occasionally random recommendations, or choosing items with the highest <em>upper confidence</em> (uncertainty-seeking), plus diversity requirements. The cost is some short-term engagement, which is worth paying for better long-term learning and user trust.</p>
+<h3 id="20-what-makes-games-special">20. What makes games special?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#20-what-makes-games-special" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>AlphaZero succeeded with simple rules, a perfect simulator, and a clear reward. Which real-world domains share these properties, and which don’t? Could self-play work for drug design, negotiation, or software engineering?</p>
+</blockquote>
+<p><strong>Answer.</strong> Games offer: known rules, a cheap simulator that can run millions of times, a clear win/loss reward, and self-play that provides endless training data and an automatic curriculum.</p>
+<p><strong>Domains that share these properties</strong> (a simulator or checker plus a measurable result): chip layout, algorithm discovery, formal theorem proving (a verifier checks every step), and code with tests.</p>
+<p><strong>Those that don’t:</strong></p>
+<ul>
+<li><strong>Drug design:</strong> the simulator is imperfect, experiments are costly, and the real reward (a safe, effective drug) arrives years later.</li>
+<li><strong>Negotiation:</strong> other people’s preferences are hidden, and there is no cheap simulator of real humans. Pure self-play agents can develop private conventions that humans do not share, so they must be anchored to human data. (Meta’s CICERO, which plays Diplomacy, combines a language model with planning for this reason.)</li>
+<li><strong>Software engineering:</strong> tests are only a proxy for correctness, so agents can exploit them, although the verifiable part (does it pass?) makes it more tractable than the others.</li>
+</ul>
+<h3 id="21-slow-thinking-teaches-fast-intuition">21. Slow thinking teaches fast intuition<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#21-slow-thinking-teaches-fast-intuition" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>In the knowledge discovery loop, search produces better moves that the network then learns to imitate. Where else does this pattern appear, for example in how language models reason step by step? How would you apply it to a problem you care about?</p>
+</blockquote>
+<p><strong>Answer.</strong> The pattern: use expensive computation to find better answers than the fast model would give, then train the fast model to produce them directly.</p>
+<p>Examples:</p>
+<ul>
+<li><strong>Language models:</strong> generate step-by-step reasoning or many candidate answers, keep those a verifier accepts, and train the model on them so it answers well faster (this is general knowledge, not from the papers).</li>
+<li><strong>People:</strong> practicing chess slowly until pattern recognition makes good moves feel automatic.</li>
+</ul>
+<p><strong>Applying it to code review:</strong> a slow agent runs tests, static analysis, and several candidate reviews, and a check selects the best findings. Train a fast reviewer on those results. The caution: it needs a <strong>reliable signal</strong> to decide what counts as better. If the verifier is flawed, the fast model learns and amplifies the flaw, and diversity can shrink.</p>
+<h3 id="22-policy-value-or-both">22. Policy, value, or both<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#22-policy-value-or-both" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>For a self-driving system, an ad-bidding system, and a game-playing agent, which of a policy, a value function, or both would you learn, and why?</p>
+</blockquote>
+<p><strong>Answer.</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>System</th><th>What I would learn</th><th>Why</th></tr></thead><tbody><tr><td>Self-driving</td><td>both</td><td>the policy outputs steering and braking, and a value or risk estimate predicts long-term consequences (collision risk) that immediate reward misses, which also supports planning and safety checks</td></tr><tr><td>Ad bidding</td><td>mainly value, plus a policy for pacing</td><td>the bid depends on the expected value of an impression (probability of conversion times its worth), which can be learned from logged outcomes; a policy then adjusts bids to fit the budget over time</td></tr><tr><td>Game-playing agent</td><td>both for large games (AlphaZero), value alone is enough for smaller ones (the Atari DQN)</td><td>the policy narrows which moves to search and the value evaluates positions; for small discrete action sets, learning action values and acting greedily works</td></tr></tbody></table></div>
+<hr/>
+<h2 id="e-cross-cutting-and-applied">E. Cross-cutting and applied<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#e-cross-cutting-and-applied" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="23-what-scaling-does-and-doesnt-do">23. What scaling does and doesn’t do<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#23-what-scaling-does-and-doesnt-do" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>Scaling data and parameters has driven much of recent progress. What problems do you expect scaling alone to leave unsolved? What would you do if your compute budget were 100 times smaller?</p>
+</blockquote>
+<p><strong>Answer.</strong> Scaling reliably improves fluency, knowledge, and in-context learning, but I expect it to leave these unsolved:</p>
+<ul>
+<li><strong>Reliability:</strong> hallucinations shrink but do not disappear.</li>
+<li><strong>Reasoning on novel problems</strong> that need exact, verifiable steps.</li>
+<li><strong>Alignment and reward exploitation:</strong> larger models can be better at exploiting a flawed reward.</li>
+<li><strong>Grounding in the physical world,</strong> current information, and calibrated uncertainty.</li>
+<li><strong>Practical limits:</strong> the supply of high-quality text, energy cost, and the difficulty of interpreting and auditing huge models.</li>
+</ul>
+<p><strong>With 100 times less compute,</strong> I would not train from scratch (the central lesson of GPT-1 and BERT). I would start from a <strong>pre-trained open model</strong>, fine-tune it efficiently on high-quality in-domain data, distill into a smaller model for serving, use retrieval to add knowledge without larger models, and invest in data quality and evaluation, since they are cheap and high-leverage.</p>
+<h3 id="24-deploying-an-llm-in-a-hospital">24. Deploying an LLM in a hospital<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#24-deploying-an-llm-in-a-hospital" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>List the failure modes that worry you most (wrong but confident answers, privacy, bias, over-reliance), and the safeguards and evaluations you would require before use.</p>
+</blockquote>
+<p><strong>Answer.</strong> Main failure modes:</p>
+<ul>
+<li><strong>Confident errors:</strong> a wrong dose or a fabricated reference stated fluently.</li>
+<li><strong>Omissions and outdated guidance.</strong></li>
+<li><strong>Privacy:</strong> leakage of patient data.</li>
+<li><strong>Bias:</strong> worse performance for some patient groups.</li>
+<li><strong>Over-reliance</strong> (automation bias) by busy clinicians.</li>
+<li><strong>Manipulation through inputs,</strong> such as text embedded in records that tries to redirect the model.</li>
+</ul>
+<p><strong>Safeguards before use:</strong></p>
+<ol>
+<li>Start with <strong>low-risk, reviewable uses</strong> (drafting notes and summaries that a clinician checks), not autonomous decisions.</li>
+<li><strong>Ground answers in the patient record and approved guidelines,</strong> with citations a clinician can verify.</li>
+<li>Keep <strong>human sign-off</strong> and an audit log.</li>
+<li>Allow the system to say “I don’t know,” with calibrated confidence.</li>
+<li><strong>Privacy controls:</strong> local deployment, de-identification, access limits.</li>
+<li><strong>Evaluate</strong> accuracy weighted by error severity, subgroup performance, and time saved, first in a <strong>silent-mode pilot</strong>, then with monitoring for drift and a clear rollback and incident-reporting process.</li>
+</ol>
+<h3 id="25-cost-and-energy">25. Cost and energy<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#25-cost-and-energy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>Training and serving large models consumes substantial energy. How would you weigh that against the benefits? What would you do to reduce it?</p>
+</blockquote>
+<p><strong>Answer.</strong> I would weigh the <strong>energy per useful outcome</strong> against the value of the application and the alternative, and not treat all use alike. A medical or scientific use that saves substantial effort is different from generating filler content. Two points complicate this:</p>
+<ul>
+<li>Training is a one-time cost, but <strong>serving millions of queries</strong> can dominate total energy over time.</li>
+<li><strong>Rebound effects:</strong> cheaper, easier AI leads to much more use.</li>
+<li>The environmental impact also depends on the electricity source and on cooling water.</li>
+</ul>
+<p><strong>To reduce it:</strong> use the smallest model that does the job, route simple queries to small models, distill and quantize models, cache repeated work, reuse pre-trained models and fine-tune instead of training from scratch, schedule heavy jobs for low-carbon times and places, and measure and report energy use so it can be optimized. (See <a href="../../generative-ai/energy-use-of-ai-models" class="internal internal-link alias" data-slug="generative-ai/energy-use-of-ai-models">Energy Use of AI Models</a> for numbers; this answer stays qualitative.)</p>
+<h3 id="26-meaning-of-understand">26. Meaning of “understand”<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#26-meaning-of-understand" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>If a model can answer questions about a story correctly, does it understand the story? What evidence would change your mind either way?</p>
+</blockquote>
+<p><strong>Answer.</strong> It depends on what “understand” means, so I would state my definition. A <strong>functional</strong> definition says understanding is the ability to answer varied questions, handle paraphrases and counterfactuals, and use the knowledge to act. A <strong>stricter</strong> definition requires an internal model of the situation, grounding in the world, and the ability to explain and transfer.</p>
+<p>Evidence for: correct answers to new questions, consistency under paraphrase, and interpretability studies showing internal representations of entities and their relations. Evidence against: failures on small perturbations, answers that rely on surface patterns, inconsistency, and hallucinations on the same material.</p>
+<p><strong>What would change my mind:</strong> robust performance on counterfactual edits, new facts introduced in context, and problems created after the training cutoff would move me toward “yes”. Systematic failures that look like pattern matching, or a model that answers correctly but cannot use the same knowledge to act or justify, would move me toward “no”. I would call it <strong>partial understanding that is useful but brittle</strong>, rather than a yes or no.</p>
+<h3 id="27-the-next-bottleneck">27. The next bottleneck<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#27-the-next-bottleneck" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>If you believe the Transformer will be replaced or extended, which of its assumptions (fixed context, quadratic attention, next-token training, text-only input) do you think is the weakest, and what would you try instead?</p>
+</blockquote>
+<p><strong>Answer.</strong> I think the weakest assumption is learning only from <strong>static text with a next-token objective</strong>. A model trained this way imitates what people wrote. It cannot act, test a hypothesis, check whether its claims are true, or learn from the consequences after deployment.</p>
+<p>What I would try, in the spirit of this course:</p>
+<ul>
+<li><strong>Reinforcement learning on verifiable outcomes,</strong> so the model is rewarded for being right, not for sounding right.</li>
+<li><strong>World models and multimodal input,</strong> so it learns how actions change the world.</li>
+<li><strong>Persistent memory and continual learning,</strong> so it does not need a retrain to update its knowledge.</li>
+</ul>
+<p>Other assumptions are also candidates: quadratic attention and fixed context are being attacked by sparse, retrieval-based, and state-space approaches, but they look more like engineering limits than conceptual ones.</p>
+<h3 id="28-a-system-from-scratch">28. A system from scratch<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#28-a-system-from-scratch" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>Pick a real application you care about (for example tutoring, code review, accessibility, scientific literature search). Describe the system you would build using at least two ideas from this course, and say how you would measure success and what could go wrong.</p>
+</blockquote>
+<p><strong>Answer.</strong> <strong>An AI tutor for introductory programming.</strong></p>
+<ol>
+<li><strong>Pre-train, then adapt:</strong> start from a pre-trained decoder language model and fine-tune it (or prompt it) on tutoring dialogues, so it learns to give hints instead of answers.</li>
+<li><strong>A reward model from preferences:</strong> teachers compare two tutor replies (“which helps the student more?”). Train a reward model with the Bradley-Terry loss from the human-preferences paper, then improve the tutor with RL against it, keeping the feedback <strong>online</strong> as the tutor’s behavior changes.</li>
+<li><strong>Search guided by a learned value:</strong> generate several candidate hints, and choose using a value model that predicts the student’s later learning gain (trained from outcomes such as later quizzes, which is a delayed-reward, credit-assignment problem). Running the student’s code gives a verifiable signal.</li>
+</ol>
+<p><strong>Measuring success:</strong> learning gains (pre/post tests and retention weeks later), not satisfaction alone; fairness across student groups; and a silent-mode pilot and an A/B test before wide use.</p>
+<p><strong>What could go wrong:</strong></p>
+<ul>
+<li><strong>Approval is not learning:</strong> students may rate answer-giving highly, so the reward model could teach the tutor to give answers (reward hacking). Reward long-term outcomes and cap approval-based reward.</li>
+<li><strong>Wrong explanations</strong> (hallucinations): verify by running the code.</li>
+<li><strong>Over-reliance</strong> and reduced struggle.</li>
+<li><strong>Privacy of minors’ data.</strong></li>
+<li><strong>Loss of teacher trust:</strong> keep teachers in the loop.</li>
+</ul>
+<p><em>The answers are one reasonable view, not the only one. Claims about the papers were checked against them: <a href="https://arxiv.org/abs/1706.03762" class="external external-link" target="_blank">Attention Is All You Need<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <a href="https://arxiv.org/abs/1810.04805" class="external external-link" target="_blank">BERT<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, and <a href="https://arxiv.org/abs/1706.03741" class="external external-link" target="_blank">Deep Reinforcement Learning from Human Preferences<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>. Everything else is general knowledge or opinion.</em></p></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc"><button type="button" class="toc-header" aria-controls="toc-120" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#a-attention-and-the-transformer" data-for="a-attention-and-the-transformer">A. Attention and the Transformer</a></li><li class="depth-1"><a href="#1-why-attention-replaced-recurrence" data-for="1-why-attention-replaced-recurrence">1. Why attention replaced recurrence</a></li><li class="depth-1"><a href="#2-long-inputs" data-for="2-long-inputs">2. Long inputs</a></li><li class="depth-1"><a href="#3-position-in-other-data" data-for="3-position-in-other-data">3. Position in other data</a></li><li class="depth-1"><a href="#4-what-do-heads-learn" data-for="4-what-do-heads-learn">4. What do heads learn?</a></li><li class="depth-1"><a href="#5-designing-masks" data-for="5-designing-masks">5. Designing masks</a></li><li class="depth-0"><a href="#b-pre-training-gpt-and-bert" data-for="b-pre-training-gpt-and-bert">B. Pre-training, GPT, and BERT</a></li><li class="depth-1"><a href="#6-choosing-an-architecture" data-for="6-choosing-an-architecture">6. Choosing an architecture</a></li><li class="depth-1"><a href="#7-why-next-token-prediction-won" data-for="7-why-next-token-prediction-won">7. Why next-token prediction won</a></li><li class="depth-1"><a href="#8-when-pre-training-hurts" data-for="8-when-pre-training-hurts">8. When pre-training hurts</a></li><li class="depth-1"><a href="#9-fine-tuning-versus-prompting" data-for="9-fine-tuning-versus-prompting">9. Fine-tuning versus prompting</a></li><li class="depth-1"><a href="#10-train-test-mismatch" data-for="10-train-test-mismatch">10. Train-test mismatch</a></li><li class="depth-1"><a href="#11-the-role-of-data" data-for="11-the-role-of-data">11. The role of data</a></li><li class="depth-1"><a href="#12-what-do-benchmarks-measure" data-for="12-what-do-benchmarks-measure">12. What do benchmarks measure?</a></li><li class="depth-0"><a href="#c-learning-from-human-feedback" data-for="c-learning-from-human-feedback">C. Learning from human feedback</a></li><li class="depth-1"><a href="#13-where-comparisons-break-down" data-for="13-where-comparisons-break-down">13. Where comparisons break down</a></li><li class="depth-1"><a href="#14-reward-hacking" data-for="14-reward-hacking">14. Reward hacking</a></li><li class="depth-1"><a href="#15-whose-preferences" data-for="15-whose-preferences">15. Whose preferences?</a></li><li class="depth-1"><a href="#16-rewards-demonstrations-or-preferences" data-for="16-rewards-demonstrations-or-preferences">16. Rewards, demonstrations, or preferences</a></li><li class="depth-1"><a href="#17-manipulation-and-feedback-loops" data-for="17-manipulation-and-feedback-loops">17. Manipulation and feedback loops</a></li><li class="depth-0"><a href="#d-reinforcement-learning-and-alphazero" data-for="d-reinforcement-learning-and-alphazero">D. Reinforcement learning and AlphaZero</a></li><li class="depth-1"><a href="#18-credit-assignment-outside-games" data-for="18-credit-assignment-outside-games">18. Credit assignment outside games</a></li><li class="depth-1"><a href="#19-exploration-versus-exploitation" data-for="19-exploration-versus-exploitation">19. Exploration versus exploitation</a></li><li class="depth-1"><a href="#20-what-makes-games-special" data-for="20-what-makes-games-special">20. What makes games special?</a></li><li class="depth-1"><a href="#21-slow-thinking-teaches-fast-intuition" data-for="21-slow-thinking-teaches-fast-intuition">21. Slow thinking teaches fast intuition</a></li><li class="depth-1"><a href="#22-policy-value-or-both" data-for="22-policy-value-or-both">22. Policy, value, or both</a></li><li class="depth-0"><a href="#e-cross-cutting-and-applied" data-for="e-cross-cutting-and-applied">E. Cross-cutting and applied</a></li><li class="depth-1"><a href="#23-what-scaling-does-and-doesnt-do" data-for="23-what-scaling-does-and-doesnt-do">23. What scaling does and doesn’t do</a></li><li class="depth-1"><a href="#24-deploying-an-llm-in-a-hospital" data-for="24-deploying-an-llm-in-a-hospital">24. Deploying an LLM in a hospital</a></li><li class="depth-1"><a href="#25-cost-and-energy" data-for="25-cost-and-energy">25. Cost and energy</a></li><li class="depth-1"><a href="#26-meaning-of-understand" data-for="26-meaning-of-understand">26. Meaning of “understand”</a></li><li class="depth-1"><a href="#27-the-next-bottleneck" data-for="27-the-next-bottleneck">27. The next bottleneck</a></li><li class="depth-1"><a href="#28-a-system-from-scratch" data-for="28-a-system-from-scratch">28. A system from scratch</a></li><li class="overflow-end"></li></ul></div></div><footer class="harbor-footer"><nav class="harbor-footer-links" aria-label="Social"><a href="https://www.linkedin.com/in/engindenizdogu/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/engindenizdogu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://x.com/denizdou" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:e.denizdogu@gmail.com">Email</a></nav><a class="harbor-top-button" href="#quartz-root" data-no-popover="true">Back to top <span aria-hidden="true">↑</span></a></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-474558e9.js" type="module" data-persist="true"></script></html>

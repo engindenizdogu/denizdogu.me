@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>Big Data Fundamentals and Architecture | Deniz Dogu</title><meta charset="utf-8"/><link rel="preload" href="../../index-29320cad.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&amp;family=Manrope:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Deniz Dogu"/><meta property="og:title" content="Big Data Fundamentals and Architecture | Deniz Dogu"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Big Data Fundamentals and Architecture | Deniz Dogu"/><meta name="twitter:description" content="Big data describes datasets that are too large, too fast, or too messy for a single machine or a traditional database to store and process."/><meta property="og:description" content="Big data describes datasets that are too large, too fast, or too messy for a single machine or a traditional database to store and process."/><meta property="og:image:alt" content="Big data describes datasets that are too large, too fast, or too messy for a single machine or a traditional database to store and process."/><meta property="twitter:domain" content="denizdogu.me"/><meta property="og:url" content="https://denizdogu.me/data-science/big-data/big-data-fundamentals-and-architecture"/><meta property="twitter:url" content="https://denizdogu.me/data-science/big-data/big-data-fundamentals-and-architecture"/><link rel="canonical" href="https://denizdogu.me/data-science/big-data/big-data-fundamentals-and-architecture"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Big data describes datasets that are too large, too fast, or too messy for a single machine or a traditional database to store and process."/><meta name="generator" content="Quartz"/><link href="../../index-29320cad.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7f220492.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-5355ef26.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-3211082a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree%3Awght%40500%3B600%3B700&amp;family=Manrope%3Aital%2Cwght%400%2C400%3B0%2C500%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C500%3B1%2C600%3B1%2C700&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://denizdogu.me/data-science/big-data/big-data-fundamentals-and-architecture-og-image.webp"/><meta property="og:image:url" content="https://denizdogu.me/data-science/big-data/big-data-fundamentals-and-architecture-og-image.webp"/><meta name="twitter:image" content="https://denizdogu.me/data-science/big-data/big-data-fundamentals-and-architecture-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="data-science/big-data/big-data-fundamentals-and-architecture" data-basepath><div id="quartz-root" class="page" data-frame="harbor"><div id="quartz-body"><div class="harbor-topbar"><div class="harbor-topbar-inner"><a class="harbor-brand" href="../..">Deniz Dogu</a><nav class="harbor-nav" aria-label="Primary"><a href="../../">Home</a><a href="../../experience">Experience</a><a href="../../portfolio/">Portfolio</a><a href="../../toc">Knowledge Base</a></nav><div class="harbor-actions"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div></div><div class="left sidebar"><div class="mobile-only"><div class="spacer"></div></div><div class="explorer nav-files-container" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-67" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-67" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../data-science/">Data Science</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../data-science/big-data/">Big Data</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Big Data Fundamentals and Architecture</a></div></nav><h1 class="article-title">Big Data Fundamentals and Architecture</h1><p show-comma="true" class="content-meta"><time datetime="2026-10-11T04:31:15.000Z">Oct 11, 2026</time><span>4 min read</span></p><ul class="tags"><li><a href="../../tags/data-science" class="internal tag-link">data-science</a></li><li><a href="../../tags/big-data" class="internal tag-link">big-data</a></li><li><a href="../../tags/architecture" class="internal tag-link">architecture</a></li><li><a href="../../tags/auto-captured" class="internal tag-link">auto-captured</a></li></ul></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><p><strong>Big data</strong> describes datasets that are too large, too fast, or too messy for a single machine or a traditional database to store and process. The defining move is architectural: instead of buying a bigger server (vertical scaling), spread data and computation across many cheap machines (horizontal scaling). Every tool in this section, from <a href="../../data-science/big-data/hadoop-and-mapreduce" class="internal internal-link alias" data-slug="data-science/big-data/hadoop-and-mapreduce">Hadoop and MapReduce</a> to <a href="../../data-science/big-data/apache-spark" class="internal internal-link alias" data-slug="data-science/big-data/apache-spark">Apache Spark</a>, is a way of making that spreading practical.</p>
+<h2 id="the-four-vs">The Four Vs<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#the-four-vs" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">V</th><th style="text-align:left;">Meaning</th><th style="text-align:left;">Typical pressure it creates</th><th style="text-align:left;">Tools that address it</th></tr></thead><tbody><tr><td style="text-align:left;">Volume</td><td style="text-align:left;">Sheer scale: terabytes to petabytes from sensors, logs, transactions, social media</td><td style="text-align:left;">Storage that grows by adding nodes</td><td style="text-align:left;">HDFS, Amazon S3, object storage</td></tr><tr><td style="text-align:left;">Velocity</td><td style="text-align:left;">Rate at which data arrives and must be handled</td><td style="text-align:left;">Low-latency ingestion and processing</td><td style="text-align:left;">Kafka, Flink, Spark Streaming (<a href="../../data-science/big-data/stream-processing-and-event-streaming" class="internal internal-link alias" data-slug="data-science/big-data/stream-processing-and-event-streaming">Stream Processing and Event Streaming</a>)</td></tr><tr><td style="text-align:left;">Variety</td><td style="text-align:left;">Structured (tables), semi-structured (JSON, XML), unstructured (text, images, video)</td><td style="text-align:left;">Flexible schemas and formats</td><td style="text-align:left;">NoSQL stores, data lakes (<a href="../../software-engineering/database-types" class="internal internal-link alias" data-slug="software-engineering/database-types">Database Types</a>)</td></tr><tr><td style="text-align:left;">Veracity</td><td style="text-align:left;">Trustworthiness: noise, gaps, duplicates, bias</td><td style="text-align:left;">Cleaning and validation before analysis</td><td style="text-align:left;">ETL pipelines, data quality checks</td></tr></tbody></table></div>
+<p>Some authors add a fifth V, <strong>Value</strong>: data only matters if analysis turns it into decisions.</p>
+<h2 id="core-challenges">Core Challenges<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#core-challenges" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><strong>Storage:</strong> keep petabytes durable and available, with redundancy so one disk failure loses nothing.</li>
+<li><strong>Processing:</strong> a single-machine program cannot scan that much data in reasonable time, so work must be split across a cluster.</li>
+<li><strong>Analysis:</strong> extracting patterns from huge, fast, heterogeneous data calls for scalable ML (<a href="../../data-science/big-data/distributed-machine-learning-and-graph-processing" class="internal internal-link alias" data-slug="data-science/big-data/distributed-machine-learning-and-graph-processing">Distributed Machine Learning and Graph Processing</a>).</li>
+<li><strong>Data quality:</strong> large datasets accumulate noise, anomalies, and sampling bias.</li>
+<li><strong>Security and privacy:</strong> sensitive data raises access-control, encryption, and regulatory duties (GDPR, HIPAA, CCPA).</li>
+</ul>
+<h2 id="layered-reference-architecture">Layered Reference Architecture<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#layered-reference-architecture" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart LR\n    S[\&quot;Sources&lt;br/>apps, sensors, logs, databases\&quot;] --> I[\&quot;Ingestion&lt;br/>Kafka, Flume, Sqoop, NiFi\&quot;]\n    I --> ST[\&quot;Storage&lt;br/>HDFS, S3, NoSQL\&quot;]\n    ST --> P[\&quot;Processing&lt;br/>MapReduce, Spark, Flink\&quot;]\n    P --> A[\&quot;Access&lt;br/>Hive, Presto, Cassandra, MongoDB\&quot;]\n    A --> C[\&quot;Consumption&lt;br/>Tableau, Power BI, Superset\&quot;]\n    I -. \&quot;streaming path\&quot; .-> P&quot;">flowchart LR
+    S[&quot;Sources&lt;br/>apps, sensors, logs, databases&quot;] --> I[&quot;Ingestion&lt;br/>Kafka, Flume, Sqoop, NiFi&quot;]
+    I --> ST[&quot;Storage&lt;br/>HDFS, S3, NoSQL&quot;]
+    ST --> P[&quot;Processing&lt;br/>MapReduce, Spark, Flink&quot;]
+    P --> A[&quot;Access&lt;br/>Hive, Presto, Cassandra, MongoDB&quot;]
+    A --> C[&quot;Consumption&lt;br/>Tableau, Power BI, Superset&quot;]
+    I -. &quot;streaming path&quot; .-> P
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Layer</th><th style="text-align:left;">Job</th><th style="text-align:left;">Example tools</th></tr></thead><tbody><tr><td style="text-align:left;">Ingestion</td><td style="text-align:left;">Capture batch and streaming data from sources</td><td style="text-align:left;">Kafka, Flume, Sqoop, NiFi (<a href="../../data-science/big-data/big-data-integration-and-orchestration" class="internal internal-link alias" data-slug="data-science/big-data/big-data-integration-and-orchestration">Big Data Integration and Orchestration</a>)</td></tr><tr><td style="text-align:left;">Storage</td><td style="text-align:left;">Hold data durably across many nodes</td><td style="text-align:left;">HDFS, Amazon S3, Google Cloud Storage</td></tr><tr><td style="text-align:left;">Processing</td><td style="text-align:left;">Transform and analyze at scale</td><td style="text-align:left;">MapReduce, Spark, Flink</td></tr><tr><td style="text-align:left;">Access</td><td style="text-align:left;">Let users and apps query results</td><td style="text-align:left;">SQL engines (Hive, Presto), NoSQL stores</td></tr><tr><td style="text-align:left;">Consumption</td><td style="text-align:left;">Dashboards and BI</td><td style="text-align:left;">Tableau, Power BI, Apache Superset</td></tr></tbody></table></div>
+<p>Two well-known patterns combine the batch and streaming paths. The <strong>Lambda architecture</strong> runs a batch layer (accurate, slow) alongside a speed layer (approximate, fast) and merges their views. The <strong>Kappa architecture</strong> simplifies this by treating everything as a stream and reprocessing the log when logic changes.</p>
+<h2 id="storage-options">Storage Options<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#storage-options" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Option</th><th style="text-align:left;">How it stores data</th><th style="text-align:left;">Strengths</th><th style="text-align:left;">Examples</th></tr></thead><tbody><tr><td style="text-align:left;">Distributed file system</td><td style="text-align:left;">Large files split into blocks replicated across nodes</td><td style="text-align:left;">High-throughput sequential reads, fault tolerance</td><td style="text-align:left;">HDFS</td></tr><tr><td style="text-align:left;">Object storage</td><td style="text-align:left;">Flat namespace of objects plus metadata</td><td style="text-align:left;">Cheap, near-unlimited scale, ideal for media and data lakes</td><td style="text-align:left;">Amazon S3, MinIO, Google Cloud Storage</td></tr><tr><td style="text-align:left;">Block storage</td><td style="text-align:left;">Fixed-size blocks behind a volume</td><td style="text-align:left;">Low latency for databases and VMs</td><td style="text-align:left;">Amazon EBS, Azure Managed Disks</td></tr><tr><td style="text-align:left;">Hybrid</td><td style="text-align:left;">On-premises plus cloud</td><td style="text-align:left;">Balances control, cost, and elasticity</td><td style="text-align:left;">Mixed deployments</td></tr><tr><td style="text-align:left;">NoSQL databases</td><td style="text-align:left;">Key-value, document, column-family, or graph models</td><td style="text-align:left;">Low-latency reads and writes at scale</td><td style="text-align:left;">Redis, MongoDB, Cassandra, Neo4j</td></tr></tbody></table></div>
+<p>A <strong>data lake</strong> keeps raw data in cheap object or distributed storage and applies structure when it is read (schema-on-read). A <strong>data warehouse</strong> stores cleaned, modelled data for fast SQL analytics (schema-on-write).</p>
+<h2 id="distributed-computing-in-one-page">Distributed Computing in One Page<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#distributed-computing-in-one-page" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>A <strong>distributed system</strong> is a set of networked machines (nodes) cooperating on one task. Four principles recur:</p>
+<ol>
+<li><strong>Scalability:</strong> add nodes to handle more work.</li>
+<li><strong>Fault tolerance:</strong> keep running when nodes fail, typically via replication and by re-running lost tasks.</li>
+<li><strong>Consistency:</strong> keep copies of data in agreement across nodes.</li>
+<li><strong>Concurrency control:</strong> coordinate simultaneous access to shared resources.</li>
+</ol>
+<h3 id="cap-theorem">CAP theorem<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#cap-theorem" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Under a network <strong>partition</strong> a distributed store must choose between <strong>consistency</strong> (every read sees the latest write) and <strong>availability</strong> (every request gets a response). Since partitions cannot be ruled out in practice, systems are often described as CP or AP. Roughly, MongoDB leans consistent and Cassandra leans available. Details and the ACID vs BASE contrast live in <a href="../../software-engineering/database-selection" class="internal internal-link alias" data-slug="software-engineering/database-selection">Database Selection</a>.</p>
+<h3 id="standing-trade-offs">Standing trade-offs<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#standing-trade-offs" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Performance vs. complexity:</strong> parallel systems are fast but need careful coordination.</li>
+<li><strong>Fault tolerance vs. consistency:</strong> strong consistency across replicas costs latency and availability.</li>
+<li><strong>Latency vs. throughput:</strong> tuning for fast individual responses usually lowers total work per second, and the reverse.</li>
+</ul>
+<h2 id="where-big-data-is-used">Where Big Data Is Used<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#where-big-data-is-used" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Sector</th><th style="text-align:left;">Typical applications</th></tr></thead><tbody><tr><td style="text-align:left;">Healthcare</td><td style="text-align:left;">Outbreak prediction, genomics-driven personalized medicine, hospital staffing</td></tr><tr><td style="text-align:left;">Finance</td><td style="text-align:left;">Fraud and anomaly detection, risk scoring, high-frequency trading</td></tr><tr><td style="text-align:left;">Retail</td><td style="text-align:left;">Demand forecasting, recommendations, basket analysis</td></tr><tr><td style="text-align:left;">Telecommunications</td><td style="text-align:left;">Network traffic analysis, churn prediction</td></tr><tr><td style="text-align:left;">Manufacturing</td><td style="text-align:left;">Predictive maintenance from sensor data, defect detection</td></tr><tr><td style="text-align:left;">Energy</td><td style="text-align:left;">Smart-grid balancing, renewable generation forecasting</td></tr><tr><td style="text-align:left;">Public sector</td><td style="text-align:left;">Traffic and urban planning from IoT feeds, disaster response</td></tr></tbody></table></div>
+<h2 id="responsible-use">Responsible Use<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#responsible-use" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Large-scale collection raises ethical duties: obtain informed <strong>consent</strong>, explain how data is used (<strong>transparency</strong>), audit models for <strong>bias</strong>, and practice <strong>data minimization</strong> (collect only what is needed) plus secure deletion or anonymization at end of life. Regulations such as the EU <strong>GDPR</strong> (explicit consent, right to be forgotten), California’s <strong>CCPA</strong>, the U.S. <strong>HIPAA</strong> for health data, and Sarbanes-Oxley for financial reporting make some of these duties legally binding. Common safeguards are encryption, role-based access control, breach-response plans, and network segmentation.</p></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc"><button type="button" class="toc-header" aria-controls="toc-60" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#the-four-vs" data-for="the-four-vs">The Four Vs</a></li><li class="depth-0"><a href="#core-challenges" data-for="core-challenges">Core Challenges</a></li><li class="depth-0"><a href="#layered-reference-architecture" data-for="layered-reference-architecture">Layered Reference Architecture</a></li><li class="depth-0"><a href="#storage-options" data-for="storage-options">Storage Options</a></li><li class="depth-0"><a href="#distributed-computing-in-one-page" data-for="distributed-computing-in-one-page">Distributed Computing in One Page</a></li><li class="depth-1"><a href="#cap-theorem" data-for="cap-theorem">CAP theorem</a></li><li class="depth-1"><a href="#standing-trade-offs" data-for="standing-trade-offs">Standing trade-offs</a></li><li class="depth-0"><a href="#where-big-data-is-used" data-for="where-big-data-is-used">Where Big Data Is Used</a></li><li class="depth-0"><a href="#responsible-use" data-for="responsible-use">Responsible Use</a></li><li class="overflow-end"></li></ul></div></div><footer class="harbor-footer"><nav class="harbor-footer-links" aria-label="Social"><a href="https://www.linkedin.com/in/engindenizdogu/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/engindenizdogu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://x.com/denizdou" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:e.denizdogu@gmail.com">Email</a></nav><a class="harbor-top-button" href="#quartz-root" data-no-popover="true">Back to top <span aria-hidden="true">↑</span></a></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-474558e9.js" type="module" data-persist="true"></script></html>

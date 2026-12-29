@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>Database Selection | Deniz Dogu</title><meta charset="utf-8"/><link rel="preload" href="../index-29320cad.css" as="style"/><link rel="preload" href="../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&amp;family=Manrope:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Deniz Dogu"/><meta property="og:title" content="Database Selection | Deniz Dogu"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Database Selection | Deniz Dogu"/><meta name="twitter:description" content="Choosing the right database is one of the most consequential architectural decisions in application development."/><meta property="og:description" content="Choosing the right database is one of the most consequential architectural decisions in application development."/><meta property="og:image:alt" content="Choosing the right database is one of the most consequential architectural decisions in application development."/><meta property="twitter:domain" content="denizdogu.me"/><meta property="og:url" content="https://denizdogu.me/software-engineering/database-selection"/><meta property="twitter:url" content="https://denizdogu.me/software-engineering/database-selection"/><link rel="canonical" href="https://denizdogu.me/software-engineering/database-selection"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="Choosing the right database is one of the most consequential architectural decisions in application development."/><meta name="generator" content="Quartz"/><link href="../index-29320cad.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-7f220492.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-5355ef26.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-3211082a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree%3Awght%40500%3B600%3B700&amp;family=Manrope%3Aital%2Cwght%400%2C400%3B0%2C500%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C500%3B1%2C600%3B1%2C700&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://denizdogu.me/software-engineering/database-selection-og-image.webp"/><meta property="og:image:url" content="https://denizdogu.me/software-engineering/database-selection-og-image.webp"/><meta name="twitter:image" content="https://denizdogu.me/software-engineering/database-selection-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="software-engineering/database-selection" data-basepath><div id="quartz-root" class="page" data-frame="harbor"><div id="quartz-body"><div class="harbor-topbar"><div class="harbor-topbar-inner"><a class="harbor-brand" href="..">Deniz Dogu</a><nav class="harbor-nav" aria-label="Primary"><a href="../">Home</a><a href="../experience">Experience</a><a href="../portfolio/">Portfolio</a><a href="../toc">Knowledge Base</a></nav><div class="harbor-actions"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div></div><div class="left sidebar"><div class="mobile-only"><div class="spacer"></div></div><div class="explorer nav-files-container" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-238" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-238" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../software-engineering/">Software Engineering</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Database Selection</a></div></nav><h1 class="article-title">Database Selection</h1><p show-comma="true" class="content-meta"><time datetime="2026-09-30T03:26:55.000Z">Sep 30, 2026</time><span>8 min read</span></p><ul class="tags"><li><a href="../tags/software" class="internal tag-link">software</a></li><li><a href="../tags/databases" class="internal tag-link">databases</a></li><li><a href="../tags/architecture" class="internal tag-link">architecture</a></li><li><a href="../tags/system-design" class="internal tag-link">system-design</a></li></ul></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><p>Choosing the right database is one of the most consequential architectural decisions in application development. A poor choice can lead to performance bottlenecks, scaling nightmares, and expensive migrations. This note provides a structured framework for evaluating and selecting a database engine.</p>
+<h2 id="the-query-first-strategy">The Query-First Strategy<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#the-query-first-strategy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Before evaluating any specific product, write out your application’s most critical, frequent, and expensive queries. Different database engines are physically optimized for different “shapes” of data retrieval:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Query Shape</th><th style="text-align:left;">Description</th><th style="text-align:left;">Optimal Engine Type</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>Point Lookups</strong></td><td style="text-align:left;">Retrieving a single record by a unique key</td><td style="text-align:left;">Key-Value stores (Redis, DynamoDB)</td></tr><tr><td style="text-align:left;"><strong>Complex Joins</strong></td><td style="text-align:left;">Linking multiple normalized entities together</td><td style="text-align:left;">Relational (PostgreSQL, MySQL)</td></tr><tr><td style="text-align:left;"><strong>Aggregations</strong></td><td style="text-align:left;">Scanning large datasets for analytics (SUM, AVG)</td><td style="text-align:left;">Columnar / OLAP (ClickHouse, BigQuery)</td></tr><tr><td style="text-align:left;"><strong>Vector Similarity</strong></td><td style="text-align:left;">Searching by semantic meaning / embedding distance</td><td style="text-align:left;">Vector DBs (Pinecone, Milvus, Weaviate)</td></tr><tr><td style="text-align:left;"><strong>Graph Traversals</strong></td><td style="text-align:left;">Exploring deep, multi-hop relationships</td><td style="text-align:left;">Graph DBs (Neo4j, Amazon Neptune)</td></tr><tr><td style="text-align:left;"><strong>Time-Range Scans</strong></td><td style="text-align:left;">Querying sequential data by time windows</td><td style="text-align:left;">Time-Series DBs (InfluxDB, TimescaleDB)</td></tr></tbody></table></div>
+<p>If you design your queries first, the database choice often becomes obvious based on which engine handles those specific operations most efficiently.</p>
+<h2 id="core-selection-criteria">Core Selection Criteria<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#core-selection-criteria" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Evaluate every candidate database against these fundamental dimensions:</p>
+<h3 id="1-data-model-and-structure">1. Data Model and Structure<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-data-model-and-structure" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Structured data</strong> with well-defined schemas and relationships → Relational (SQL).</li>
+<li><strong>Semi-structured / evolving schemas</strong> (JSON-like documents) → Document stores.</li>
+<li><strong>Highly connected data</strong> where relationships are first-class citizens → Graph databases.</li>
+<li><strong>Simple key-to-value mappings</strong> → Key-Value stores.</li>
+</ul>
+<h3 id="2-workload-pattern">2. Workload Pattern<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-workload-pattern" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Read-heavy:</strong> Applications serving dashboards, search results, or content pages. Caching layers (Redis) and read replicas help here.</li>
+<li><strong>Write-heavy:</strong> Logging pipelines, telemetry ingestion, IoT sensor streams. <a href="../software-engineering/database-indexing-strategies" class="internal internal-link alias" data-slug="software-engineering/database-indexing-strategies">LSM-tree based</a> engines excel at sequential write throughput.</li>
+<li><strong>Mixed (OLTP):</strong> Standard transactional applications (e-commerce, SaaS). Relational databases with B-tree indexes are the default.</li>
+<li><strong>Analytical (OLAP):</strong> Business intelligence and reporting. Columnar stores scan and aggregate large datasets efficiently.</li>
+</ul>
+<blockquote>
+<p>Never run heavy analytical queries directly on your primary transactional database. This causes lock contention and API timeouts. Use a separate analytical store or read replica.</p>
+</blockquote>
+<h3 id="3-consistency-requirements">3. Consistency Requirements<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-consistency-requirements" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>This is governed by two foundational concepts: <strong><a href="#acid-vs-base" class="internal internal-link alias">ACID vs BASE</a></strong> and the <strong><a href="#the-cap-theorem" class="internal internal-link alias">The CAP Theorem</a></strong>.</p>
+<ul>
+<li><strong>Strict consistency (ACID):</strong> Required for financial transactions, inventory management, order processing. Choose a relational database.</li>
+<li><strong>Eventual consistency (BASE):</strong> Acceptable for social feeds, recommendation caches, analytics counters. NoSQL databases trade consistency for availability and speed.</li>
+</ul>
+<h3 id="4-scalability-model">4. Scalability Model<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-scalability-model" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Vertical scaling (scale up):</strong> Adding more CPU, RAM, and disk to a single server. Simpler to manage but has a hard ceiling. Traditional RDBMS default to this model.</li>
+<li><strong>Horizontal scaling (scale out):</strong> Distributing data across multiple nodes via sharding or replication. Required for web-scale applications. NoSQL and NewSQL databases are designed for this.</li>
+</ul>
+<h3 id="5-operational-considerations">5. Operational Considerations<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-operational-considerations" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Managed vs. self-hosted:</strong> Managed services (AWS RDS, Google Cloud SQL, MongoDB Atlas) reduce operational burden but increase vendor lock-in and cost.</li>
+<li><strong>Team expertise:</strong> A highly scalable distributed database is worthless if the team cannot tune, monitor, and debug it. Factor in the learning curve.</li>
+<li><strong>Ecosystem and tooling:</strong> ORM support, migration tools, monitoring dashboards, community size, and documentation quality all matter for long-term productivity.</li>
+<li><strong>Cost model:</strong> Licensing, storage, compute, and I/O costs vary dramatically. Some cloud databases charge per-read/write operation, which can produce surprises at scale.</li>
+</ul>
+<h3 id="6-ai-and-modern-workloads">6. AI and Modern Workloads<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6-ai-and-modern-workloads" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>With the rise of LLMs and Retrieval Augmented Generation (RAG), native vector search capability is increasingly important. Some relational databases (PostgreSQL via <code>pgvector</code>) now support this, while purpose-built vector databases offer more advanced features like metadata filtering and hybrid search.</p>
+<hr/>
+<h2 id="theoretical-foundations">Theoretical Foundations<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#theoretical-foundations" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="acid-vs-base">ACID vs BASE<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#acid-vs-base" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>ACID and BASE represent two opposing philosophies for managing transactions and data integrity.</p>
+<p><strong>ACID (Atomicity, Consistency, Isolation, Durability)</strong> is the traditional model for relational databases. It prioritizes strict data integrity:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Property</th><th style="text-align:left;">Meaning</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>Atomicity</strong></td><td style="text-align:left;">Transactions are all-or-nothing. If any part fails, the entire transaction rolls back.</td></tr><tr><td style="text-align:left;"><strong>Consistency</strong></td><td style="text-align:left;">The database transitions from one valid state to another, enforcing all defined rules and constraints.</td></tr><tr><td style="text-align:left;"><strong>Isolation</strong></td><td style="text-align:left;">Concurrent transactions do not interfere with each other; they appear to execute sequentially.</td></tr><tr><td style="text-align:left;"><strong>Durability</strong></td><td style="text-align:left;">Once a transaction is committed, it persists permanently, even after a system crash.</td></tr></tbody></table></div>
+<p><strong>BASE (Basically Available, Soft-state, Eventually consistent)</strong> is the model adopted by many NoSQL databases to achieve massive scale:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Property</th><th style="text-align:left;">Meaning</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>Basically Available</strong></td><td style="text-align:left;">The system guarantees a response for every request, though it may not be the most current data.</td></tr><tr><td style="text-align:left;"><strong>Soft-state</strong></td><td style="text-align:left;">The system state may change over time without user input, as data propagates across nodes.</td></tr><tr><td style="text-align:left;"><strong>Eventually Consistent</strong></td><td style="text-align:left;">All replicas will converge to the same state given enough time, but reads may temporarily return stale data.</td></tr></tbody></table></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Dimension</th><th style="text-align:left;">ACID</th><th style="text-align:left;">BASE</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>Primary Goal</strong></td><td style="text-align:left;">Data integrity and correctness</td><td style="text-align:left;">Availability and scalability</td></tr><tr><td style="text-align:left;"><strong>Consistency</strong></td><td style="text-align:left;">Immediate / Strong</td><td style="text-align:left;">Eventual</td></tr><tr><td style="text-align:left;"><strong>Performance</strong></td><td style="text-align:left;">Can be slower due to strict locking</td><td style="text-align:left;">Generally faster and more scalable</td></tr><tr><td style="text-align:left;"><strong>Typical Use</strong></td><td style="text-align:left;">Financial systems, ERP, inventory</td><td style="text-align:left;">Social networks, analytics, web apps</td></tr></tbody></table></div>
+<h3 id="the-cap-theorem">The CAP Theorem<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#the-cap-theorem" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>The CAP theorem (Brewer’s theorem) states that in a distributed data store, you can only simultaneously guarantee <strong>two</strong> of three properties:</p>
+<ul>
+<li><strong>Consistency (C):</strong> Every read receives the most recent write. All nodes see the same data at the same time (linearizability).</li>
+<li><strong>Availability (A):</strong> Every request receives a non-error response, without guarantee that it contains the most recent write.</li>
+<li><strong>Partition Tolerance (P):</strong> The system continues to operate despite network failures that prevent nodes from communicating.</li>
+</ul>
+<p>Since network partitions are <strong>inevitable</strong> in distributed systems, the real choice is between <strong>CP</strong> and <strong>AP</strong>:</p>
+<ul>
+<li><strong>CP (Consistency + Partition Tolerance):</strong> Prioritizes correctness. During a partition, the system may refuse requests to prevent serving stale data. Examples: HBase, MongoDB (default config), Redis Cluster.</li>
+<li><strong>AP (Availability + Partition Tolerance):</strong> Prioritizes uptime. During a partition, the system continues serving requests but may return stale data. Examples: Cassandra, DynamoDB, CouchDB.</li>
+</ul>
+<blockquote>
+<p>The term “Consistency” means different things in CAP vs. ACID. In CAP, it refers to linearizability (all nodes see the same data simultaneously). In ACID, it refers to the database satisfying all integrity constraints after a transaction.</p>
+</blockquote>
+<hr/>
+<h2 id="indexing-strategies">Indexing Strategies<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#indexing-strategies" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>The choice of underlying index structure directly impacts read/write performance. See <a href="../software-engineering/database-indexing-strategies" class="internal internal-link alias" data-slug="software-engineering/database-indexing-strategies">Database Indexing Strategies</a> for a deep dive.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Index Type</th><th style="text-align:left;">Read Speed</th><th style="text-align:left;">Write Speed</th><th style="text-align:left;">Range Queries</th><th style="text-align:left;">Best For</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>B-Tree</strong></td><td style="text-align:left;">Excellent <code>O(log n)</code></td><td style="text-align:left;">Moderate (random I/O)</td><td style="text-align:left;">Supported</td><td style="text-align:left;">General RDBMS (PostgreSQL, MySQL)</td></tr><tr><td style="text-align:left;"><strong>LSM Tree</strong></td><td style="text-align:left;">Moderate (read amplification)</td><td style="text-align:left;">Excellent (sequential I/O)</td><td style="text-align:left;">Supported</td><td style="text-align:left;">Write-heavy / NoSQL (Cassandra, RocksDB)</td></tr><tr><td style="text-align:left;"><strong>Hash Index</strong></td><td style="text-align:left;">Excellent <code>O(1)</code></td><td style="text-align:left;">Fast</td><td style="text-align:left;">Not supported</td><td style="text-align:left;">Caching, exact-match lookups (Redis)</td></tr></tbody></table></div>
+<hr/>
+<h2 id="architectural-patterns">Architectural Patterns<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#architectural-patterns" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="polyglot-persistence">Polyglot Persistence<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#polyglot-persistence" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>The “SQL vs. NoSQL” binary is outdated. Modern architectures often adopt <strong>polyglot persistence</strong>: using different databases for different parts of the same application, each chosen for its strengths.</p>
+<p><strong>Example architecture:</strong></p>
+<ul>
+<li><strong>PostgreSQL</strong> as the transactional source of truth for users, orders, and billing.</li>
+<li><strong>Redis</strong> as an in-memory cache for session data and hot queries.</li>
+<li><strong>ClickHouse</strong> for real-time analytics dashboards.</li>
+<li><strong>Pinecone</strong> for vector similarity search powering a recommendation engine.</li>
+</ul>
+<p><strong>Best practices for polyglot persistence:</strong></p>
+<ol>
+<li><strong>Define data ownership</strong> — clearly designate which database is the source of truth for each entity.</li>
+<li><strong>Use event-driven sync</strong> — use message queues (Kafka, RabbitMQ) or CDC (Change Data Capture) to keep stores synchronized.</li>
+<li><strong>Plan for eventual consistency</strong> — strict ACID compliance across multiple databases is extremely difficult.</li>
+<li><strong>Use abstraction layers</strong> — repository patterns or service APIs decouple application code from specific database implementations.</li>
+</ol>
+<p><strong>When to avoid polyglot persistence:</strong></p>
+<ul>
+<li>Small teams or tight budgets (operational overhead is significant).</li>
+<li>Strict cross-entity ACID requirements.</li>
+<li>Early-stage MVPs (prioritize simplicity until bottlenecks are clear).</li>
+</ul>
+<h3 id="core--specialized-pattern">Core + Specialized Pattern<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#core--specialized-pattern" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>The recommended modern approach for most robust applications:</p>
+<ol>
+<li><strong>Core Transactional Layer:</strong> A rock-solid relational database (typically PostgreSQL) for primary business entities and the source of truth.</li>
+<li><strong>Specialized Serving Layers:</strong> Add secondary databases only when the core database fails to meet specific latency or throughput SLAs:
+<ul>
+<li>Cache layer for sub-millisecond reads.</li>
+<li>Analytical store for heavy aggregations.</li>
+<li>Vector store for AI/ML features.</li>
+</ul>
+</li>
+</ol>
+<hr/>
+<h2 id="decision-checklist">Decision Checklist<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#decision-checklist" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Use this checklist when evaluating a database for a new project:</p>
+<ul class="contains-task-list">
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> Have I identified my most critical and expensive queries?</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> Is my data structured, semi-structured, or graph-like?</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> Is my workload read-heavy, write-heavy, or mixed?</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> Do I need strict ACID consistency or can I tolerate eventual consistency?</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> Do I need to scale horizontally (sharding) or will vertical scaling suffice?</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> Do I need vector search or other AI-native capabilities?</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> Does my team have the expertise to operate this database?</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> Have I evaluated the total cost of ownership (licensing, cloud, ops)?</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> Have I run a proof-of-concept with representative data volumes and simulated load?</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle"/> Am I choosing based on the physics of my data, not hype?</li>
+</ul>
+<hr/>
+<h2 id="common-pitfalls">Common Pitfalls<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#common-pitfalls" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li><strong>Mixing OLTP and OLAP workloads</strong> on a single database, causing lock contention.</li>
+<li><strong>Choosing based on hype</strong> rather than workload fit (e.g., adopting a distributed database for a small app).</li>
+<li><strong>Underestimating operational complexity</strong> of distributed databases.</li>
+<li><strong>Premature optimization</strong> — using polyglot persistence before understanding actual bottlenecks.</li>
+<li><strong>Ignoring migration cost</strong> — switching databases later is extremely expensive.</li>
+</ol>
+<hr/>
+<h2 id="related-notes">Related Notes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#related-notes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../software-engineering/database-types" class="internal internal-link alias" data-slug="software-engineering/database-types">Database Types</a> - Detailed comparison of relational, NoSQL, NewSQL, graph, and time-series databases.</li>
+<li><a href="../software-engineering/database-indexing-strategies" class="internal internal-link alias" data-slug="software-engineering/database-indexing-strategies">Database Indexing Strategies</a> - B-Tree, LSM Tree, and Hash Index internals.</li>
+<li><a href="../software-engineering/polyglot-programming" class="internal internal-link alias" data-slug="software-engineering/polyglot-programming">Polyglot Programming</a> - Multi-language application architectures.</li>
+</ul>
+<hr/>
+<p><em>Sources:</em></p>
+<ul>
+<li><em><a href="https://medium.com/" class="external external-link" target="_blank">Choosing the Right Database<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> - Medium</em></li>
+<li><em><a href="https://www.ibm.com/topics/cap-theorem" class="external external-link" target="_blank">CAP Theorem Explained<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> - IBM</em></li>
+<li><em><a href="https://aws.amazon.com/compare/the-difference-between-acid-and-base-database/" class="external external-link" target="_blank">ACID vs BASE<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> - AWS</em></li>
+<li><em><a href="https://bytebytego.com/" class="external external-link" target="_blank">ByteByteGo - Database Internals<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> - ByteByteGo</em></li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc"><button type="button" class="toc-header" aria-controls="toc-196" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#the-query-first-strategy" data-for="the-query-first-strategy">The Query-First Strategy</a></li><li class="depth-0"><a href="#core-selection-criteria" data-for="core-selection-criteria">Core Selection Criteria</a></li><li class="depth-1"><a href="#1-data-model-and-structure" data-for="1-data-model-and-structure">1. Data Model and Structure</a></li><li class="depth-1"><a href="#2-workload-pattern" data-for="2-workload-pattern">2. Workload Pattern</a></li><li class="depth-1"><a href="#3-consistency-requirements" data-for="3-consistency-requirements">3. Consistency Requirements</a></li><li class="depth-1"><a href="#4-scalability-model" data-for="4-scalability-model">4. Scalability Model</a></li><li class="depth-1"><a href="#5-operational-considerations" data-for="5-operational-considerations">5. Operational Considerations</a></li><li class="depth-1"><a href="#6-ai-and-modern-workloads" data-for="6-ai-and-modern-workloads">6. AI and Modern Workloads</a></li><li class="depth-0"><a href="#theoretical-foundations" data-for="theoretical-foundations">Theoretical Foundations</a></li><li class="depth-1"><a href="#acid-vs-base" data-for="acid-vs-base">ACID vs BASE</a></li><li class="depth-1"><a href="#the-cap-theorem" data-for="the-cap-theorem">The CAP Theorem</a></li><li class="depth-0"><a href="#indexing-strategies" data-for="indexing-strategies">Indexing Strategies</a></li><li class="depth-0"><a href="#architectural-patterns" data-for="architectural-patterns">Architectural Patterns</a></li><li class="depth-1"><a href="#polyglot-persistence" data-for="polyglot-persistence">Polyglot Persistence</a></li><li class="depth-1"><a href="#core--specialized-pattern" data-for="core--specialized-pattern">Core + Specialized Pattern</a></li><li class="depth-0"><a href="#decision-checklist" data-for="decision-checklist">Decision Checklist</a></li><li class="depth-0"><a href="#common-pitfalls" data-for="common-pitfalls">Common Pitfalls</a></li><li class="depth-0"><a href="#related-notes" data-for="related-notes">Related Notes</a></li><li class="overflow-end"></li></ul></div></div><footer class="harbor-footer"><nav class="harbor-footer-links" aria-label="Social"><a href="https://www.linkedin.com/in/engindenizdogu/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/engindenizdogu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://x.com/denizdou" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:e.denizdogu@gmail.com">Email</a></nav><a class="harbor-top-button" href="#quartz-root" data-no-popover="true">Back to top <span aria-hidden="true">↑</span></a></footer></div></div></body><script src="../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../postscript-474558e9.js" type="module" data-persist="true"></script></html>

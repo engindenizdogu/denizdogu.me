@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>Transformer, GPT and BERT Q&amp;A | Deniz Dogu</title><meta charset="utf-8"/><link rel="preload" href="../index-29320cad.css" as="style"/><link rel="preload" href="../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&amp;family=Manrope:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Deniz Dogu"/><meta property="og:title" content="Transformer, GPT and BERT Q&amp;A | Deniz Dogu"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Transformer, GPT and BERT Q&amp;A | Deniz Dogu"/><meta name="twitter:description" content="Study guide in question-and-answer form, conceptual focus. Each answer starts with a short version, followed by details."/><meta property="og:description" content="Study guide in question-and-answer form, conceptual focus. Each answer starts with a short version, followed by details."/><meta property="og:image:alt" content="Study guide in question-and-answer form, conceptual focus. Each answer starts with a short version, followed by details."/><meta property="twitter:domain" content="denizdogu.me"/><meta property="og:url" content="https://denizdogu.me/natural-language-processing/transformer,-gpt-and-bert-q-and-a"/><meta property="twitter:url" content="https://denizdogu.me/natural-language-processing/transformer,-gpt-and-bert-q-and-a"/><link rel="canonical" href="https://denizdogu.me/natural-language-processing/transformer,-gpt-and-bert-q-and-a"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="Study guide in question-and-answer form, conceptual focus. Each answer starts with a short version, followed by details."/><meta name="generator" content="Quartz"/><link href="../index-29320cad.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-7f220492.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-5355ef26.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-3211082a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree%3Awght%40500%3B600%3B700&amp;family=Manrope%3Aital%2Cwght%400%2C400%3B0%2C500%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C500%3B1%2C600%3B1%2C700&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://denizdogu.me/natural-language-processing/transformer,-gpt-and-bert-q-and-a-og-image.webp"/><meta property="og:image:url" content="https://denizdogu.me/natural-language-processing/transformer,-gpt-and-bert-q-and-a-og-image.webp"/><meta name="twitter:image" content="https://denizdogu.me/natural-language-processing/transformer,-gpt-and-bert-q-and-a-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="natural-language-processing/transformer,-gpt-and-bert-q-and-a" data-basepath><div id="quartz-root" class="page" data-frame="harbor"><div id="quartz-body"><div class="harbor-topbar"><div class="harbor-topbar-inner"><a class="harbor-brand" href="..">Deniz Dogu</a><nav class="harbor-nav" aria-label="Primary"><a href="../">Home</a><a href="../experience">Experience</a><a href="../portfolio/">Portfolio</a><a href="../toc">Knowledge Base</a></nav><div class="harbor-actions"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div></div><div class="left sidebar"><div class="mobile-only"><div class="spacer"></div></div><div class="explorer nav-files-container" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-210" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-210" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../natural-language-processing/">Natural Language Processing</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Transformer, GPT and BERT Q&amp;A</a></div></nav><h1 class="article-title">Transformer, GPT and BERT Q&amp;A</h1><p show-comma="true" class="content-meta"><time datetime="2026-11-06T18:53:33.000Z">Nov 06, 2026</time><span>49 min read</span></p><ul class="tags"><li><a href="../tags/nlp" class="internal tag-link">nlp</a></li><li><a href="../tags/transformers" class="internal tag-link">transformers</a></li><li><a href="../tags/bert" class="internal tag-link">bert</a></li><li><a href="../tags/gpt" class="internal tag-link">gpt</a></li><li><a href="../tags/study-guide" class="internal tag-link">study-guide</a></li><li><a href="../tags/auto-captured" class="internal tag-link">auto-captured</a></li></ul></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><p>Study guide in question-and-answer form, conceptual focus. Each answer starts with a short version, followed by details.</p>
+<p><strong>Contents</strong></p>
+<ol>
+<li>Attention Is All You Need (2017)</li>
+<li>Improving Language Understanding by Generative Pre-Training, GPT-1 (2018)</li>
+<li>BERT (2018)</li>
+</ol>
+<p>The reinforcement learning papers are covered in <a href="../machine-learning/reinforcement-learning/rl-concepts-and-papers-q-and-a" class="internal internal-link alias" data-slug="machine-learning/reinforcement-learning/rl-concepts-and-papers-q-and-a">RL Concepts and Papers Q&amp;A</a>.</p>
+<h2 id="1-attention-is-all-you-need-2017">1. Attention Is All You Need (2017)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-attention-is-all-you-need-2017" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="quick-reference-base-model">Quick reference (base model)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#quick-reference-base-model" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Layers per stack (N)</td><td>6 encoder, 6 decoder</td></tr><tr><td>Model width (d_model)</td><td>512</td></tr><tr><td>Attention heads (h)</td><td>8</td></tr><tr><td>Per-head size (d_k = d_v)</td><td>512 / 8 = 64</td></tr><tr><td>Feed-forward inner size (d_ff)</td><td>2048</td></tr><tr><td>Dropout</td><td>0.1</td></tr><tr><td>Position information</td><td>fixed sinusoidal encoding</td></tr><tr><td>Vocabulary (English-German)</td><td>shared byte-pair vocabulary, about 37,000 tokens</td></tr><tr><td>Notation</td><td>n = source length, m = target length</td></tr></tbody></table></div>
+<h3 id="11-encoder-and-decoder-stacks">1.1 Encoder and decoder stacks<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#11-encoder-and-decoder-stacks" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="are-the-encoder-layer-outputs-concatenated">Are the encoder layer outputs concatenated?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#are-the-encoder-layer-outputs-concatenated" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>No. Layers are stacked in sequence, not concatenated.</p>
+</div>
+</blockquote>
+<ul>
+<li>The base encoder is N = 6 identical layers, each with its own weights.</li>
+<li>Each layer’s <code>(n, 512)</code> output is the next layer’s input; the width stays 512 throughout.</li>
+<li>The final layer’s <code>(n, 512)</code> output is the encoder output, often called the <strong>memory</strong>.</li>
+<li>Every decoder layer reads that same final matrix in cross-attention, as K and V. The intermediate encoder layers are not read by the decoder.</li>
+<li>Concatenation happens only inside multi-head attention, where the 8 head outputs are joined into <code>(n, 512)</code> before W_O.</li>
+</ul>
+<h4 id="how-does-the-decoder-differ-from-the-encoder">How does the decoder differ from the encoder?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-does-the-decoder-differ-from-the-encoder" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>It has a third sublayer (cross-attention), a masked self-attention, a shifted-right input, and an output head.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>Encoder layer</th><th>Decoder layer</th></tr></thead><tbody><tr><td>Sublayers</td><td>1. self-attention, 2. feed-forward</td><td>1. <strong>masked</strong> self-attention, 2. <strong>cross-attention</strong> over the encoder output, 3. feed-forward</td></tr><tr><td>Add &amp; Norm</td><td>after each of the 2 sublayers</td><td>after each of the 3 sublayers</td></tr><tr><td>Input</td><td>source tokens + positional encoding</td><td>target tokens <strong>shifted right by one</strong> + positional encoding</td></tr><tr><td>Output</td><td><code>(n, 512)</code> memory</td><td><code>(m, 512)</code>, then linear + softmax over the vocabulary</td></tr></tbody></table></div>
+<ul>
+<li>In cross-attention, Q comes from the decoder state while K and V are projections of the encoder output <code>z</code>. The scores are <code>(m, n)</code> and there is no mask.</li>
+<li>With the causal mask and the right-shifted input, the prediction at position i depends only on positions before i.</li>
+<li>After the last decoder layer, a linear layer maps <code>(m, 512)</code> to <code>(m, vocab_size)</code> and softmax gives a next-token distribution per position.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (translation) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>English “The cat sat” to French “Le chat s’est assis”.</p>
+<ul>
+<li>The encoder reads “The cat sat” once and produces the memory z, one 512-dimensional vector per source word.</li>
+<li>The decoder starts from a start token and writes one French token at a time. To produce “chat” it first runs masked self-attention over what it has written so far (“Le”), then cross-attention, where its query asks “which source word am I translating now?” and attends mostly to “cat”.</li>
+<li>The softmax at that position then puts high probability on “chat”. Each new token is appended and the process repeats.</li>
+</ul>
+</div>
+</blockquote>
+<h4 id="how-does-decoder-training-differ-from-inference">How does decoder training differ from inference?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-does-decoder-training-differ-from-inference" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><strong>Training:</strong> all m target positions are processed in parallel (teacher forcing); the mask prevents cheating.</li>
+<li><strong>Inference:</strong> autoregressive. Predict a token, append it to the decoder input, repeat.</li>
+</ul>
+<blockquote class="callout question is-collapsible" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Check yourself: why is the decoder input shifted right by one? </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<p>So that the token at position i is predicted from positions before i. The input is [start, y1, …, y(m-1)] and the targets are [y1, …, y(m)]; together with the causal mask, position i never sees the token it must predict.</p>
+</div>
+</blockquote>
+<h4 id="what-are-n-and-m-and-what-are-the-shapes">What are n and m, and what are the shapes?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-are-n-and-m-and-what-are-the-shapes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>n is the source length (encoder), m is the target length (decoder). They usually differ.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Object</th><th>Shape</th></tr></thead><tbody><tr><td>Encoder output z</td><td><code>(n, 512)</code></td></tr><tr><td>Decoder state</td><td><code>(m, 512)</code></td></tr><tr><td>Encoder self-attention scores</td><td><code>(n, n)</code></td></tr><tr><td>Decoder masked self-attention scores</td><td><code>(m, m)</code></td></tr><tr><td>Cross-attention scores</td><td><code>(m, n)</code> (rows are target positions, columns are source positions)</td></tr><tr><td>Final output</td><td><code>(m, vocab_size)</code></td></tr></tbody></table></div>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Common mistake </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Cross-attention scores are <code>(m, n)</code>, not <code>(n, n)</code>: rows are target (query) positions and columns are source (key) positions. An <code>(n, n)</code> matrix appears only in encoder self-attention.</p>
+</div>
+</blockquote>
+<h3 id="12-attention-q-k-v">1.2 Attention: Q, K, V<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#12-attention-q-k-v" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="what-exactly-are-q-k-and-v">What exactly are Q, K, and V?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-exactly-are-q-k-and-v" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Three learned linear projections of the same input: query = what a token looks for, key = how a token advertises itself, value = what it hands over when chosen.</p>
+</div>
+</blockquote>
+<pre><code>Q = X · W_Q       K = X · W_K       V = X · W_V
+Attention(Q, K, V) = softmax( Q Kᵀ / √d_k ) · V
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Piece</th><th>Role</th></tr></thead><tbody><tr><td>Query</td><td>”What information do I need?”</td></tr><tr><td>Key</td><td>”What do I contain, for matching?”</td></tr><tr><td>Value</td><td>”What do I contribute if you pick me?”</td></tr><tr><td>Dot products Q·Kᵀ</td><td>score every query against every key</td></tr><tr><td>Softmax (per row)</td><td>turns scores into weights that sum to 1</td></tr><tr><td>Multiply by V</td><td>each output is a weighted average of the value vectors</td></tr><tr><td>Division by √d_k</td><td>stops large dot products from saturating the softmax</td></tr></tbody></table></div>
+<p>Library analogy: the query is your search request, the keys are the labels on the books, and the values are the books’ contents.</p>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example in English </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>(conceptual illustration; roles and weights are what a trained model plausibly learns, not measured values)</p>
+<p>Sentence: “The animal didn’t cross the street because it was too tired.” To understand “it”, the model must work out what it refers to.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Role</th><th>For the token “it”</th></tr></thead><tbody><tr><td>Query</td><td>”I’m a pronoun; I need a noun I could refer to, one that could be tired”</td></tr><tr><td>Key of “animal&quot;</td><td>&quot;I’m a living noun, a likely subject”</td></tr><tr><td>Key of “street&quot;</td><td>&quot;I’m a place, an inanimate noun”</td></tr><tr><td>Key of “tired&quot;</td><td>&quot;I’m an adjective describing a state”</td></tr><tr><td>Value of “animal”</td><td>the content of its meaning: a living creature, the subject</td></tr></tbody></table></div>
+<ul>
+<li>The query of “it” matches the key of “animal” best, since a living thing can be tired, and “street” much less. Illustrative attention weights for “it”: animal 0.55, street 0.15, tired 0.10, it 0.10, other words 0.10.</li>
+<li>The new representation of “it” is a weighted blend of the value vectors, mostly the meaning of “animal”, so the reference is resolved.</li>
+<li>“animal” is found because of what its <strong>key</strong> advertises (animate noun), but what “it” receives is its <strong>value</strong> (its meaning); these are two different jobs, which is why they are separate projections.</li>
+<li>Context changes the match: in “…because it was too wide”, “it” should match “street”, since the query depends on the whole context.</li>
+<li>Different heads look for different relations at once: pronoun to referent, adjective to the noun it describes, previous word.</li>
+</ul>
+</div>
+</blockquote>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Worked example with numbers </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>(tiny sizes: 3 tokens, d_model = 4, one head with d_k = d_v = 2; numbers are made up for illustration)</p>
+<pre><code>X (3 tokens × 4)           W_Q (4×2)    W_K (4×2)    W_V (4×2)
+the  [1 0 1 0]            [1 0]        [1 0]        [1 0]
+cat  [0 1 0 1]            [0 1]        [0 1]        [0 1]
+sat  [1 1 0 0]            [1 0]        [0 0]        [1 1]
+                          [0 1]        [1 0]        [0 0]
+
+Q = X·W_Q       K = X·W_K       V = X·W_V       (each 3×2)
+the [2 0]       the [1 0]       the [2 1]
+cat [0 2]       cat [1 1]       cat [0 1]
+sat [1 1]       sat [1 1]       sat [1 1]
+
+scores = Q·Kᵀ   scaled (÷√2)    softmax per row        output = weights·V
+[2 2 2]         [1.41 1.41 1.41]  [0.33 0.33 0.33]      [1.00 1.00]
+[0 2 2]         [0.00 1.41 1.41]  [0.11 0.45 0.45]      [0.66 1.00]
+[1 2 2]         [0.71 1.41 1.41]  [0.20 0.40 0.40]      [0.80 1.00]
+</code></pre>
+<p>Reading the row for “cat”: its query <code>[0 2]</code> matches the keys of “cat” and “sat” (score 2) more than the key of “the” (score 0), so after softmax it puts about 45% of its attention on each of “cat” and “sat” and only 11% on “the”. Its output <code>[0.66, 1.00]</code> is the weighted average of the three value vectors: 0.11·[2 1] + 0.45·[0 1] + 0.45·[1 1]. Each token ends up with a new 2-dimensional vector that mixes information from the tokens it attended to. With a causal mask the weights above the diagonal would be zero (for “cat”: 0.2 on “the”, 0.8 on “cat”, 0 on “sat”).</p>
+</div>
+</blockquote>
+<h4 id="why-three-projections-instead-of-the-raw-embedding-or-only-two">Why three projections instead of the raw embedding, or only two?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-three-projections-instead-of-the-raw-embedding-or-only-two" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Each projection solves a different problem; removing any one costs expressiveness.</p>
+</div>
+</blockquote>
+<ul>
+<li><strong>Using K as V</strong> forces one vector to be both the matching key and the content handed over, so “what makes me relevant” can’t be separated from “what information I carry”. A token might be matched because it is a verb while passing along information about its subject.</li>
+<li><strong>Using Q as K</strong> makes the score symmetric: <code>x_i · W_Q W_Qᵀ · x_jᵀ</code> equals the score for <code>(j, i)</code>. Attention could not be directional (a verb looking for its subject is a different role from the subject looking for its verb), and each token would tend to match itself most strongly because <code>q_i · q_i</code> is a squared norm.</li>
+<li>Separate <code>W_Q</code> and <code>W_K</code> give a general <strong>asymmetric</strong> bilinear form, so what a token searches for can differ from what it advertises.</li>
+<li>This is a design choice that works best in practice, not a mathematical necessity. Variants such as multi-query attention share K and V across heads to save memory.</li>
+</ul>
+<h4 id="where-do-q-k-v-come-from-in-each-attention-block">Where do Q, K, V come from in each attention block?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#where-do-q-k-v-come-from-in-each-attention-block" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Attention type</th><th>Q from</th><th>K and V from</th><th>Mask</th></tr></thead><tbody><tr><td>Encoder self-attention</td><td>previous encoder layer</td><td>previous encoder layer</td><td>none</td></tr><tr><td>Decoder self-attention</td><td>decoder</td><td>decoder</td><td>causal</td></tr><tr><td>Encoder-decoder (cross)</td><td>decoder</td><td>encoder output z</td><td>none</td></tr></tbody></table></div>
+<h4 id="are-q-k-v-initialized-the-same-since-the-diagram-splits-into-three">Are Q, K, V initialized the same, since the diagram splits into three?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#are-q-k-v-initialized-the-same-since-the-diagram-splits-into-three" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>The input is the same, but the three weight matrices are separate and independently initialized.</p>
+</div>
+</blockquote>
+<ul>
+<li>The same X goes through three different matrices W_Q, W_K, W_V, each randomly initialized (commonly Xavier-style; the paper does not specify). So Q, K, V differ from the first forward pass.</li>
+<li>Training shapes each matrix toward its role because they feed different parts of the computation: Q and K feed the scores, V feeds the output. The roles emerge from usage.</li>
+<li>Each head has its own independently initialized projections. This breaks symmetry so heads can specialize instead of learning identical things.</li>
+</ul>
+<h4 id="what-are-the-linear-boxes-in-figure-2-and-why-does-the-paper-write-qwq-instead-of-xw">What are the “Linear” boxes in Figure 2, and why does the paper write Q·W^Q instead of X·W?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-are-the-linear-boxes-in-figure-2-and-why-does-the-paper-write-qwq-instead-of-xw" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>The bottom Linear boxes are W_Q, W_K, W_V (one set per head); the top Linear is W_O. The paper’s Q, K, V on the left of the multiplication are the block’s inputs.</p>
+</div>
+</blockquote>
+<ul>
+<li><strong>Bottom three Linear boxes:</strong> <code>W_Q</code>, <code>W_K</code>, <code>W_V</code>, drawn stacked because there is one set per head (h = 8).</li>
+<li><strong>Linear after Concat:</strong> a different matrix, <code>W_O</code>. The concatenated heads (8 × 64 = 512) are mixed and projected back to d_model.</li>
+<li><strong>Scaled dot-product block</strong> (MatMul, Scale, optional Mask, SoftMax, MatMul): no learned weights.</li>
+<li><strong>Paper’s formula:</strong> <code>head_i = Attention(Q·W_i^Q, K·W_i^K, V·W_i^V)</code>. Here Q, K, V on the right are the <strong>inputs to the block</strong> (the three arrows at the bottom of the figure); the projected versions are <code>Q·W_i^Q</code> and so on.</li>
+<li>The block is reused with different inputs: in encoder and decoder self-attention all three inputs are the same X, so <code>Q·W^Q</code> is just <code>X·W^Q</code>. In cross-attention, the query input is the decoder state and the key and value inputs are the encoder output.</li>
+<li>The letters Q, K, V are <strong>overloaded</strong>: raw block inputs on the left of the multiplication, projected matrices going into scaled dot-product attention.</li>
+<li>So in the encoder, K, Q, V are the <em>outputs</em> of the projections, not the block’s inputs; the block’s three inputs are all X.</li>
+<li>For the first layer X is token embeddings plus positional encoding; for later layers it is the previous layer’s output.</li>
+</ul>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Common mistake </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>In the encoder, K, Q, and V are the <em>outputs</em> of the projections, not the block’s inputs; the block’s three inputs are all the same X. The Q, K, V on the right of the paper’s <code>Q·W^Q</code> are the block inputs, and the same letters are reused for the projected matrices.</p>
+</div>
+</blockquote>
+<h4 id="what-are-the-dimensions-of-q-k-v-and-of-each-attention-step">What are the dimensions of Q, K, V and of each attention step?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-are-the-dimensions-of-q-k-v-and-of-each-attention-step" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Per head, Q, K, V are <code>(n, 64)</code>; scores are <code>(n, n)</code>; the head output is <code>(n, 64)</code>; 8 heads concatenate to <code>(n, 512)</code>.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Step (self-attention, one head)</th><th>Operation</th><th>Shape</th></tr></thead><tbody><tr><td>Input</td><td>X</td><td><code>(n, 512)</code></td></tr><tr><td>Weights</td><td>W_Q, W_K, W_V (each)</td><td><code>(512, 64)</code></td></tr><tr><td>Projections</td><td>Q, K, V</td><td><code>(n, 64)</code> each</td></tr><tr><td>1. MatMul</td><td>Q · Kᵀ</td><td><code>(n, 64)·(64, n)</code> = <code>(n, n)</code></td></tr><tr><td>2. Scale</td><td>divide by √64 = 8</td><td><code>(n, n)</code></td></tr><tr><td>3. Mask (optional)</td><td>add -∞ above the diagonal</td><td><code>(n, n)</code></td></tr><tr><td>4. Softmax</td><td>along each row</td><td><code>(n, n)</code>, rows sum to 1</td></tr><tr><td>5. MatMul</td><td>weights · V</td><td><code>(n, n)·(n, 64)</code> = <code>(n, 64)</code></td></tr><tr><td>Concat 8 heads</td><td></td><td><code>(n, 512)</code></td></tr><tr><td>Output projection</td><td>W_O is <code>(512, 512)</code></td><td><code>(n, 512)</code></td></tr></tbody></table></div>
+<ul>
+<li>Entry (i, j) of the weight matrix is how much token i attends to token j. Output row i is a weighted average of the value vectors.</li>
+<li>The <code>(n, n)</code> matrix is why attention cost grows quadratically with sequence length.</li>
+<li>Splitting 512 across 8 heads keeps the cost close to one full-width head but gives 8 attention patterns.</li>
+<li><strong>Cross-attention:</strong> Q is <code>(m, 64)</code>, K and V are <code>(n, 64)</code>. Then <code>Q·Kᵀ</code> is <code>(m, n)</code>, the weights are <code>(m, n)</code>, and weights · V is <code>(m, n)·(n, 64)</code> = <code>(m, 64)</code>. After concat and W_O the output is <code>(m, 512)</code>, matching the decoder residual. An <code>(n, n)</code> score matrix appears only in encoder self-attention.</li>
+<li>Q and K must share d_k for the dot product; the paper also sets d_v equal.</li>
+</ul>
+<blockquote class="callout question is-collapsible" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Check yourself: what are the shapes of Q, K, V, the score matrix, and a head's output? </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<p>Per head (n tokens, d_k = d_v = 64): Q, K, V are <code>(n, 64)</code>; scores <code>Q·Kᵀ</code> are <code>(n, n)</code>; the head output is <code>(n, 64)</code>; the 8 heads concatenate to <code>(n, 512)</code> and W_O keeps it <code>(n, 512)</code>.</p>
+</div>
+</blockquote>
+<h4 id="why-scale-by-d_k">Why scale by √d_k?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-scale-by-d_k" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>If query and key components have unit variance, their dot product has variance d_k, so a large d_k pushes the softmax toward one-hot, where gradients vanish. Dividing by √d_k restores unit variance.</p>
+<h4 id="what-is-the-mask-and-where-is-it-used">What is the mask, and where is it used?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-is-the-mask-and-where-is-it-used" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>The causal mask stops a position from seeing future tokens. It is used only in decoder self-attention.</p>
+</div>
+</blockquote>
+<ul>
+<li><strong>Why needed:</strong> the decoder generates one token at a time, so predicting token i may use only tokens before i. In training, the full target is available and all positions run in parallel, so without a mask position i could look at token i+1 and cheat.</li>
+<li><strong>How:</strong> add -∞ to the score entries above the diagonal. Since exp(-∞) = 0, softmax gives future tokens zero weight and each row still sums to 1.</li>
+</ul>
+<pre><code>scores            mask              after softmax
+[a b c d]         [ 0 -∞ -∞ -∞]     [1.0  0   0   0 ]
+[e f g h]    +    [ 0  0 -∞ -∞]  →  [.4  .6   0   0 ]
+[i j k l]         [ 0  0  0 -∞]     [.2  .3  .5   0 ]
+[m n o p]         [ 0  0  0  0]     [.1  .2  .3  .4 ]
+</code></pre>
+<p>Row 1 sees only itself; the last row sees all tokens (a lower-triangular pattern).</p>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Training on “I love natural language”. The decoder input is the target shifted right (start, I, love, natural) and the targets are (I, love, natural, language).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Position holding</th><th>Can attend to</th><th>Must predict</th></tr></thead><tbody><tr><td>start</td><td>start</td><td>I</td></tr><tr><td>I</td><td>start, I</td><td>love</td></tr><tr><td>love</td><td>start, I, love</td><td>natural</td></tr><tr><td>natural</td><td>start, I, love, natural</td><td>language</td></tr></tbody></table></div>
+<p>Without the mask, the position holding “love” could look at the next input token “natural” and simply copy it. With the mask it must predict “natural” from “start I love” alone, which is the same situation it faces when generating.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Attention</th><th>Masked?</th></tr></thead><tbody><tr><td>Encoder self-attention</td><td>No (bidirectional)</td></tr><tr><td>Decoder self-attention</td><td>Yes (causal)</td></tr><tr><td>Cross-attention</td><td>No (decoder may see the whole source)</td></tr></tbody></table></div>
+<p>Implementations also use a padding mask, setting scores for padding tokens to -∞. GPT-style models are decoder-only with the causal mask (autoregressive); BERT drops the mask (bidirectional).</p>
+<h3 id="13-add--norm">1.3 Add &amp; Norm<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#13-add--norm" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="what-is-the-add--norm-step">What is the Add &amp; Norm step?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-is-the-add--norm-step" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><code>output = LayerNorm(x + Dropout(Sublayer(x)))</code>, with shapes staying <code>(n, 512)</code>.</p>
+</div>
+</blockquote>
+<ul>
+<li><strong>Add (residual connection):</strong> the sublayer only learns a <em>correction</em> to its input. Gradients have a direct path through the addition, and the original embedding and positional signal remain available in higher layers.</li>
+<li><strong>Why d_model = 512 everywhere:</strong> addition requires matching shapes, so every sublayer and the embeddings produce 512-dimensional outputs.</li>
+<li><strong>Dropout (p = 0.1)</strong> is applied to the sublayer output before it is added.</li>
+<li>Each encoder layer has two Add &amp; Norm steps: after attention and after the feed-forward network.</li>
+<li>It is <strong>layer</strong> norm, not batch norm, and it is applied to the sum <code>x + Sublayer(x)</code>. Normalizing only the sublayer output would leave the skip path un-normalized.</li>
+</ul>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Common mistake </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Layer norm normalizes across the 512 features of each token (not across the batch), and it is applied to <code>x + Sublayer(x)</code>, not to the sublayer output alone.</p>
+</div>
+</blockquote>
+<h4 id="what-does-layer-normalization-do-and-help-with">What does layer normalization do and help with?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-does-layer-normalization-do-and-help-with" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>It normalizes each token’s 512 features, keeping activations stable so deep stacks train faster and more reliably.</p>
+</div>
+</blockquote>
+<pre><code>μ = mean(x_token),  σ² = variance(x_token)
+y = γ · (x − μ) / √(σ² + ε) + β          γ, β learned (512 values each)
+</code></pre>
+<ul>
+<li>Keeps activation scale stable across depth (each residual add increases magnitude and variance).</li>
+<li>Keeps gradients well behaved, allowing larger learning rates and less sensitivity to initialization.</li>
+<li>Keeps inputs to attention and softmax in a healthy range.</li>
+<li>Independent of batch size and sequence length, so it suits variable-length text and one-token-at-a-time inference.</li>
+<li>Learned γ and β preserve expressiveness.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (layer norm) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>A token vector <code>[2, 4, 6]</code> has mean 4 and variance 2.67, so it becomes <code>[-1.22, 0, 1.22]</code> (before γ and β). The vector <code>[20, 40, 60]</code>, ten times larger, gives exactly the same result, which is how layer norm keeps the scale stable across layers.</p>
+<p><strong>Example (residual):</strong> if the input is <code>x = [1.0, 2.0]</code> and the sublayer outputs <code>[0.1, -0.2]</code>, the sum is <code>[1.1, 1.8]</code>: the original is kept and the sublayer applies a small edit. Without the skip connection the sublayer would have to reproduce <code>[1.0, 2.0]</code> itself.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>Layer norm</th><th>Batch norm</th></tr></thead><tbody><tr><td>Normalizes</td><td>each token across its features</td><td>each feature across the batch</td></tr><tr><td>Depends on batch size</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+<ul>
+<li>The original paper normalizes after adding (<strong>post-LN</strong>); many later models normalize before the sublayer (<strong>pre-LN</strong>), which trains more stably at large depth.</li>
+<li>The original “internal covariate shift” explanation for normalization has been questioned (for batch norm, by Santurkar et al., 2018); the safer summary is that normalization stabilizes activations and smooths optimization.</li>
+</ul>
+<h3 id="14-position-wise-feed-forward-network">1.4 Position-wise feed-forward network<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#14-position-wise-feed-forward-network" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="what-is-the-ffn-and-does-it-output-n-2048">What is the FFN, and does it output <code>(n, 2048)</code>?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-is-the-ffn-and-does-it-output-n-2048" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>No. 2048 is the hidden size inside the FFN; its output is <code>(n, 512)</code>.</p>
+</div>
+</blockquote>
+<pre><code>FFN(x) = max(0, x·W1 + b1) · W2 + b2
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Parameter</th><th>Shape</th></tr></thead><tbody><tr><td>W1</td><td><code>(512, 2048)</code></td></tr><tr><td>b1</td><td><code>(2048,)</code></td></tr><tr><td>W2</td><td><code>(2048, 512)</code></td></tr><tr><td>b2</td><td><code>(512,)</code></td></tr></tbody></table></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Step</th><th>Shape</th></tr></thead><tbody><tr><td>Input (after Add &amp; Norm)</td><td><code>(n, 512)</code></td></tr><tr><td>After first linear (expand)</td><td><code>(n, 2048)</code></td></tr><tr><td>After ReLU</td><td><code>(n, 2048)</code></td></tr><tr><td>After second linear (compress)</td><td><code>(n, 512)</code></td></tr></tbody></table></div>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Common mistake </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>2048 is the hidden size <em>inside</em> the FFN. The FFN’s output is <code>(n, 512)</code>, which the next Add &amp; Norm requires.</p>
+</div>
+</blockquote>
+<ul>
+<li>Each bias is one vector broadcast across all n tokens.</li>
+<li><strong>Position-wise</strong> means the same two layers are applied independently to each token’s vector; there is no mixing between tokens (that happens only in attention). It is equivalent to two convolutions with kernel size 1.</li>
+<li>Each layer has its own FFN weights. About 2.1M weights per layer versus about 1M for attention, so the FFN holds most of the model’s parameters.</li>
+</ul>
+<h4 id="why-two-fully-connected-layers-instead-of-one">Why two fully connected layers instead of one?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-two-fully-connected-layers-instead-of-one" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Two linear layers with no nonlinearity between them collapse into one. The ReLU between them is what adds expressiveness.</li>
+<li>The first layer <strong>expands</strong> (512 to 2048), giving the ReLU a richer space; the second <strong>compresses</strong> back to 512 so the result can be added to the residual.</li>
+<li>A single 512-to-512 layer plus ReLU would be much weaker.</li>
+<li>Attention outputs are mostly linear mixes of value vectors, so the FFN provides the main per-token nonlinear processing.</li>
+<li>Interpretively, each hidden unit acts like a feature detector, and later work suggests these layers behave like key-value memories storing much of a model’s knowledge.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (illustrative) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>In “The animal didn’t cross the street because it was too tired”, attention has just blended information about “animal” into the vector for “it”. The FFN then processes that one vector on its own. Some of its 2048 hidden units might respond to “animate, singular subject” and others to “being tired”, and the second layer writes the resulting features back into the 512-dimensional vector. No other token is involved in this step.</p>
+</div>
+</blockquote>
+<h3 id="15-embeddings-and-the-output-layer">1.5 Embeddings and the output layer<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#15-embeddings-and-the-output-layer" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="what-is-weight-tying">What is weight tying?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-is-weight-tying" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>One embedding matrix E is shared by the encoder input embedding, the decoder input embedding, and the pre-softmax output layer.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Place</th><th>Use of E (shape <code>(vocab, 512)</code>)</th></tr></thead><tbody><tr><td>Encoder input</td><td>row lookup</td></tr><tr><td>Decoder input</td><td>row lookup</td></tr><tr><td>Final layer</td><td><code>logits = h · Eᵀ</code></td></tr></tbody></table></div>
+<ul>
+<li>The input to the final linear layer is the decoder output <code>(m, 512)</code>; the result is <code>(m, vocab_size)</code> logits, then softmax.</li>
+<li>The logit for a token is the dot product between the decoder output and that token’s embedding.</li>
+<li>Saves parameters (about 19M for a ~37k vocabulary).</li>
+<li><strong>Sharing between encoder and decoder works</strong> because both sides use one vocabulary (a shared byte-pair vocabulary of about 37,000 tokens for English-German). With separate vocabularies, the encoder and decoder embeddings would be separate matrices, and the output projection could still be tied to the decoder embedding.</li>
+<li>Positional encoding is not a weight matrix and is added to each side independently.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (illustrative) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>To predict the word after “The cat sat on the”, the decoder produces a 512-dimensional vector h. Because the output layer is the embedding table transposed, each candidate’s logit is the dot product of h with that word’s embedding. “mat” and “floor” have embeddings close to h and get high logits, while “banana” gets a low one. The same vector that represents “mat” as an input is what scores it as an output.</p>
+</div>
+</blockquote>
+<h4 id="where-does-the-d_model-scaling-apply">Where does the √d_model scaling apply?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#where-does-the-d_model-scaling-apply" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>On the <strong>input side only</strong>: <code>x = E[token] · √512 + PE</code>. Embedding values start small (roughly 1/√d_model per element) while sinusoidal encodings range over [-1, 1], so without scaling the positional encodings would swamp the token meaning. The output projection has no such scaling.</p>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Common mistake </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>The √d_model scaling applies to the input embeddings only, not to the output projection <code>h · Eᵀ</code>.</p>
+</div>
+</blockquote>
+<h4 id="are-the-embeddings-trained-with-the-rest-of-the-model">Are the embeddings trained with the rest of the model?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#are-the-embeddings-trained-with-the-rest-of-the-model" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Yes. The table is randomly initialized and learned end to end with the translation loss, not taken from pretrained vectors such as Word2Vec or GloVe.</li>
+<li>With weight tying it receives gradient from both the input lookup and the output softmax.</li>
+<li><strong>Not trained:</strong> the sinusoidal positional encoding (fixed) and the tokenizer (the BPE vocabulary is built beforehand).</li>
+<li>BERT and GPT also learn their embeddings from scratch during pre-training.</li>
+</ul>
+<h3 id="16-positional-encoding">1.6 Positional encoding<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#16-positional-encoding" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><code>PE(pos, 2i)   = sin( pos / 10000^(2i / d_model) )
+PE(pos, 2i+1) = cos( pos / 10000^(2i / d_model) )
+</code></pre>
+<h4 id="what-is-the-difference-between-pos-and-i-and-how-is-i-chosen">What is the difference between <code>pos</code> and <code>i</code>, and how is <code>i</code> chosen?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-is-the-difference-between-pos-and-i-and-how-is-i-chosen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><code>pos</code> is the token’s position (the row); <code>i</code> indexes the sin/cos dimension pair (the column pair). <code>i</code> is a loop index, not a learned or chosen value.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>Meaning</th><th>Range</th></tr></thead><tbody><tr><td><code>pos</code></td><td>token position in the sequence</td><td>0, 1, 2, …</td></tr><tr><td><code>i</code></td><td>index of the dimension pair</td><td>0 to d_model/2 - 1 (0 to 255)</td></tr></tbody></table></div>
+<ul>
+<li>For slot <code>d</code> in 0..511: <code>i = d // 2</code>; the even slot uses sine and the odd slot uses cosine.</li>
+<li>Small <code>i</code> oscillates fast across positions; large <code>i</code> oscillates slowly (like the second hand versus the hour hand of a clock).</li>
+<li>The whole table is a <strong>fixed function</strong> of <code>pos</code> and <code>d_model</code>, computed once.</li>
+</ul>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Common mistake </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><code>i</code> is not learned or chosen: it is a loop index, and slot d belongs to pair <code>i = d // 2</code> (sine for even slots, cosine for odd). Sinusoidal positional encoding has no trainable weights.</p>
+</div>
+</blockquote>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="python" data-theme="github-light github-dark"><code data-language="python" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> numpy </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">as</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> np</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">def</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> positional_encoding</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(seq_len, d_model):</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">    pe </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation"> np.zeros((seq_len, d_model))</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">    for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> pos </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">in</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="function"> range</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(seq_len):</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">        for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">in</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="function"> range</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(d_model </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">//</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value"> 2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">):</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">            angle </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> pos </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value"> 10000</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator"> **</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">2</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator"> *</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation"> d_model)</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">            pe[pos, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">2</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator"> *</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation"> i]     </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation"> np.sin(angle)</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">            pe[pos, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">2</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator"> *</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">+</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation"> np.cos(angle)</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> pe</span></span></code></pre></figure>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>“dog bites man” and “man bites dog” contain the same three words, and attention on its own treats the input as an unordered set, so the two sentences would look identical. Adding a different position vector to each token makes “dog” in first place differ from “dog” in third place.</p>
+<p>With d_model = 4 there are two pairs (i = 0 with divisor 1, i = 1 with divisor 100):</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>pos</th><th>slot 0: sin(pos)</th><th>slot 1: cos(pos)</th><th>slot 2: sin(pos/100)</th><th>slot 3: cos(pos/100)</th></tr></thead><tbody><tr><td>0</td><td>0.000</td><td>1.000</td><td>0.000</td><td>1.000</td></tr><tr><td>1</td><td>0.841</td><td>0.540</td><td>0.010</td><td>1.000</td></tr><tr><td>2</td><td>0.909</td><td>-0.416</td><td>0.020</td><td>1.000</td></tr></tbody></table></div>
+<p>The first pair changes quickly with position and the second barely moves, like a minute hand and an hour hand together.</p>
+</div>
+</blockquote>
+<h4 id="what-is-its-dimension-and-how-is-it-combined-with-the-embeddings">What is its dimension and how is it combined with the embeddings?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-is-its-dimension-and-how-is-it-combined-with-the-embeddings" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Same as the token embeddings: <code>d_model</code> per token, <code>(seq_len, d_model)</code> per sequence. It is <strong>added</strong> element-wise (not concatenated) to the embedding-layer output, once at the encoder input and once at the decoder input, then dropout is applied. The embeddings are first scaled by √d_model.</p>
+<h4 id="why-divide-by-10000">Why divide by 10000?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-divide-by-10000" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>The base 10000 sets the <strong>slowest frequency</strong>. The divisor sweeps from 1 (fastest pair, wavelength 2π) toward 10000 (slowest pair, wavelength about 2π·10000 ≈ 63,000): a geometric progression of wavelengths.</li>
+<li>A large base keeps the slow dimensions from wrapping around within realistic sequence lengths, so positions get unique codes; the spread gives multi-scale resolution.</li>
+<li>It is a hand-picked heuristic with no derivation in the paper; later long-context models raise the base.</li>
+</ul>
+<h4 id="why-not-just-add-the-raw-position-index">Why not just add the raw position index?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-not-just-add-the-raw-position-index" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Unbounded magnitude swamps the token’s meaning.</li>
+<li>Normalizing by length makes the same offset mean different values in different sequences.</li>
+<li>A single scalar is a weak, entangled signal compared with a bounded 512-dimensional code, and it extrapolates poorly.</li>
+<li>Sinusoids make relative offsets easy: <code>PE(p) · PE(q)</code> depends only on <code>p − q</code>.</li>
+<li>A one-hot position needs a fixed maximum length and has no notion of closeness; it is essentially the learned positional embedding, which the paper found to perform nearly identically.</li>
+</ul>
+<h4 id="does-the-encoding-depend-on-the-sequence-length">Does the encoding depend on the sequence length?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#does-the-encoding-depend-on-the-sequence-length" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>No. It depends only on <code>pos</code> and <code>d_model</code>, so position 5 gets the same vector in a 10-token and a 100-token sentence, and it can be evaluated at any position. Caveat: distinct codes don’t guarantee the model generalizes to positions longer than those seen in training. Extrapolation turned out weak, which motivated RoPE and ALiBi.</p>
+<blockquote class="callout info" data-callout="info">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Paper detail </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Section 3.5 says the authors also tried learned positional embeddings and found nearly identical results; they chose sinusoids because they might let the model extrapolate to longer sequences than seen in training.</p>
+</div>
+</blockquote>
+<h4 id="why-use-both-sine-and-cosine">Why use both sine and cosine?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-use-both-sine-and-cosine" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Sine alone is ambiguous (each value occurs twice per cycle). The pair (sin θ, cos θ) is a point on the unit circle and fixes the phase uniquely.</li>
+<li>Shifting a position by k is a <strong>rotation</strong> whose matrix depends only on k, so <code>PE(pos+k)</code> is a linear function of <code>PE(pos)</code>.</li>
+<li>The dot product of two encodings is a sum of <code>cos(offset · frequency)</code> terms, so it depends only on the relative offset, which attention can use directly.</li>
+</ul>
+<h3 id="17-using-the-transformer-beyond-translation">1.7 Using the Transformer beyond translation<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#17-using-the-transformer-beyond-translation" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="can-it-be-used-for-sequence-modeling-in-general-and-do-you-disable-the-decoder">Can it be used for sequence modeling in general, and do you disable the decoder?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#can-it-be-used-for-sequence-modeling-in-general-and-do-you-disable-the-decoder" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Yes. You keep one half of the architecture and drop the other.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Variant</th><th>Keeps</th><th>Mask</th><th>Cross-attention</th><th>Example use</th></tr></thead><tbody><tr><td>Encoder-decoder (original)</td><td>both</td><td>decoder self-attention only</td><td>yes</td><td>translation, summarization (T5)</td></tr><tr><td>Decoder-only</td><td>decoder</td><td>causal</td><td>removed</td><td>language modeling (GPT)</td></tr><tr><td>Encoder-only</td><td>encoder</td><td>none</td><td>n/a</td><td>understanding, embeddings (BERT)</td></tr></tbody></table></div>
+<ul>
+<li><strong>Decoder-only:</strong> drop the encoder and the cross-attention sublayer, so each layer is masked self-attention plus FFN. Training feeds tokens t1..tn and predicts t2..t(n+1) at every position in parallel.</li>
+<li><strong>Encoder-only:</strong> keep the encoder with no mask, plus a small task head (classifier on [CLS], per-token head, or masked-token head).</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><em>Decoder-only:</em> the prompt “The capital of France is” gives a next-token distribution (illustratively ” Paris” 0.92, ” a” 0.02, and so on); ” Paris” is appended and the model continues. <em>Encoder-only:</em> for “The movie was wonderful”, the encoder reads all tokens at once and a classifier on the [CLS] vector outputs “positive”; a per-token head on “Washington signed the bill” tags “Washington” as a person.</p>
+</div>
+</blockquote>
+<ul>
+<li>The paper tests generalization on English constituency parsing (Section 6.3); the same ideas apply to images, audio, time series, proteins, and code.</li>
+<li><strong>Strengths:</strong> parallel training across positions; any two tokens interact in one attention step (O(1) path) versus O(n) steps in an RNN.</li>
+<li><strong>Limitations:</strong> attention cost is O(n²) in sequence length; order must be injected; generation is sequential at inference.</li>
+</ul>
+<h4 id="what-is-the-inference-pipeline-for-a-decoder-only-model">What is the inference pipeline for a decoder-only model?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-is-the-inference-pipeline-for-a-decoder-only-model" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<pre><code>tokens so far → embeddings + positional encoding
+  → N × [ masked self-attention → Add &amp; Norm → FFN → Add &amp; Norm ]
+  → linear + softmax over the vocabulary
+  → take the LAST row → pick a token (argmax or sampling) → append → repeat
+</code></pre>
+<ul>
+<li>Only the last position’s row predicts the new token; the other rows are needed only in training.</li>
+<li>Choosing a token (argmax, temperature, top-k, top-p) is not part of the network.</li>
+<li>The network is the same as in training; training predicts all positions at once, generation makes one forward pass per token.</li>
+<li>A <strong>KV cache</strong> stores past tokens’ keys and values so each step computes only the new token’s row.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>After generating ” Paris”, only the new token’s query, key, and value are computed; the keys and values for “The capital of France is” are reused from the cache.</p>
+</div>
+</blockquote>
+<h4 id="how-can-it-be-parallelized-if-the-layer-stack-is-sequential">How can it be parallelized if the layer stack is sequential?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-can-it-be-parallelized-if-the-layer-stack-is-sequential" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Depth is sequential (6 steps); positions are not.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Axis</th><th>Sequential?</th><th>Size</th></tr></thead><tbody><tr><td>Layers (1 → 2 → … → 6)</td><td>Yes</td><td>N = 6, fixed</td></tr><tr><td>Positions (tokens 1..n)</td><td>No, all at once</td><td>n, via matrix operations</td></tr></tbody></table></div>
+<ul>
+<li>An RNN needs n sequential steps because <code>h_t</code> depends on <code>h_(t-1)</code>. The paper’s Table 1: self-attention has O(1) sequential operations and O(1) maximum path length; recurrent layers have O(n) for both.</li>
+<li>More parallelism: the 8 independent heads, the batch, and teacher forcing in the decoder.</li>
+<li>It remains sequential at inference (one forward pass per new token, made cheap by the KV cache).</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>For a 6-word sentence an RNN needs 6 sequential steps, one per word. A 6-layer Transformer also takes 6 sequential steps, one per layer, but each layer handles all 6 words at once. For a 600-word document the RNN needs 600 sequential steps while the Transformer still needs 6 (each over a larger matrix).</p>
+</div>
+</blockquote>
+<blockquote class="callout question is-collapsible" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Check yourself: which parts of the Transformer are sequential and which are parallel? </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<p>Depth is sequential: the 6 layers run one after another. Positions are parallel: within a layer, all tokens are processed at once through matrix operations. Autoregressive generation at inference is sequential (one forward pass per new token, made cheap by the KV cache).</p>
+</div>
+</blockquote>
+<hr/>
+<h2 id="2-improving-language-understanding-by-generative-pre-training-gpt-1-2018">2. Improving Language Understanding by Generative Pre-Training (GPT-1, 2018)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-improving-language-understanding-by-generative-pre-training-gpt-1-2018" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="quick-reference">Quick reference<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#quick-reference" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Item</th><th>GPT-1</th><th>Original Transformer (base)</th></tr></thead><tbody><tr><td>Structure</td><td>decoder only, masked self-attention</td><td>encoder + decoder</td></tr><tr><td>Layers</td><td>12</td><td>6 + 6</td></tr><tr><td>Hidden size</td><td>768</td><td>512</td></tr><tr><td>Heads</td><td>12 (64 each)</td><td>8 (64 each)</td></tr><tr><td>FFN inner size</td><td>3072</td><td>2048</td></tr><tr><td>Activation</td><td>GELU</td><td>ReLU</td></tr><tr><td>Position information</td><td>learned embeddings</td><td>fixed sinusoids</td></tr><tr><td>Context</td><td>512 tokens</td><td>n/a</td></tr><tr><td>Vocabulary</td><td>BPE, 40,000 merges</td><td>BPE, about 37,000</td></tr><tr><td>Parameters</td><td>about 117M (not stated in the paper; worked out below)</td><td></td></tr></tbody></table></div>
+<h3 id="21-relation-to-the-transformer">2.1 Relation to the Transformer<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#21-relation-to-the-transformer" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>GPT-1 takes the Transformer decoder without cross-attention, pre-trains it on unlabeled text, then fine-tunes it per task.</p>
+</div>
+</blockquote>
+<ul>
+<li>Each block: masked multi-head self-attention, Add &amp; Norm, FFN, Add &amp; Norm, with the causal mask.</li>
+<li>Earlier pre-training work (ULMFiT and others) used LSTMs. The paper argues the Transformer gives a more structured memory for long-term dependencies and more robust transfer; its parallel training also makes large-scale pre-training practical.</li>
+<li><strong>Timeline:</strong> Transformer (June 2017), GPT-1 (June 2018), BERT (October 2018), which took the <strong>encoder</strong> with bidirectional attention instead.</li>
+</ul>
+<h3 id="22-framework-two-stages">2.2 Framework: two stages<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#22-framework-two-stages" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>A semi-supervised procedure: learn a high-capacity language model on unlabeled text, then adapt it to each labeled task with a small added output layer.</p>
+</div>
+</blockquote>
+<pre><code>Stage 1 (Section 3.1): unsupervised pre-training  → maximize L1 (Eq. 1) with the model of Eq. 2
+Stage 2 (Section 3.2): supervised fine-tuning     → maximize L3 = L2 + λ·L1 (Eq. 3-5)
+</code></pre>
+<h3 id="23-equation-1-the-pre-training-objective">2.3 Equation 1: the pre-training objective<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#23-equation-1-the-pre-training-objective" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><code>L1(U) = Σᵢ log P( uᵢ | uᵢ₋ₖ, …, uᵢ₋₁ ; Θ )
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody><tr><td>U</td><td>the unlabeled corpus as a token sequence</td></tr><tr><td>uᵢ</td><td>the actual token at position i (the label)</td></tr><tr><td>uᵢ₋ₖ … uᵢ₋₁</td><td>the k previous tokens (context window)</td></tr><tr><td>Θ</td><td>all network parameters</td></tr><tr><td>P(·; Θ)</td><td>probability the network assigns (via its softmax)</td></tr><tr><td>Σᵢ</td><td>sum over every position: each token is a training example</td></tr></tbody></table></div>
+<ul>
+<li>Maximizing L1 is <strong>maximum likelihood</strong>: choose Θ so the observed text is as probable as possible. It is “unsupervised” because the labels are the next tokens already in the text.</li>
+<li><strong>Why the log:</strong> it turns a product of probabilities into a sum, is numerically stable, easy to differentiate, and does not change the maximizer (log is monotonic).</li>
+<li><strong>Chain rule and k:</strong> exactly, <code>P(u₁…uₙ) = Πᵢ P(uᵢ | u₁…uᵢ₋₁)</code>. Eq. 1 truncates each conditional to the last k tokens because the network has a bounded context (512). In the Transformer this is not a sliding loop: a 512-token sequence goes in once and the causal mask makes every position predict its next token in parallel.</li>
+<li><strong>Cross-entropy and perplexity:</strong> maximizing L1 equals minimizing the negative log-likelihood, i.e. the cross-entropy between the one-hot true next token and the softmax output. Perplexity is exp of the average negative log-likelihood per token (lower is better); the paper reports 18.4 on BooksCorpus.</li>
+<li><strong>Worked example (k = 3, “the cat sat on the mat”):</strong> L1 sums log P(cat | the), log P(sat | the cat), log P(on | the cat sat), log P(the | cat sat on), log P(mat | sat on the).</li>
+<li>A probability of 1 gives log 1 = 0 (the best value); every term is ≤ 0. Probability 1 on every token is not reachable on real text because many contexts have several valid continuations.</li>
+</ul>
+<h4 id="isnt-this-just-counting-occurrences">Isn’t this just counting occurrences?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#isnt-this-just-counting-occurrences" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Counting is the exact solution only for lookup-table (n-gram) models. A neural model has no closed form and is trained by gradient ascent.</p>
+</div>
+</blockquote>
+<ul>
+<li>n-gram: <code>P(cat | the) = count(&quot;the cat&quot;) / count(&quot;the&quot;)</code>.</li>
+<li>Neural: P is the output of a network with parameters Θ. Run the forward pass, evaluate the log-probability of each true next token, backpropagate, and nudge Θ so those tokens become more probable. The gradient on the logits is the one-hot true token minus the softmax probabilities.</li>
+<li>Unlike counting, the network generalizes to contexts never seen verbatim (embeddings and shared parameters), handles long contexts where counts would be hopelessly sparse (almost every 512-token context occurs once), and reuses the same Θ at every position.</li>
+</ul>
+<blockquote class="callout question is-collapsible" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Check yourself: why is log(1) = 0 the best value of a term in L1? </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<p>Probabilities are at most 1, so every log-probability is at most 0. A term of 0 means the model gave the true next token probability 1; more negative values mean the model was less confident or wrong.</p>
+</div>
+</blockquote>
+<h3 id="24-equation-2-the-model">2.4 Equation 2: the model<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#24-equation-2-the-model" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><code>h₀   = U·W_e + W_p
+h_l  = transformer_block(h_{l-1})        for l = 1 … n   (n = 12 layers here)
+P(u) = softmax( h_n · W_eᵀ )
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Line</th><th>What it does</th><th>Shapes</th></tr></thead><tbody><tr><td>h₀</td><td>embedding lookup plus <strong>learned</strong> position embeddings (added)</td><td>U <code>(k, vocab)</code> one-hot, W_e <code>(vocab, 768)</code>, W_p <code>(k, 768)</code>, h₀ <code>(k, 768)</code></td></tr><tr><td>h_l</td><td>12 blocks, each with its own weights; masked self-attention, Add &amp; Norm, FFN (768 to 3072 to 768), Add &amp; Norm; no cross-attention</td><td><code>(k, 768)</code> throughout</td></tr><tr><td>P(u)</td><td>multiply by the transposed embedding matrix (<strong>tied weights</strong>), softmax per row</td><td><code>(k, vocab)</code></td></tr></tbody></table></div>
+<ul>
+<li>The n in Eq. 2 is the layer count, not the corpus length of Eq. 1.</li>
+</ul>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Common mistake </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Eq. 1 and Eq. 2 both use the letter n: in Eq. 2 it is the number of layers (12), and in Eq. 1 it is the length of the corpus.</p>
+</div>
+</blockquote>
+<ul>
+<li>W_e is used twice: embedding lookup at the input and, transposed, as the output projection. The logit for a token is the dot product of the final hidden state with that token’s embedding. W_p is separate and used only at the input.</li>
+<li>The linear step has no learned bias in Eq. 2.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>The context “the cat” becomes token ids, say [5, 41]. Then h₀ is a <code>(2, 768)</code> matrix whose rows are <code>W_e[5] + W_p[0]</code> and <code>W_e[41] + W_p[1]</code> (each a 768-dimensional vector). The 12 blocks refine these rows, and each row of the final h_n is multiplied by W_eᵀ to score every vocabulary word as the next token.</p>
+</div>
+</blockquote>
+<ul>
+<li><strong>GPT-1’s FFN:</strong> <code>GELU(x·W₁ + b₁)·W₂ + b₂</code> with W₁ <code>(768, 3072)</code>, W₂ <code>(3072, 768)</code>. GELU(x) = x·Φ(x) (Φ is the standard normal CDF) is a smooth curve that lets small negative values through, whereas ReLU cuts negatives to zero. It became the default in BERT and GPT-style models.</li>
+</ul>
+<h4 id="how-do-eq-1-and-eq-2-connect">How do Eq. 1 and Eq. 2 connect?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-do-eq-1-and-eq-2-connect" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Eq. 2 is the model (how P is computed); Eq. 1 is the objective (how good those probabilities are on real text).</p>
+</div>
+</blockquote>
+<ol>
+<li>Feed the context as U and run Eq. 2.</li>
+<li>softmax(h_n · W_eᵀ) is a distribution over the whole vocabulary.</li>
+<li>P(uᵢ | …) is the single entry at the index of the <strong>true</strong> token, so <code>L1 = Σᵢ log softmax(h_n · W_eᵀ)[uᵢ]</code>.</li>
+<li>Example: context “the cat”, true token “sat”, P(sat) = 0.12 contributes log 0.12 ≈ -2.1. Training changes Θ so this probability rises.</li>
+</ol>
+<ul>
+<li>Θ = {W_e, W_p, all attention and FFN weights, LayerNorm parameters}; the gradient of L1 flows back through the softmax, the 12 blocks, and the embeddings.</li>
+<li>One forward pass over 512 tokens gives 512 distributions and 512 terms of L1 at once.</li>
+<li>Perspective: Eq. 1 is the loss (its negative is the loss), Eq. 2 is the architecture.</li>
+</ul>
+<h3 id="25-architecture-disclosure">2.5 Architecture disclosure<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#25-architecture-disclosure" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="is-gpt-1s-architecture-disclosed">Is GPT-1’s architecture disclosed?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#is-gpt-1s-architecture-disclosed" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Yes, in Section 4.1 (“Model specifications”): the details are in the quick-reference table. Working out the parameter count:</p>
+<pre><code>token embeddings   40,000 × 768        ≈ 30.7M   (tied with the output layer)
+position embeds    512 × 768           ≈  0.4M
+per layer          attention 4 × 768²  ≈ 2.4M
+                   FFN 2 × 768 × 3072  ≈ 4.7M     → ≈ 7.1M per layer
+12 layers                              ≈ 85M
+total                                  ≈ 117M
+</code></pre>
+<p>Disclosure shrinks across the line: GPT-2 and GPT-3 architectures were described (GPT-3: 175B parameters, 96 layers, d_model 12,288, weights not released); later models’ architectures are not disclosed.</p>
+<h3 id="26-equations-3-5-supervised-fine-tuning">2.6 Equations 3-5: supervised fine-tuning<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#26-equations-3-5-supervised-fine-tuning" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><code>P(y | x₁…x_m) = softmax( h_l^m · W_y )         (Eq. 3)
+L2(C)         = Σ_{(x,y)} log P(y | x₁…x_m)    (Eq. 4)
+L3(C)         = L2(C) + λ · L1(C),  λ = 0.5    (Eq. 5)
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Symbol</th><th>Meaning</th><th>Shape</th></tr></thead><tbody><tr><td>C</td><td>labeled dataset of (input tokens x₁…x_m, label y)</td><td></td></tr><tr><td>h_l^m</td><td>final block’s activation at the <strong>last token</strong></td><td><code>(768,)</code></td></tr><tr><td>W_y</td><td>new, randomly initialized output matrix</td><td><code>(768, num_classes)</code></td></tr></tbody></table></div>
+<ul>
+<li><strong>Why the last token:</strong> causal masking means it is the only position that has seen the whole input (the “extract” token in Figure 1).</li>
+<li><strong>Auxiliary loss λ·L1:</strong> keeps the language-modeling loss during fine-tuning; it improves generalization and speeds convergence.</li>
+<li><strong>New parameters:</strong> only W_y and the embeddings of the delimiter, start, and end tokens. Everything else is reused.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>Eq. 1 (pre-training)</th><th>Eq. 4 (fine-tuning)</th></tr></thead><tbody><tr><td>Data</td><td>unlabeled text</td><td>labeled examples</td></tr><tr><td>Terms</td><td>one per token position</td><td>one per example</td></tr><tr><td>Output</td><td>distribution over vocabulary</td><td>distribution over classes</td></tr><tr><td>Output matrix</td><td>W_e (tied, pre-trained)</td><td>W_y (new)</td></tr><tr><td>Parameters trained</td><td>all, from scratch</td><td>all, from pre-trained values, plus W_y</td></tr></tbody></table></div>
+<h4 id="worked-example-sentiment">Worked example: sentiment<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#worked-example-sentiment" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<pre><code>&quot;⟨s⟩ great movie ⟨e⟩&quot; → 12 blocks → h_l^m (768) → · W_y (768×2) → softmax
+P(positive) = 0.7, true label positive → L2 term = log 0.7 ≈ -0.36
+L3 = L2 + 0.5 · (language-modeling log-likelihood of the same text)
+</code></pre>
+<p>Fine-tuning settings: learning rate 6.25e-5, batch size 32, about 3 epochs.</p>
+<h4 id="are-the-pre-trained-weights-frozen-and-is-w_e-still-used">Are the pre-trained weights frozen, and is W_e still used?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#are-the-pre-trained-weights-frozen-and-is-w_e-still-used" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Not frozen: all weights are updated from their pre-trained values. W_e is still used at the input; only the output projection W_eᵀ is replaced by W_y.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Parameters</th><th>Initialization</th><th>During fine-tuning</th></tr></thead><tbody><tr><td>Embeddings (W_e, W_p) and 12 blocks</td><td>pre-trained</td><td>updated (small learning rate)</td></tr><tr><td>W_y</td><td>random</td><td>trained from scratch</td></tr><tr><td>Delimiter, start, end embeddings</td><td>random</td><td>trained from scratch</td></tr></tbody></table></div>
+<p>Freezing the network and training only W_y would be the feature-based approach, not GPT-1.</p>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Common mistake </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Fine-tuning does not freeze the pre-trained weights, and W_e is still used at the input. Only the output projection <code>W_eᵀ</code> is replaced by the new W_y for prediction; the new parameters are W_y and the special-token embeddings.</p>
+</div>
+</blockquote>
+<h4 id="how-does-the-auxiliary-lm-loss-work-the-two-heads-in-figure-1">How does the auxiliary LM loss work (the two heads in Figure 1)?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-does-the-auxiliary-lm-loss-work-the-two-heads-in-figure-1" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<pre><code>tokens → embeddings + positions → 12 masked blocks → h_l
+head A (language model): h_l · W_eᵀ at EVERY position → L1
+head B (task classifier): h_l at the LAST token · W_y → L2
+L3 = L2 + 0.5 · L1, backpropagated once into the shared body
+</code></pre>
+<ul>
+<li>Pre-training has only head A. At test time only head B is needed.</li>
+<li>The LM target is the task’s input text; the label is not a text token, so it enters only through L2.</li>
+<li>This is multi-task learning: a supervised main objective plus an unsupervised auxiliary one.</li>
+</ul>
+<h3 id="27-task-specific-input-transformations-section-33">2.7 Task-specific input transformations (Section 3.3)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#27-task-specific-input-transformations-section-33" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Structured inputs are flattened into one token sequence, so the architecture never changes.</p>
+</div>
+</blockquote>
+<ul>
+<li><strong>Why needed:</strong> the model was pre-trained on contiguous text, but tasks have structured inputs (sentence pairs, document-question-answer triplets).</li>
+<li><strong>Rejected alternative:</strong> task-specific architectures on top of transferred representations reintroduce heavy customization and new parameters that get no benefit from transfer.</li>
+<li><strong>Traversal-style approach:</strong> convert each input into one ordered token sequence wrapped in randomly initialized start and end tokens, with a delimiter <code>$</code> between parts.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Task</th><th>Input sequence(s)</th><th>Head</th></tr></thead><tbody><tr><td>Classification (SST-2, CoLA)</td><td><code>⟨s⟩ text ⟨e⟩</code> directly</td><td>linear + softmax over classes</td></tr><tr><td>Entailment (SNLI, MultiNLI, QNLI, RTE, SciTail)</td><td><code>⟨s⟩ premise $ hypothesis ⟨e⟩</code></td><td>linear + softmax over entailment, contradiction, neutral</td></tr><tr><td>Similarity (MRPC, QQP, STS-B)</td><td>both orderings (A <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal">an</span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> A), processed independently; final representations <strong>added element-wise</strong></td><td>linear</td></tr><tr><td>QA and commonsense (RACE, Story Cloze)</td><td>for each candidate a_k: <code>[z; q; $; a_k]</code> (context, question, delimiter, answer), scored independently</td><td>softmax <strong>across candidates</strong></td></tr></tbody></table></div>
+<ul>
+<li><strong>Similarity uses both orders:</strong> similarity is symmetric but a causal model’s representation depends on order; summing removes the arbitrary choice.</li>
+<li><strong>QA scores candidates independently</strong> with one shared head, so the number of new parameters does not depend on the number of candidates.</li>
+<li><strong>Versus BERT:</strong> GPT-1 uses only a delimiter in one flat sequence, with no segment embeddings, and reads the last token. BERT uses [CLS] and [SEP] plus segment embeddings and reads the [CLS] vector.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Examples (illustrative inputs) </p></div>
+                  
+                </div>
+<div class="callout-content">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Task</th><th>Input sequence</th><th>Outcome</th></tr></thead><tbody><tr><td>Classification</td><td><code>⟨s⟩ A delightful, moving film ⟨e⟩</code></td><td>positive</td></tr><tr><td>Entailment</td><td><code>⟨s⟩ A man is playing a guitar $ A person is making music ⟨e⟩</code></td><td>entailment</td></tr><tr><td>Similarity</td><td><code>⟨s⟩ The film was great $ The movie was excellent ⟨e⟩</code> and the reversed order; the two final vectors are added</td><td>similar</td></tr><tr><td>QA, candidate 1</td><td><code>⟨s⟩ Tom hiked all day and was exhausted. $ Why did Tom go to bed early? $ He was exhausted ⟨e⟩</code></td><td>score 1</td></tr><tr><td>QA, candidate 2</td><td>the same context and question with <code>He had a meeting</code></td><td>score 2</td></tr></tbody></table></div>
+<p>For QA, the two scores go through a softmax across candidates and the higher one is the answer.</p>
+</div>
+</blockquote>
+<h4 id="do-the-delimiter-start-and-end-tokens-add-new-vocabulary">Do the delimiter, start, and end tokens add new vocabulary?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#do-the-delimiter-start-and-end-tokens-add-new-vocabulary" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Yes, three new special tokens, each with a new randomly initialized 768-dimensional row appended to the embedding table (and, with weight tying, to the output projection). They never appear in pre-training, so their embeddings are learned only from fine-tuning data, which is why the formats are kept simple. They occupy normal positions in the 512-token context.</p>
+<h3 id="28-why-pre-training-helps-and-results">2.8 Why pre-training helps, and results<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#28-why-pre-training-helps-and-results" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="how-does-unsupervised-pre-training-help-a-classification-task">How does unsupervised pre-training help a classification task?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-does-unsupervised-pre-training-help-a-classification-task" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>The head W_y can only read out what is already in the 768-dimensional vector; pre-training puts useful language knowledge there.</p>
+</div>
+</blockquote>
+<ul>
+<li>To predict next tokens on long text the model must learn word meanings, syntax, negation, and tone, none of which needs labels.</li>
+<li><strong>Sentiment example, few labeled reviews:</strong> a word like “mesmerizing” may never appear in the labeled set, but pre-training places it near “captivating”; a negation like “wasn’t terrible” was seen many times. The final-token vector already encodes a rough positive-tone direction, and fine-tuning only learns to read it out. A model trained from scratch would have to learn language from the small labeled set.</li>
+<li><strong>Grammaticality example:</strong> on CoLA, GPT-1 scored 45.4 versus 35.0 for the previous best, attributed to the linguistic bias learned in pre-training (language modeling gives high probability to well-formed text).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Stage</th><th>Contribution</th></tr></thead><tbody><tr><td>Pre-training (Eq. 1)</td><td>general language knowledge in the weights</td></tr><tr><td>Supervised loss (Eq. 4)</td><td>maps that knowledge to the task’s labels</td></tr><tr><td>Auxiliary LM loss (Eq. 5)</td><td>keeps the representation language-aware while specializing</td></tr></tbody></table></div>
+<h4 id="key-hyperparameters-and-results">Key hyperparameters and results<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#key-hyperparameters-and-results" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Pre-training data</td><td>BooksCorpus, over 7,000 unpublished books (long contiguous text)</td></tr><tr><td>Pre-training</td><td>Adam, max learning rate 2.5e-4 (warmup over 2,000 updates, cosine decay), 100 epochs, batch 64 of 512-token sequences, N(0, 0.02) initialization, dropout 0.1</td></tr><tr><td>Fine-tuning</td><td>learning rate 6.25e-5, batch size 32, about 3 epochs, λ = 0.5</td></tr><tr><td>Results</td><td>state of the art on 9 of 12 tasks</td></tr><tr><td>Gains</td><td>Story Cloze +8.9%, RACE +5.7%, MultiNLI +1.5%, GLUE +5.5% (72.8 versus 68.9)</td></tr><tr><td>Weaker</td><td>RTE 56.0% versus 61.7% for a multi-task BiLSTM</td></tr></tbody></table></div>
+<blockquote class="callout question is-collapsible" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Check yourself: why does GPT-1 read the last token for classification? </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<p>Because of the causal mask, only the last token has attended to the entire input, so its activation acts as the summary of the sequence.</p>
+</div>
+</blockquote>
+<blockquote class="callout info" data-callout="info">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Paper detail </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>The 12 tasks span four categories: natural language inference (SNLI, MultiNLI, QNLI, SciTail, RTE), question answering and commonsense (RACE, Story Cloze), similarity (MRPC, QQP, STS-B), and classification (SST-2, CoLA). The paper also analyzes zero-shot behaviors of the pre-trained model on four settings.</p>
+</div>
+</blockquote>
+<hr/>
+<h2 id="3-bert-pre-training-of-deep-bidirectional-transformers-for-language-understanding-2018">3. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (2018)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-bert-pre-training-of-deep-bidirectional-transformers-for-language-understanding-2018" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="quick-reference-1">Quick reference<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#quick-reference-1" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>BERT-BASE</th><th>BERT-LARGE</th></tr></thead><tbody><tr><td>Layers (L)</td><td>12</td><td>24</td></tr><tr><td>Hidden size (H)</td><td>768</td><td>1024</td></tr><tr><td>Heads (A)</td><td>12</td><td>16</td></tr><tr><td>Parameters</td><td>110M</td><td>340M</td></tr><tr><td>FFN size</td><td>4H = 3072</td><td>4H = 4096</td></tr><tr><td>Vocabulary</td><td>WordPiece, 30,000</td><td></td></tr><tr><td>Max sequence</td><td>512</td><td></td></tr></tbody></table></div>
+<h3 id="31-motivation-and-framing">3.1 Motivation and framing<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#31-motivation-and-framing" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="why-do-we-want-bidirectional-representations">Why do we want bidirectional representations?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-do-we-want-bidirectional-representations" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>A word’s meaning often depends on context to its right as well as its left, and a left-to-right model cannot use it.</p>
+</div>
+</blockquote>
+<ul>
+<li>Example: in “The bank approved my loan”, a left-to-right model has seen only “The” when it builds the representation of “bank”.</li>
+<li>The paper argues one-directional restrictions are sub-optimal for sentence-level tasks and very harmful when fine-tuning on token-level tasks such as question answering, where context from both directions is crucial.</li>
+<li>Entailment also needs words in both sentences to relate in both directions.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>In “Washington signed the bill” versus “Washington is rainy today”, the right-hand words decide whether “Washington” is a person or a place. A shallow model like ELMo computes a left-to-right and a right-to-left representation separately and concatenates them. BERT lets every layer mix information from both sides, so the representation of “Washington” can use “signed the bill” at every level.</p>
+</div>
+</blockquote>
+<h4 id="what-limitation-of-existing-models-does-bert-address-and-how-does-it-differ-from-elmo">What limitation of existing models does BERT address, and how does it differ from ELMo?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-limitation-of-existing-models-does-bert-address-and-how-does-it-differ-from-elmo" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Model</th><th>Directionality</th></tr></thead><tbody><tr><td>GPT</td><td>left-to-right only; each token attends only to previous tokens</td></tr><tr><td>ELMo</td><td>two independently trained LSTMs (left-to-right and right-to-left), concatenated; <strong>shallowly</strong> bidirectional</td></tr><tr><td>BERT</td><td>jointly conditions on left and right context in <strong>all layers</strong>; deeply bidirectional</td></tr></tbody></table></div>
+<h4 id="what-are-the-two-strategies-for-applying-pre-trained-representations">What are the two strategies for applying pre-trained representations?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-are-the-two-strategies-for-applying-pre-trained-representations" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Strategy</th><th>Example</th><th>How it works</th></tr></thead><tbody><tr><td>Feature-based</td><td>ELMo</td><td>task-specific architectures that take the pre-trained representations as extra features</td></tr><tr><td>Fine-tuning</td><td>OpenAI GPT, <strong>BERT</strong></td><td>minimal task-specific parameters; all pre-trained parameters are fine-tuned</td></tr></tbody></table></div>
+<h3 id="32-architecture">3.2 Architecture<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#32-architecture" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="does-bert-use-the-encoder-the-decoder-or-both">Does BERT use the encoder, the decoder, or both?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#does-bert-use-the-encoder-the-decoder-or-both" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Only the encoder: a multi-layer bidirectional Transformer encoder, almost identical to the original implementation (tensor2tensor).</p>
+</div>
+</blockquote>
+<ul>
+<li>No decoder and no cross-attention.</li>
+<li>Self-attention is <strong>unmasked</strong>, so every token attends to all tokens in both directions.</li>
+</ul>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Common mistake </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>BERT has no decoder and no cross-attention, and it cannot generate text naturally. “Encoder” here means bidirectional, unmasked self-attention.</p>
+</div>
+</blockquote>
+<ul>
+<li>The paper’s footnote: the bidirectional version is usually called a Transformer encoder, and the left-context-only version a Transformer decoder because it can generate text.</li>
+</ul>
+<h4 id="why-does-bert-use-only-an-encoder">Why does BERT use only an encoder?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-does-bert-use-only-an-encoder" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>BERT’s goal is deep bidirectional <em>understanding</em> of text, not generation. That is exactly what an encoder provides, and a decoder would add nothing the task needs.</p>
+</div>
+</blockquote>
+<ul>
+<li><strong>The decoder’s job is generation.</strong> A decoder’s masked self-attention lets each position see only earlier tokens, so that text can be produced one token at a time. BERT wants the opposite: every token should see both sides.</li>
+<li><strong>The training task needs both sides.</strong> Masked language modeling predicts hidden tokens from the words on both sides, which an unmasked (encoder) self-attention stack does directly. A causal mask would block the right-hand context and bring back the left-to-right limitation the paper is trying to remove.</li>
+<li><strong>There is no separate output sequence to generate.</strong> The decoder’s cross-attention exists to read a source sequence while writing a different target sequence. BERT’s outputs are one vector per input token (and [CLS]), and a small head (a classifier, a tag predictor, or a span scorer) turns them into the answer.</li>
+<li><strong>Fine-tuning stays simple.</strong> One stack plus one output layer is easy to fine-tune for many tasks, which is the paper’s central point.</li>
+</ul>
+<p><strong>What it gives up:</strong> BERT cannot generate text naturally, since there is no autoregressive decoder. That is the trade-off behind the later split in practice: encoders for understanding, retrieval, and classification; decoders for generation.</p>
+<h4 id="why-was-bert-base-chosen-to-match-gpts-size">Why was BERT-BASE chosen to match GPT’s size?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-was-bert-base-chosen-to-match-gpts-size" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>For a fair comparison (110M versus GPT’s size). The critical difference is that BERT uses bidirectional self-attention while GPT lets each token attend only to context on its left.</p>
+<h3 id="33-input-representation">3.3 Input representation<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#33-input-representation" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="what-special-tokens-does-bert-use-and-why">What special tokens does BERT use and why?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-special-tokens-does-bert-use-and-why" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>[CLS] for a sequence-level summary, [SEP] to separate sentences, [MASK] to mark prediction positions.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Token</th><th>Where</th><th>Purpose</th></tr></thead><tbody><tr><td>[CLS]</td><td>first token of every sequence</td><td>its final hidden state is the aggregate sequence representation, used for classification and for next sentence prediction</td></tr><tr><td>[SEP]</td><td>between and after the sentences</td><td>separates the two sentences of a pair (for example question and answer)</td></tr><tr><td>[MASK]</td><td>replaces selected tokens in masked LM</td><td>marks the positions to predict; appears <strong>only in pre-training</strong>, which causes the mismatch discussed below</td></tr></tbody></table></div>
+<p>They exist so that one token sequence can unambiguously represent either one sentence or a pair, and so the model has a fixed place to read a sequence-level summary.</p>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (Figure 2) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><code>[CLS] my dog is cute [SEP] he likes play ##ing [SEP]</code>. [CLS] is read for the sequence-level prediction, the two [SEP] tokens end sentence A and sentence B, and during masked-LM pre-training some words in this sequence would be replaced by [MASK].</p>
+</div>
+</blockquote>
+<h4 id="what-are-the-three-embeddings-and-are-the-position-embeddings-learned">What are the three embeddings, and are the position embeddings learned?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-are-the-three-embeddings-and-are-the-position-embeddings-learned" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Each token’s input is the <strong>sum</strong> of three embeddings (Figure 2):</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Embedding</th><th>Contribution</th></tr></thead><tbody><tr><td>Token</td><td>WordPiece token identity</td></tr><tr><td>Segment</td><td>learned embedding saying whether the token belongs to sentence A or B</td></tr><tr><td>Position</td><td>position in the sequence (E0, E1, E2, …)</td></tr></tbody></table></div>
+<ul>
+<li>The appendix says the last 10% of pre-training steps use sequences of length 512 “to learn the positional embeddings”, so BERT’s position embeddings are <strong>learned parameters</strong> (maximum length 512), not the fixed sinusoids of the original Transformer. GPT-1 also learns its positions.</li>
+<li>The paper does not state this explicitly in Section 3; this is inferred from the appendix.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (Figure 2) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>For <code>[CLS] my dog is cute [SEP] he likes play ##ing [SEP]</code>, the tokens are numbered 0 to 10. The first six tokens (through the first [SEP]) get the segment embedding E_A and the last five get E_B. The input for “play” (position 8) is <code>E_play + E_B + E_8</code>.</p>
+</div>
+</blockquote>
+<h4 id="what-tokenization-does-bert-use-and-how-are-sentences-packed">What tokenization does BERT use, and how are sentences packed?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-tokenization-does-bert-use-and-how-are-sentences-packed" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><strong>WordPiece</strong> with a 30,000-token vocabulary; rare words split into pieces, as in <code>play ##ing</code>.</li>
+<li><strong>Single sentence:</strong> <code>[CLS] sentence A [SEP]</code>. <strong>Pair:</strong> <code>[CLS] sentence A [SEP] sentence B [SEP]</code>, with segment embeddings marking A and B.</li>
+<li>A “sentence” is an arbitrary span of contiguous text and a “sequence” is the whole input (up to 512 tokens). One architecture handles both single-text and text-pair tasks.</li>
+</ul>
+<h3 id="34-pre-training-masked-language-model">3.4 Pre-training: masked language model<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#34-pre-training-masked-language-model" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="how-does-bert-become-bidirectional-and-why-not-train-a-normal-lm-with-both-sided-context">How does BERT become bidirectional, and why not train a normal LM with both-sided context?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-does-bert-become-bidirectional-and-why-not-train-a-normal-lm-with-both-sided-context" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Standard LMs can only be trained one-directionally, because both-sided conditioning lets each word indirectly “see itself”. BERT masks tokens and predicts them instead.</p>
+</div>
+</blockquote>
+<ul>
+<li>In a multi-layer model with both-sided context, the target word could trivially be predicted through the other layers.</li>
+<li>BERT masks a percentage of the input tokens at random and predicts only those masked tokens from the surrounding context (a masked LM, also called a Cloze task).</li>
+<li>The representation then fuses left and right context.</li>
+<li>Trade-offs: it cannot generate text naturally; it learns from only about 15% of tokens per sequence.</li>
+</ul>
+<h4 id="how-does-masking-work-in-detail">How does masking work in detail?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-does-masking-work-in-detail" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ol>
+<li><strong>Select</strong> 15% of all WordPiece tokens in each sequence at random (after tokenization, no special handling of partial word pieces).</li>
+<li><strong>Replace</strong> each selected token:</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Replacement</th><th>Probability</th></tr></thead><tbody><tr><td>[MASK] token</td><td>80%</td></tr><tr><td>random token</td><td>10%</td></tr><tr><td>left unchanged</td><td>10%</td></tr></tbody></table></div>
+<ol start="3">
+<li><strong>Predict:</strong> the final hidden vector T_i at a selected position goes to a softmax over the vocabulary, trained with cross-entropy against the original token.</li>
+<li><strong>Loss:</strong> only selected positions contribute.</li>
+</ol>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (from the paper's appendix) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>The sentence is “my dog is hairy” and the 4th token, “hairy”, is chosen.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Outcome</th><th>Input to BERT</th><th>Target at that position</th></tr></thead><tbody><tr><td>80%: [MASK]</td><td>my dog is [MASK]</td><td>hairy</td></tr><tr><td>10%: random word</td><td>my dog is apple</td><td>hairy</td></tr><tr><td>10%: unchanged</td><td>my dog is hairy</td><td>hairy</td></tr></tbody></table></div>
+<p>In every case the model must output “hairy” at that position, and the loss is computed only there.</p>
+</div>
+</blockquote>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Common mistake </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Only 15% of tokens are selected, and only 80% of those become [MASK]; the random and unchanged cases are still predicted. The loss is computed only at the selected positions.</p>
+</div>
+</blockquote>
+<h4 id="what-mismatch-does-masking-create-and-how-is-it-reduced">What mismatch does masking create, and how is it reduced?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-mismatch-does-masking-create-and-how-is-it-reduced" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>[MASK] appears in pre-training but never in fine-tuning. Replacing only 80% of selected tokens with [MASK] reduces the gap.</p>
+</div>
+</blockquote>
+<ul>
+<li>For the 20% of selected positions that get a random or unchanged token, the model cannot tell which tokens it must predict, so it has to keep a good contextual representation of <strong>every</strong> input token.</li>
+<li>The paper compares variations of this recipe in Appendix C.2.</li>
+</ul>
+<blockquote class="callout question" data-callout="question" data-callout-metadata="]+ Check yourself: why not always replace the selected tokens with [MASK">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>? </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Because [MASK] never appears at fine-tuning time, creating a mismatch. With some random or unchanged tokens the model cannot tell which positions it must predict, so it keeps a good contextual representation of every token.</p>
+</div>
+</blockquote>
+<p>The paper’s own reasoning: the encoder does not know which words it will be asked to predict or which have been replaced by random words, so it is forced to keep a distributional contextual representation of every input token. Keeping the word unchanged biases the representation toward the actual observed word. Random replacement affects only 10% of 15% = 1.5% of all tokens, so it does not seem to harm language understanding.</p>
+<h4 id="how-does-berts-masked-lm-differ-from-a-denoising-auto-encoder">How does BERT’s masked LM differ from a denoising auto-encoder?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-does-berts-masked-lm-differ-from-a-denoising-auto-encoder" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>A denoising auto-encoder reconstructs the entire input; BERT predicts only the masked words.</p>
+<h3 id="35-pre-training-next-sentence-prediction">3.5 Pre-training: next sentence prediction<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#35-pre-training-next-sentence-prediction" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="what-is-nsp-and-how-are-its-examples-generated">What is NSP and how are its examples generated?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-is-nsp-and-how-are-its-examples-generated" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>A binary task: is sentence B the actual next sentence after A? It targets tasks that depend on relationships between two sentences.</p>
+</div>
+</blockquote>
+<ul>
+<li>QA and natural language inference depend on sentence relationships, which language modeling does not capture directly.</li>
+<li>For each example, 50% of the time B is the true next sentence (label IsNext) and 50% of the time a random corpus sentence (label NotNext).</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (illustrative) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>With A = “The man went to the store.”, the pair B = “He bought a gallon of milk.” is labeled IsNext, while B = “Penguins are flightless birds.” (a random sentence from elsewhere in the corpus) is labeled NotNext. The [CLS] vector predicts the label.</p>
+</div>
+</blockquote>
+<ul>
+<li>The [CLS] vector C is used for the prediction; the final model reaches 97 to 98% accuracy on NSP. The paper reports in Section 5.1 that it benefits QA and NLI.</li>
+<li>Unlike earlier work that transferred only sentence embeddings, BERT transfers all parameters.</li>
+<li>The training loss is the sum of the mean masked-LM likelihood and the mean NSP likelihood.</li>
+</ul>
+<blockquote class="callout info" data-callout="info">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Paper detail </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Section 5.1 reports that NSP benefits QA and NLI. RoBERTa (Liu et al., 2019) later found that removing the NSP loss matches or slightly improves downstream performance.</p>
+</div>
+</blockquote>
+<h4 id="why-is-c-not-a-meaningful-sentence-representation-without-fine-tuning">Why is C not a meaningful sentence representation without fine-tuning?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-is-c-not-a-meaningful-sentence-representation-without-fine-tuning" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Because it was trained only for the NSP task (the paper’s footnote).</p>
+<h4 id="what-loss-functions-does-bert-use">What loss functions does BERT use?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-loss-functions-does-bert-use" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Cross-entropy (negative log-likelihood) throughout. The paper states it in words and short formulas but does not number its equations the way GPT-1 does.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Stage</th><th>Loss</th><th>Where the paper says it</th></tr></thead><tbody><tr><td>Masked LM</td><td>cross-entropy between the softmax over the vocabulary at each masked position and the original token</td><td>Section 3.1: the final hidden vector T_i “will be used to predict the original token with cross entropy loss”</td></tr><tr><td>Next sentence prediction</td><td>binary classification (IsNext or NotNext) from the [CLS] vector, with a likelihood loss</td><td>Section 3.1 and Appendix A.2</td></tr><tr><td>Total pre-training loss</td><td><strong>sum of the mean masked-LM likelihood and the mean NSP likelihood</strong></td><td>Appendix A.2</td></tr><tr><td>Fine-tuning, classification (GLUE)</td><td><code>log(softmax(C·Wᵀ))</code>, a standard classification loss, where C is the [CLS] vector and W is the new <code>(K, H)</code> label matrix</td><td>Section 4.1</td></tr><tr><td>Fine-tuning, question answering</td><td><strong>sum of the log-likelihoods of the correct start and end positions</strong>, each from a softmax over the passage tokens (start probability from the dot product of a start vector S with T_i)</td><td>Section 4.2</td></tr></tbody></table></div>
+<pre><code>L_pretrain = L_MLM + L_NSP
+L_MLM = - mean over the masked positions of  log P( original token | context )
+L_NSP = - log P( IsNext or NotNext | [CLS] vector )
+</code></pre>
+<ul>
+<li>The MLM loss is computed only at the selected 15% of positions.</li>
+<li>The paper does not describe a separate loss for tagging tasks; it says token representations are fed into an output layer.</li>
+</ul>
+<h3 id="36-data-and-fine-tuning">3.6 Data and fine-tuning<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#36-data-and-fine-tuning" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="what-data-is-bert-pre-trained-on-and-why-a-document-level-corpus">What data is BERT pre-trained on, and why a document-level corpus?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-data-is-bert-pre-trained-on-and-why-a-document-level-corpus" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><strong>Data:</strong> BooksCorpus (800M words) and English Wikipedia (2,500M words; only text passages, ignoring lists, tables, and headers).</li>
+<li><strong>Why document-level:</strong> it is critical to extract long contiguous sequences; a shuffled sentence-level corpus such as the Billion Word Benchmark would not provide them.</li>
+<li><strong>Procedure:</strong> batches of 256 sequences of up to 512 tokens, 1,000,000 steps (about 40 epochs over the 3.3 billion words), sequence length 128 for 90% of the steps and 512 for the last 10%, GELU, dropout 0.1, Adam with learning rate 1e-4.</li>
+</ul>
+<h4 id="how-is-bert-fine-tuned-for-different-tasks">How is BERT fine-tuned for different tasks?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-is-bert-fine-tuned-for-different-tasks" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Plug in the task’s inputs and outputs and fine-tune all parameters end to end.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Task type</th><th>Input (A and B)</th><th>Output used</th></tr></thead><tbody><tr><td>Paraphrase, entailment</td><td>sentence pair, or hypothesis-premise pair</td><td>[CLS] representation to an output layer</td></tr><tr><td>Question answering</td><td>question-passage pair</td><td>token representations to an output layer</td></tr><tr><td>Classification (sentiment)</td><td>text with an empty second part</td><td>[CLS] representation</td></tr><tr><td>Sequence tagging</td><td>text with an empty second part</td><td>token representations</td></tr></tbody></table></div>
+<p>Each downstream task gets its own fine-tuned model, all initialized from the same pre-trained parameters.</p>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Examples (illustrative inputs) </p></div>
+                  
+                </div>
+<div class="callout-content">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Task</th><th>Input</th><th>Which output is used</th></tr></thead><tbody><tr><td>Sentiment</td><td><code>[CLS] The movie was wonderful [SEP]</code></td><td>[CLS] vector to a classifier: positive</td></tr><tr><td>Entailment</td><td><code>[CLS] A man is playing a guitar [SEP] A person is making music [SEP]</code></td><td>[CLS] vector: entailment</td></tr><tr><td>Question answering</td><td><code>[CLS] Who wrote Hamlet? [SEP] Hamlet is a play by William Shakespeare. [SEP]</code></td><td>passage token vectors score a start and end, giving the span “William Shakespeare”</td></tr><tr><td>Named entity tagging</td><td><code>[CLS] Washington signed the bill [SEP]</code></td><td>each token vector: PERSON, O, O, O</td></tr></tbody></table></div>
+</div>
+</blockquote>
+<h4 id="why-does-a-concatenated-pair-with-self-attention-include-bidirectional-cross-attention">Why does a concatenated pair with self-attention include bidirectional cross attention?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-does-a-concatenated-pair-with-self-attention-include-bidirectional-cross-attention" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>In every layer each token of sentence A can attend to every token of B and the reverse. Earlier approaches encode the two texts independently and then apply cross attention in a separate stage; BERT unifies the two stages with self-attention over the concatenated pair.</p>
+<h4 id="how-expensive-is-fine-tuning-compared-with-pre-training">How expensive is fine-tuning compared with pre-training?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-expensive-is-fine-tuning-compared-with-pre-training" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>Cost</th></tr></thead><tbody><tr><td>Fine-tuning</td><td>at most 1 hour on a single Cloud TPU, or a few hours on a GPU</td></tr><tr><td>Pre-training BERT-BASE</td><td>4 days on 4 Cloud TPUs (16 chips)</td></tr><tr><td>Pre-training BERT-LARGE</td><td>4 days on 16 Cloud TPUs (64 chips)</td></tr></tbody></table></div>
+<blockquote class="callout question is-collapsible" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Check yourself: how does BERT handle a sentence pair differently from GPT-1? </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<p>BERT uses [CLS] and [SEP] tokens plus segment embeddings marking A and B, and reads the [CLS] vector. GPT-1 uses only a delimiter token inside one flat sequence, with no segment embeddings, and reads the last token.</p>
+</div>
+</blockquote>
+<hr/>
+<p><em>Sources: <a href="https://arxiv.org/abs/1706.03762" class="external external-link" target="_blank">Attention Is All You Need<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (Vaswani et al., 2017), <a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf" class="external external-link" target="_blank">Improving Language Understanding by Generative Pre-Training<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (Radford et al., 2018), and <a href="https://arxiv.org/abs/1810.04805" class="external external-link" target="_blank">BERT<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (Devlin et al., 2018). Architecture details, equations, hyperparameters, and results were checked against the papers. Remarks that go beyond the papers are general knowledge, for example the KV cache, pre-layer-norm, multi-query attention, RoPE and ALiBi, and the key-value-memory view of feed-forward layers; the worked examples with illustrative numbers are not from the papers.</em></p>
+<h2 id="related-notes">Related Notes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#related-notes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../natural-language-processing/attention--and--transformers" class="internal internal-link alias" data-slug="natural-language-processing/attention--and--transformers">Attention &amp; Transformers</a> - The architecture and the original paper.</li>
+<li><a href="../natural-language-processing/gpt-1" class="internal internal-link" data-slug="natural-language-processing/gpt-1">GPT-1</a> - The GPT-1 paper in note form.</li>
+<li><a href="../natural-language-processing/bert" class="internal internal-link" data-slug="natural-language-processing/bert">BERT</a> - The BERT paper in note form.</li>
+<li><a href="../machine-learning/reinforcement-learning/rl-concepts-and-papers-q-and-a" class="internal internal-link alias" data-slug="machine-learning/reinforcement-learning/rl-concepts-and-papers-q-and-a">RL Concepts and Papers Q&amp;A</a> - The companion guide for the reinforcement learning papers.</li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc"><button type="button" class="toc-header" aria-controls="toc-171" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#1-attention-is-all-you-need-2017" data-for="1-attention-is-all-you-need-2017">1. Attention Is All You Need (2017)</a></li><li class="depth-1"><a href="#quick-reference-base-model" data-for="quick-reference-base-model">Quick reference (base model)</a></li><li class="depth-1"><a href="#11-encoder-and-decoder-stacks" data-for="11-encoder-and-decoder-stacks">1.1 Encoder and decoder stacks</a></li><li class="depth-1"><a href="#12-attention-q-k-v" data-for="12-attention-q-k-v">1.2 Attention: Q, K, V</a></li><li class="depth-1"><a href="#13-add--norm" data-for="13-add--norm">1.3 Add &amp; Norm</a></li><li class="depth-1"><a href="#14-position-wise-feed-forward-network" data-for="14-position-wise-feed-forward-network">1.4 Position-wise feed-forward network</a></li><li class="depth-1"><a href="#15-embeddings-and-the-output-layer" data-for="15-embeddings-and-the-output-layer">1.5 Embeddings and the output layer</a></li><li class="depth-1"><a href="#16-positional-encoding" data-for="16-positional-encoding">1.6 Positional encoding</a></li><li class="depth-1"><a href="#17-using-the-transformer-beyond-translation" data-for="17-using-the-transformer-beyond-translation">1.7 Using the Transformer beyond translation</a></li><li class="depth-0"><a href="#2-improving-language-understanding-by-generative-pre-training-gpt-1-2018" data-for="2-improving-language-understanding-by-generative-pre-training-gpt-1-2018">2. Improving Language Understanding by Generative Pre-Training (GPT-1, 2018)</a></li><li class="depth-1"><a href="#quick-reference" data-for="quick-reference">Quick reference</a></li><li class="depth-1"><a href="#21-relation-to-the-transformer" data-for="21-relation-to-the-transformer">2.1 Relation to the Transformer</a></li><li class="depth-1"><a href="#22-framework-two-stages" data-for="22-framework-two-stages">2.2 Framework: two stages</a></li><li class="depth-1"><a href="#23-equation-1-the-pre-training-objective" data-for="23-equation-1-the-pre-training-objective">2.3 Equation 1: the pre-training objective</a></li><li class="depth-1"><a href="#24-equation-2-the-model" data-for="24-equation-2-the-model">2.4 Equation 2: the model</a></li><li class="depth-1"><a href="#25-architecture-disclosure" data-for="25-architecture-disclosure">2.5 Architecture disclosure</a></li><li class="depth-1"><a href="#26-equations-3-5-supervised-fine-tuning" data-for="26-equations-3-5-supervised-fine-tuning">2.6 Equations 3-5: supervised fine-tuning</a></li><li class="depth-1"><a href="#27-task-specific-input-transformations-section-33" data-for="27-task-specific-input-transformations-section-33">2.7 Task-specific input transformations (Section 3.3)</a></li><li class="depth-1"><a href="#28-why-pre-training-helps-and-results" data-for="28-why-pre-training-helps-and-results">2.8 Why pre-training helps, and results</a></li><li class="depth-0"><a href="#3-bert-pre-training-of-deep-bidirectional-transformers-for-language-understanding-2018" data-for="3-bert-pre-training-of-deep-bidirectional-transformers-for-language-understanding-2018">3. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (2018)</a></li><li class="depth-1"><a href="#quick-reference-1" data-for="quick-reference-1">Quick reference</a></li><li class="depth-1"><a href="#31-motivation-and-framing" data-for="31-motivation-and-framing">3.1 Motivation and framing</a></li><li class="depth-1"><a href="#32-architecture" data-for="32-architecture">3.2 Architecture</a></li><li class="depth-1"><a href="#33-input-representation" data-for="33-input-representation">3.3 Input representation</a></li><li class="depth-1"><a href="#34-pre-training-masked-language-model" data-for="34-pre-training-masked-language-model">3.4 Pre-training: masked language model</a></li><li class="depth-1"><a href="#35-pre-training-next-sentence-prediction" data-for="35-pre-training-next-sentence-prediction">3.5 Pre-training: next sentence prediction</a></li><li class="depth-1"><a href="#36-data-and-fine-tuning" data-for="36-data-and-fine-tuning">3.6 Data and fine-tuning</a></li><li class="depth-0"><a href="#related-notes" data-for="related-notes">Related Notes</a></li><li class="overflow-end"></li></ul></div></div><footer class="harbor-footer"><nav class="harbor-footer-links" aria-label="Social"><a href="https://www.linkedin.com/in/engindenizdogu/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/engindenizdogu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://x.com/denizdou" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:e.denizdogu@gmail.com">Email</a></nav><a class="harbor-top-button" href="#quartz-root" data-no-popover="true">Back to top <span aria-hidden="true">↑</span></a></footer></div></div></body><script src="../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../postscript-474558e9.js" type="module" data-persist="true"></script></html>

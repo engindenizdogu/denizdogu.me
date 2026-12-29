@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+    <channel>
+      <title>Deniz Dogu</title>
+      <link>https://denizdogu.me</link>
+      <description>Last 10 notes on Deniz Dogu</description>
+      <generator>Quartz -- quartz.jzhao.xyz</generator>
+      <item>
+    <title>Agents</title>
+    <link>https://denizdogu.me/agents/</link>
+    <guid>https://denizdogu.me/agents/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Tue, 29 Dec 2026 22:01:08 GMT</pubDate>
+  </item><item>
+    <title>Books</title>
+    <link>https://denizdogu.me/books/</link>
+    <guid>https://denizdogu.me/books/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Tue, 29 Dec 2026 22:01:08 GMT</pubDate>
+  </item><item>
+    <title>Code Snippets</title>
+    <link>https://denizdogu.me/code-snippets/</link>
+    <guid>https://denizdogu.me/code-snippets/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Tue, 29 Dec 2026 22:01:08 GMT</pubDate>
+  </item><item>
+    <title>Computer Vision</title>
+    <link>https://denizdogu.me/computer-vision/</link>
+    <guid>https://denizdogu.me/computer-vision/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Tue, 29 Dec 2026 22:01:08 GMT</pubDate>
+  </item><item>
+    <title>Data Science</title>
+    <link>https://denizdogu.me/data-science/</link>
+    <guid>https://denizdogu.me/data-science/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Tue, 29 Dec 2026 22:01:08 GMT</pubDate>
+  </item><item>
+    <title>Big Data</title>
+    <link>https://denizdogu.me/data-science/big-data/</link>
+    <guid>https://denizdogu.me/data-science/big-data/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Tue, 29 Dec 2026 22:01:08 GMT</pubDate>
+  </item><item>
+    <title>Network Analysis</title>
+    <link>https://denizdogu.me/data-science/network-analysis/</link>
+    <guid>https://denizdogu.me/data-science/network-analysis/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Tue, 29 Dec 2026 22:01:08 GMT</pubDate>
+  </item><item>
+    <title>Statistics</title>
+    <link>https://denizdogu.me/data-science/statistics/</link>
+    <guid>https://denizdogu.me/data-science/statistics/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Tue, 29 Dec 2026 22:01:08 GMT</pubDate>
+  </item><item>
+    <title>Economics</title>
+    <link>https://denizdogu.me/economics/</link>
+    <guid>https://denizdogu.me/economics/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Tue, 29 Dec 2026 22:01:08 GMT</pubDate>
+  </item><item>
+    <title>Generative AI</title>
+    <link>https://denizdogu.me/generative-ai/</link>
+    <guid>https://denizdogu.me/generative-ai/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Tue, 29 Dec 2026 22:01:08 GMT</pubDate>
+  </item>
+    </channel>
+  </rss>

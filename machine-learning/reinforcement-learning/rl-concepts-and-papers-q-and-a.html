@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>RL Concepts and Papers Q&amp;A | Deniz Dogu</title><meta charset="utf-8"/><link rel="preload" href="../../index-29320cad.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&amp;family=Manrope:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Deniz Dogu"/><meta property="og:title" content="RL Concepts and Papers Q&amp;A | Deniz Dogu"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="RL Concepts and Papers Q&amp;A | Deniz Dogu"/><meta name="twitter:description" content="Study guide in question-and-answer form: reinforcement learning fundamentals, AlphaZero, and the paper Deep Reinforcement Learning from Human Preferences."/><meta property="og:description" content="Study guide in question-and-answer form: reinforcement learning fundamentals, AlphaZero, and the paper Deep Reinforcement Learning from Human Preferences."/><meta property="og:image:alt" content="Study guide in question-and-answer form: reinforcement learning fundamentals, AlphaZero, and the paper Deep Reinforcement Learning from Human Preferences."/><meta property="twitter:domain" content="denizdogu.me"/><meta property="og:url" content="https://denizdogu.me/machine-learning/reinforcement-learning/rl-concepts-and-papers-q-and-a"/><meta property="twitter:url" content="https://denizdogu.me/machine-learning/reinforcement-learning/rl-concepts-and-papers-q-and-a"/><link rel="canonical" href="https://denizdogu.me/machine-learning/reinforcement-learning/rl-concepts-and-papers-q-and-a"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="Study guide in question-and-answer form: reinforcement learning fundamentals, AlphaZero, and the paper Deep Reinforcement Learning from Human Preferences."/><meta name="generator" content="Quartz"/><link href="../../index-29320cad.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7f220492.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-5355ef26.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-3211082a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree%3Awght%40500%3B600%3B700&amp;family=Manrope%3Aital%2Cwght%400%2C400%3B0%2C500%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C500%3B1%2C600%3B1%2C700&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://denizdogu.me/machine-learning/reinforcement-learning/rl-concepts-and-papers-q-and-a-og-image.webp"/><meta property="og:image:url" content="https://denizdogu.me/machine-learning/reinforcement-learning/rl-concepts-and-papers-q-and-a-og-image.webp"/><meta name="twitter:image" content="https://denizdogu.me/machine-learning/reinforcement-learning/rl-concepts-and-papers-q-and-a-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="machine-learning/reinforcement-learning/rl-concepts-and-papers-q-and-a" data-basepath><div id="quartz-root" class="page" data-frame="harbor"><div id="quartz-body"><div class="harbor-topbar"><div class="harbor-topbar-inner"><a class="harbor-brand" href="../..">Deniz Dogu</a><nav class="harbor-nav" aria-label="Primary"><a href="../../">Home</a><a href="../../experience">Experience</a><a href="../../portfolio/">Portfolio</a><a href="../../toc">Knowledge Base</a></nav><div class="harbor-actions"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div></div><div class="left sidebar"><div class="mobile-only"><div class="spacer"></div></div><div class="explorer nav-files-container" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-182" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-182" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../machine-learning/">Machine Learning</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../machine-learning/reinforcement-learning/">Reinforcement Learning</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>RL Concepts and Papers Q&amp;A</a></div></nav><h1 class="article-title">RL Concepts and Papers Q&amp;A</h1><p show-comma="true" class="content-meta"><time datetime="2026-10-17T19:25:21.000Z">Oct 17, 2026</time><span>14 min read</span></p><ul class="tags"><li><a href="../../tags/machine-learning" class="internal tag-link">machine-learning</a></li><li><a href="../../tags/reinforcement-learning" class="internal tag-link">reinforcement-learning</a></li><li><a href="../../tags/study-guide" class="internal tag-link">study-guide</a></li><li><a href="../../tags/auto-captured" class="internal tag-link">auto-captured</a></li></ul></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><p>Study guide in question-and-answer form: reinforcement learning fundamentals, AlphaZero, and the paper <em>Deep Reinforcement Learning from Human Preferences</em>. Each answer starts with a short version, followed by details.</p>
+<h2 id="fundamentals">Fundamentals<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#fundamentals" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="what-clue-does-each-learning-paradigm-get-from-the-problem">What clue does each learning paradigm get from the problem?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-clue-does-each-learning-paradigm-get-from-the-problem" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Paradigm</th><th>Clue</th></tr></thead><tbody><tr><td>Unsupervised</td><td>nothing (finds structure in the data)</td></tr><tr><td>Supervised</td><td>labels</td></tr><tr><td>Self-supervised</td><td>labels built from the data itself</td></tr><tr><td>Reinforcement</td><td>rewards</td></tr></tbody></table></div>
+<p>A reward is not a label: it is a scalar saying how good an outcome was, often delayed, and the agent must work out which actions earned it.</p>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Classifying photos as cat or dog uses labels; grouping customers by their purchases uses nothing; learning to play Pong uses only the score, a reward.</p>
+</div>
+</blockquote>
+<h3 id="what-are-the-ingredients-of-the-rl-framework">What are the ingredients of the RL framework?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-are-the-ingredients-of-the-rl-framework" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Ingredient</th><th>Meaning</th></tr></thead><tbody><tr><td>Agent</td><td>the decision maker</td></tr><tr><td>Environment</td><td>everything the agent interacts with</td></tr><tr><td>State</td><td>description of the environment</td></tr><tr><td>Action</td><td>how the agent affects the environment, chosen by the policy</td></tr><tr><td>Policy</td><td>rule mapping state to action</td></tr><tr><td>Reward</td><td>scalar that shapes behavior</td></tr></tbody></table></div>
+<p>Each step: the agent observes the state, the policy picks an action, the environment changes and returns a new state and a reward. The agent’s goal is to maximize the reward it receives.</p>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (chess) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>The state is the board position, an action is a legal move, the policy is the rule for picking the move (a neural network in modern systems), and the reward is +1 for a win, -1 for a loss, and 0 otherwise. For a robot scrambling an egg, the state is its sensor readings, the actions are motor commands, and the reward is whatever signal says the eggs came out well.</p>
+</div>
+</blockquote>
+<h3 id="what-is-the-temporal-credit-assignment-problem">What is the temporal credit assignment problem?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-is-the-temporal-credit-assignment-problem" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Given a final outcome (such as winning after 40 chess moves), which earlier actions deserve credit or blame? Minsky formalized it in 1961.</p>
+</div>
+</blockquote>
+<p>It arises because reward is not instant, actions have long-term consequences, and not all actions contribute equally.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>Supervised learning</th><th>RL</th></tr></thead><tbody><tr><td>Feedback</td><td>a label per example, immediately</td><td>a sparse scalar, often at the end</td></tr><tr><td>Whose fault is an error?</td><td>the prediction just made</td><td>any of many earlier actions, mixed with chance</td></tr><tr><td>Data</td><td>independent examples</td><td>actions change which states come next</td></tr></tbody></table></div>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>A robot scrambles an egg with 200 motor commands and the only feedback is the taste at the end. Was it the grip on the whisk, the heat, or the timing that mattered? The same single reward is attached to all 200 commands.</p>
+</div>
+</blockquote>
+<h3 id="why-not-reinforce-every-move-in-a-won-game">Why not reinforce every move in a won game?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-not-reinforce-every-move-in-a-won-game" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>A won game contains mediocre and bad moves, and a lost game contains good ones, so reinforcing everything adds noise; one reward per 40 moves is a very thin signal.</li>
+<li><strong>Better signal:</strong> estimate the chance of winning after each move and use the <strong>change</strong>, <code>V(state after) − V(state before)</code>. This is the TD error. In the chess example the estimate goes from 50% to 70%, so the queen capture is reinforced.</li>
+<li>What matters is the increase, not the absolute value: a move that drops the estimate from 90% to 70% is bad even though 70% is high.</li>
+</ul>
+<h3 id="what-does-reinforce-mean-and-how-does-it-relate-to-ordinary-weight-updates">What does “reinforce” mean, and how does it relate to ordinary weight updates?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-does-reinforce-mean-and-how-does-it-relate-to-ordinary-weight-updates" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Make that action more likely in that state, by gradient ascent on expected reward.</p>
+</div>
+</blockquote>
+<pre><code>θ ← θ + α · signal · ∇θ log π(a | s; θ)
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody><tr><td>π(a given s; θ)</td><td>the policy: probability the network assigns to action a in state s</td></tr><tr><td>∇θ log π</td><td>direction that makes that action more probable</td></tr><tr><td>signal</td><td>how good the action turned out to be; positive raises its probability, negative lowers it. Return in REINFORCE, TD error in actor-critic, clipped advantage in PPO</td></tr><tr><td>α</td><td>learning rate (step size)</td></tr></tbody></table></div>
+<p>Same form as maximum likelihood: supervised learning does <code>θ ← θ + α · ∇θ log P(label | x)</code>, implicitly with signal 1 for the labeled answer. In RL there is no label, so the signal says how good the action was and can be negative. It resembles the language-model update, with each example’s gradient weighted by a reward-like signal.</p>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (illustrative numbers) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>If π(capture queen | s) = 0.10 and the signal is +0.2, the update raises that probability (say to 0.12). With a signal of -0.2 it would lower it (say to 0.08).</p>
+</div>
+</blockquote>
+<h3 id="how-is-the-value-function-defined">How is the value function defined?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-is-the-value-function-defined" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><code>V^π(s) = E_π [ r_{t+1} + γ·r_{t+2} + γ²·r_{t+3} + … | s_t = s ]
+</code></pre>
+<ul>
+<li>The expected discounted total future reward from state s following policy π; γ in [0, 1] is the discount factor.</li>
+<li>If the only reward is +1 for a win, V(s) is the probability of winning from s.</li>
+<li><strong>Q(s, a):</strong> the same quantity after first taking action a.</li>
+<li><strong>TD error:</strong> <code>δ = r + γ·V(s′) − V(s)</code>.</li>
+<li>In practice V is a neural network, the critic.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (discount) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>With γ = 0.9, a reward of 10 that arrives at the third future step is worth <code>γ² · 10 = 0.9² · 10 = 8.1</code> now, so earlier rewards count more. <strong>Example (chess):</strong> V(position) = 0.7 means that, playing as usual from here, the win probability is 70%.</p>
+</div>
+</blockquote>
+<h3 id="what-did-the-dopamine-experiments-show">What did the dopamine experiments show?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-did-the-dopamine-experiments-show" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Dopamine signals the reward prediction error (actual minus predicted reward), not reward itself.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Situation</th><th>Predicted</th><th>Actual</th><th>Error</th><th>Dopamine</th></tr></thead><tbody><tr><td>Early, new cue, reward arrives</td><td>0</td><td>1</td><td>+1</td><td>burst at the reward</td></tr><tr><td>Trained, reward arrives</td><td>1</td><td>1</td><td>0</td><td>no change at the reward, burst at the <strong>cue</strong></td></tr><tr><td>Trained, cue shown, reward withheld</td><td>1</td><td>0</td><td>-1</td><td>dip below baseline at the expected reward time</td></tr></tbody></table></div>
+<ul>
+<li>After training, the cue itself is unpredictable and raises the estimated value, a positive TD error; the error signal has moved backward to the earliest reliable predictor.</li>
+<li>Dayan, Montague, and Schultz (1997) argued dopamine matches the TD error, the critic’s learning signal. Sutton called it one of the greatest interactions between engineering and natural science about the brain.</li>
+</ul>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Common mistake </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Dopamine does not signal reward or expectation in general: it signals the prediction error. A withheld, expected reward gives a dip below baseline at the expected time, not continued activity.</p>
+</div>
+</blockquote>
+<h3 id="policy-vs-value-and-why-combine-them-actor-critic">Policy vs. value, and why combine them (actor-critic)?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#policy-vs-value-and-why-combine-them-actor-critic" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>Policy (actor)</th><th>Value (critic)</th><th>Actor-critic</th></tr></thead><tbody><tr><td>Intuition</td><td>instinct, reflex</td><td>deliberate judgment</td><td>acts and is judged</td></tr><tr><td>Learns</td><td>state to action</td><td>state (or state-action) to value</td><td>both</td></tr><tr><td>Example</td><td>REINFORCE</td><td>Q-learning</td><td>PPO, A2C, TRPO</td></tr><tr><td>Weakness</td><td>noisy, slow (final outcome only)</td><td>no explicit policy; awkward for continuous actions</td><td>two things to train</td></tr></tbody></table></div>
+<ul>
+<li>The <strong>critic converts the sparse delayed reward into a dense, immediate signal</strong> (the TD error), so the actor need not wait for the end of the episode and gets less noise.</li>
+<li>Both learn simultaneously: the critic is trained so V(s) matches <code>r + γV(s′)</code>; the actor reinforces actions using the same TD error.</li>
+<li>In the chess example the critic produces the 50% to 70% estimate and the actor chooses the move.</li>
+</ul>
+<blockquote class="callout question is-collapsible" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Check yourself: which component computes the TD error and which one uses it? </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<p>The critic computes it (the change in its value estimate, <code>r + γV(s′) − V(s)</code>), and the actor uses it as the signal to raise or lower the probability of the action it just took.</p>
+</div>
+</blockquote>
+<ul>
+<li>AlphaZero’s network outputs a policy and a value together, which is the same idea in one network.</li>
+</ul>
+<h3 id="how-do-reinforce-q-learning-a2c-trpo-and-ppo-differ">How do REINFORCE, Q-learning, A2C, TRPO, and PPO differ?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-do-reinforce-q-learning-a2c-trpo-and-ppo-differ" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Method</th><th>Learns</th><th>Signal</th><th>Distinct trait</th></tr></thead><tbody><tr><td>REINFORCE</td><td>policy</td><td>full return G_t</td><td>simple and unbiased, but high variance; waits for the episode end</td></tr><tr><td>Q-learning</td><td>Q(s, a)</td><td>TD error</td><td>no explicit policy; act greedily with some exploration; max over actions makes continuous actions awkward</td></tr><tr><td>A2C</td><td>policy + V</td><td>advantage (about the TD error)</td><td>lower variance; the paper used it for Atari</td></tr><tr><td>TRPO</td><td>policy + V</td><td>advantage</td><td>KL-divergence trust region limits each update; stable but complex; the paper used it for robotics</td></tr><tr><td>PPO</td><td>policy + V</td><td>clipped advantage</td><td>clips the ratio π_new/π_old to [1-ε, 1+ε]; simple and stable; the standard optimizer in RLHF for language models</td></tr></tbody></table></div>
+<ul>
+<li><strong>REINFORCE update:</strong> <code>θ ← θ + α · G_t · ∇θ log π</code>; subtracting a baseline V(s) leads to actor-critic.</li>
+<li><strong>Q-learning update:</strong> <code>Q(s,a) ← Q(s,a) + α [ r + γ · max_a′ Q(s′,a′) − Q(s,a) ]</code>. DQN used a neural network for Q on Atari.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (numbers) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Suppose Q(s, a) = 2, the reward is r = 1, γ = 0.9, the best next value is max Q(s′, a′) = 5, and α = 0.5. The target is <code>1 + 0.9·5 = 5.5</code>, the TD error is <code>5.5 − 2 = 3.5</code>, and the new value is <code>2 + 0.5·3.5 = 3.75</code>.</p>
+</div>
+</blockquote>
+<ul>
+<li><strong>Advantage:</strong> <code>A ≈ r + γV(s′) − V(s)</code>, how much better the action was than the state’s average.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (PPO clipping, ε = 0.2) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>The old policy gave an action probability 0.10 and the advantage is positive. If the update raises it to 0.15, the ratio is 1.5, which is clipped to 1.2, so the objective stops rewarding larger increases. If the advantage were negative, the clip would similarly limit how far the probability is lowered.</p>
+</div>
+</blockquote>
+<ul>
+<li><strong>Lineage:</strong> REINFORCE, add a critic (A2C), constrain updates (TRPO), simplify with clipping (PPO). Q-learning is a separate value-only branch.</li>
+<li>REINFORCE, A2C, TRPO, and PPO are on-policy; Q-learning is off-policy.</li>
+<li>The paper’s reward predictor r̂ is <strong>not</strong> a value function: it gives immediate per-step reward learned from comparisons, while value is expected future reward under a policy.</li>
+</ul>
+<h2 id="alphazero">AlphaZero<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#alphazero" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="how-does-alphazero-search-a-game-tree-too-large-to-enumerate">How does AlphaZero search a game tree too large to enumerate?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-does-alphazero-search-a-game-tree-too-large-to-enumerate" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Monte Carlo tree search guided by a network that outputs a policy and a value.</p>
+</div>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Network output</th><th>How MCTS uses it</th><th>What it saves</th></tr></thead><tbody><tr><td>Policy (move probabilities)</td><td>prior: explore promising moves first</td><td>breadth</td></tr><tr><td>Value (expected outcome)</td><td>evaluate a leaf directly instead of playing random games to the end</td><td>depth</td></tr></tbody></table></div>
+<ul>
+<li>Moves in the simulations are selected by combining low visit count, high move probability, and high estimated value.</li>
+<li>After many simulations, the <strong>visit counts</strong> give improved move probabilities, better than the network’s raw policy.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (illustrative) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>In a Go position the network’s policy gives move X 5% and move Y 30%. MCTS runs, say, 800 simulations and explores Y often but also tests X. If X turns out to win more often, the visit counts shift (for example X 55%, Y 25%). Those proportions become the training target for the policy, so the network learns that X is better than it first thought.</p>
+</div>
+</blockquote>
+<h3 id="where-does-the-training-data-come-from-and-what-is-the-loss">Where does the training data come from, and what is the loss?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#where-does-the-training-data-come-from-and-what-is-the-loss" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>From <strong>self-play</strong>: the network plus MCTS plays against itself from randomly initialized weights, with no human games or knowledge beyond the rules.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Stored per position</th><th>Trains</th></tr></thead><tbody><tr><td>position s</td><td>the input</td></tr><tr><td>MCTS search probabilities</td><td>policy head (cross-entropy against the predicted policy)</td></tr><tr><td>final result z (+1 win, 0 draw, -1 loss)</td><td>value head (mean-squared error against the predicted value)</td></tr></tbody></table></div>
+<h3 id="what-is-the-knowledge-discovery-loop">What is the knowledge discovery loop?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-is-the-knowledge-discovery-loop" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><code>search (deliberate thinking) finds better moves than the raw network
+  → train the network to match what the search found (update intuition)
+  → a better network guides better search → repeat
+</code></pre>
+<p>Like learning addition, then multiplication, then exponents: each learned skill is a building block for increasingly complex behavior.</p>
+<blockquote class="callout question is-collapsible" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Check yourself: what are the network's two outputs, and which training signal trains each? </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<p>The policy output (move probabilities) is trained with cross-entropy against the MCTS search probabilities; the value output is trained with mean-squared error against the final game result z (+1, 0, -1).</p>
+</div>
+</blockquote>
+<h2 id="deep-reinforcement-learning-from-human-preferences-2017">Deep Reinforcement Learning from Human Preferences (2017)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#deep-reinforcement-learning-from-human-preferences-2017" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="what-problem-motivates-the-paper">What problem motivates the paper?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-problem-motivates-the-paper" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Many goals are hard to specify as a reward, and human feedback as a direct reward is too expensive. Learn a reward from human feedback, then optimize it with ordinary RL.</p>
+</div>
+</blockquote>
+<ul>
+<li><strong>Hard to specify:</strong> for tasks such as scrambling an egg, a hand-designed simple reward is typically optimized without satisfying our actual preferences (the misalignment concern).</li>
+<li><strong>Too expensive:</strong> deep RL needs hundreds or thousands of hours of experience, so feedback must shrink by several orders of magnitude; the paper uses feedback on under 1% of interactions.</li>
+<li><strong>Demonstrations fail</strong> for behaviors humans cannot demonstrate (a robot with a very non-human body), while humans can often recognize good behavior.</li>
+<li><strong>Goals:</strong> handle tasks we can only recognize, work with non-expert teachers, scale to large problems, and be economical with feedback.</li>
+</ul>
+<h3 id="what-three-processes-does-the-method-run">What three processes does the method run?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-three-processes-does-the-method-run" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>#</th><th>Process</th><th>Output</th></tr></thead><tbody><tr><td>1</td><td>the policy acts in the environment; a standard RL algorithm (A2C for Atari, TRPO for robotics) updates it to maximize the predicted reward r̂</td><td>trajectories</td></tr><tr><td>2</td><td>pairs of trajectory segments are selected and sent to a human for comparison</td><td>human comparisons</td></tr><tr><td>3</td><td>the reward model r̂ is fit to the comparisons by supervised learning</td><td>updated reward parameters</td></tr></tbody></table></div>
+<p>They run <strong>asynchronously</strong>: trajectories flow 1 to 2, comparisons 2 to 3, reward-model parameters 3 to 1. The human is outside the inner RL loop; the reward predictor stands in for them.</p>
+<p>Figure 1 flows:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>From to</th><th>What flows</th></tr></thead><tbody><tr><td>environment to RL algorithm and reward predictor</td><td>observation</td></tr><tr><td>RL algorithm to environment</td><td>action</td></tr><tr><td>reward predictor to RL algorithm</td><td>predicted reward</td></tr><tr><td>human to reward predictor</td><td>comparison feedback</td></tr></tbody></table></div>
+<h3 id="what-is-shown-to-the-human-and-what-do-they-answer">What is shown to the human, and what do they answer?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-is-shown-to-the-human-and-what-do-they-answer" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>Two <strong>trajectory segments</strong>, each a short sequence of observations and actions <code>σ = ((o₀,a₀), …, (o_{k−1},a_{k−1}))</code> showing what the agent actually did, presented as 1 to 2 second video clips.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Human response</th><th>Stored as</th></tr></thead><tbody><tr><td>clip 1 preferred</td><td>µ puts all its mass on 1</td></tr><tr><td>clip 2 preferred</td><td>µ puts all its mass on 2</td></tr><tr><td>equally good</td><td>µ is uniform</td></tr><tr><td>cannot compare</td><td>pair dropped</td></tr></tbody></table></div>
+<ul>
+<li>Each judgment is stored as a triple (σ¹, σ², µ) in a database D.</li>
+<li><strong>Comparisons instead of scores:</strong> humans give consistent comparisons far more easily, and reward scales vary.</li>
+<li><strong>Clips instead of single states:</strong> nearly as fast to judge but much more informative per label.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Example (from the paper) </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Nobody wrote a reward for “backflip”. Humans watched pairs of 1 to 2 second clips of the Hopper robot and picked the clip that looked more like a backflip, for example the one where it rotates in the air over the one where it falls over. About 900 comparisons, under an hour of human time, taught it to backflip, land upright, and repeat.</p>
+</div>
+</blockquote>
+<h3 id="how-are-comparisons-turned-into-a-reward-function-eq-1-section-223">How are comparisons turned into a reward function (Eq. 1, Section 2.2.3)?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-are-comparisons-turned-into-a-reward-function-eq-1-section-223" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Sum predicted reward over each clip and model the preference probability as a softmax (Bradley-Terry) of the two sums.</p>
+</div>
+</blockquote>
+<pre><code>R¹ = Σₜ r̂(o¹ₜ, a¹ₜ)        R² = Σₜ r̂(o²ₜ, a²ₜ)
+P̂[σ¹ ≻ σ²] = exp(R¹) / ( exp(R¹) + exp(R²) )  =  sigmoid(R¹ − R²)
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Property</th><th>Why it matters</th></tr></thead><tbody><tr><td>depends only on R¹ − R²</td><td>absolute reward scale is irrelevant</td></tr><tr><td>equal sums give 0.5</td><td>no preference</td></tr><tr><td>larger gap approaches 1</td><td>confident preference</td></tr><tr><td>the two directions sum to 1</td><td>valid probability</td></tr></tbody></table></div>
+<ul>
+<li>This is the <strong>Bradley-Terry model</strong> (Luce-Shepard choice rule), analogous to Elo ratings in chess: a rating difference gives a win probability, and clip rewards play the role of ratings.</li>
+<li><strong>Example:</strong> R¹ = 2.0 and R² = 1.0 give about 0.73. If the human chose clip 1 the loss is -log 0.73 ≈ 0.31; if clip 2, -log 0.27 ≈ 1.31.</li>
+<li><strong>Loss:</strong> cross-entropy between the predictions and the human labels µ.</li>
+<li><strong>Humans err</strong>, so the paper assumes a 10% chance the human answers uniformly at random, keeping predictions away from 0 and 1.</li>
+</ul>
+<blockquote class="callout info" data-callout="info">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Paper detail </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>The full method (Sections 2.2.3 and 2.2.4) fits an <strong>ensemble</strong> of reward predictors trained on bootstrap samples, holds out 1/e of the data for validation with ℓ2 regularization, normalizes the predicted rewards, and chooses which pairs to ask about by the highest <strong>disagreement</strong> between ensemble members. Scale: about 700 queries for the MuJoCo robotics tasks and 5,500 for Atari, with real human feedback taking between 30 minutes and 5 hours.</p>
+</div>
+</blockquote>
+<blockquote class="callout question is-collapsible" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Check yourself: if the network gives R¹ = 0.5 and R² = 1.5, what is the probability that the human prefers clip 1? </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<p><code>sigmoid(0.5 − 1.5) = sigmoid(−1) ≈ 0.27</code>, which is below 0.5 because clip 2 has the higher predicted reward.</p>
+</div>
+</blockquote>
+<h3 id="why-must-feedback-be-gathered-during-training-and-not-once-at-the-start">Why must feedback be gathered during training and not once at the start?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-must-feedback-be-gathered-during-training-and-not-once-at-the-start" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Short answer </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>The agent’s behavior keeps changing, so a reward model trained on early data covers only part of the true reward, and the agent can exploit the gap.</p>
+</div>
+</blockquote>
+<ul>
+<li>The paper’s ablation (Section 3.3): training the reward predictor only on queries gathered at the beginning (“no online queries”) performs poorly because the distribution of states the agent visits changes over time.</li>
+<li><strong>Example (Pong, from the paper):</strong> with offline reward training, the agent sometimes learns to avoid losing points but not to score them, which produces extremely long volleys that repeat the same sequence forever.</li>
+<li>So human feedback needs to be intertwined with RL learning rather than provided statically.</li>
+</ul>
+<hr/>
+<p><em>Sources: <a href="https://arxiv.org/abs/1706.03741" class="external external-link" target="_blank">Deep Reinforcement Learning from Human Preferences<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (Christiano et al., 2017) and <a href="https://arxiv.org/abs/1712.01815" class="external external-link" target="_blank">AlphaZero<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (Silver et al., 2017). The human-preferences method, formulas, and experiment figures were checked against the paper. The fundamentals and AlphaZero sections follow lecture material, and the algorithm summaries (REINFORCE, Q-learning, A2C, TRPO, PPO) are standard formulations written from general knowledge. The worked examples with illustrative numbers are not from the sources.</em></p>
+<h2 id="related-notes">Related Notes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#related-notes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../../machine-learning/reinforcement-learning/" class="internal internal-link alias" data-slug="machine-learning/reinforcement-learning/index">Reinforcement Learning</a> - Agent, environment, and reward basics.</li>
+<li><a href="../../machine-learning/reinforcement-learning/temporal-difference-learning" class="internal internal-link alias" data-slug="machine-learning/reinforcement-learning/temporal-difference-learning">Temporal Difference Learning</a> - Credit assignment and the TD error.</li>
+<li><a href="../../machine-learning/reinforcement-learning/actor-critic-methods" class="internal internal-link alias" data-slug="machine-learning/reinforcement-learning/actor-critic-methods">Actor-Critic Methods</a> - Policy and value methods.</li>
+<li><a href="../../machine-learning/reinforcement-learning/alphazero" class="internal internal-link" data-slug="machine-learning/reinforcement-learning/alphazero">AlphaZero</a> - Self-play and tree search.</li>
+<li><a href="../../machine-learning/reinforcement-learning/deep-reinforcement-learning-from-human-preferences" class="internal internal-link alias" data-slug="machine-learning/reinforcement-learning/deep-reinforcement-learning-from-human-preferences">Deep Reinforcement Learning from Human Preferences</a> - The paper in note form.</li>
+<li><a href="../../natural-language-processing/transformer,-gpt-and-bert-q-and-a" class="internal internal-link alias" data-slug="natural-language-processing/transformer,-gpt-and-bert-q-and-a">Transformer, GPT and BERT Q&amp;A</a> - The companion guide for the language-model papers.</li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc"><button type="button" class="toc-header" aria-controls="toc-149" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#fundamentals" data-for="fundamentals">Fundamentals</a></li><li class="depth-1"><a href="#what-clue-does-each-learning-paradigm-get-from-the-problem" data-for="what-clue-does-each-learning-paradigm-get-from-the-problem">What clue does each learning paradigm get from the problem?</a></li><li class="depth-1"><a href="#what-are-the-ingredients-of-the-rl-framework" data-for="what-are-the-ingredients-of-the-rl-framework">What are the ingredients of the RL framework?</a></li><li class="depth-1"><a href="#what-is-the-temporal-credit-assignment-problem" data-for="what-is-the-temporal-credit-assignment-problem">What is the temporal credit assignment problem?</a></li><li class="depth-1"><a href="#why-not-reinforce-every-move-in-a-won-game" data-for="why-not-reinforce-every-move-in-a-won-game">Why not reinforce every move in a won game?</a></li><li class="depth-1"><a href="#what-does-reinforce-mean-and-how-does-it-relate-to-ordinary-weight-updates" data-for="what-does-reinforce-mean-and-how-does-it-relate-to-ordinary-weight-updates">What does “reinforce” mean, and how does it relate to ordinary weight updates?</a></li><li class="depth-1"><a href="#how-is-the-value-function-defined" data-for="how-is-the-value-function-defined">How is the value function defined?</a></li><li class="depth-1"><a href="#what-did-the-dopamine-experiments-show" data-for="what-did-the-dopamine-experiments-show">What did the dopamine experiments show?</a></li><li class="depth-1"><a href="#policy-vs-value-and-why-combine-them-actor-critic" data-for="policy-vs-value-and-why-combine-them-actor-critic">Policy vs. value, and why combine them (actor-critic)?</a></li><li class="depth-1"><a href="#how-do-reinforce-q-learning-a2c-trpo-and-ppo-differ" data-for="how-do-reinforce-q-learning-a2c-trpo-and-ppo-differ">How do REINFORCE, Q-learning, A2C, TRPO, and PPO differ?</a></li><li class="depth-0"><a href="#alphazero" data-for="alphazero">AlphaZero</a></li><li class="depth-1"><a href="#how-does-alphazero-search-a-game-tree-too-large-to-enumerate" data-for="how-does-alphazero-search-a-game-tree-too-large-to-enumerate">How does AlphaZero search a game tree too large to enumerate?</a></li><li class="depth-1"><a href="#where-does-the-training-data-come-from-and-what-is-the-loss" data-for="where-does-the-training-data-come-from-and-what-is-the-loss">Where does the training data come from, and what is the loss?</a></li><li class="depth-1"><a href="#what-is-the-knowledge-discovery-loop" data-for="what-is-the-knowledge-discovery-loop">What is the knowledge discovery loop?</a></li><li class="depth-0"><a href="#deep-reinforcement-learning-from-human-preferences-2017" data-for="deep-reinforcement-learning-from-human-preferences-2017">Deep Reinforcement Learning from Human Preferences (2017)</a></li><li class="depth-1"><a href="#what-problem-motivates-the-paper" data-for="what-problem-motivates-the-paper">What problem motivates the paper?</a></li><li class="depth-1"><a href="#what-three-processes-does-the-method-run" data-for="what-three-processes-does-the-method-run">What three processes does the method run?</a></li><li class="depth-1"><a href="#what-is-shown-to-the-human-and-what-do-they-answer" data-for="what-is-shown-to-the-human-and-what-do-they-answer">What is shown to the human, and what do they answer?</a></li><li class="depth-1"><a href="#how-are-comparisons-turned-into-a-reward-function-eq-1-section-223" data-for="how-are-comparisons-turned-into-a-reward-function-eq-1-section-223">How are comparisons turned into a reward function (Eq. 1, Section 2.2.3)?</a></li><li class="depth-1"><a href="#why-must-feedback-be-gathered-during-training-and-not-once-at-the-start" data-for="why-must-feedback-be-gathered-during-training-and-not-once-at-the-start">Why must feedback be gathered during training and not once at the start?</a></li><li class="depth-0"><a href="#related-notes" data-for="related-notes">Related Notes</a></li><li class="overflow-end"></li></ul></div></div><footer class="harbor-footer"><nav class="harbor-footer-links" aria-label="Social"><a href="https://www.linkedin.com/in/engindenizdogu/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/engindenizdogu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://x.com/denizdou" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:e.denizdogu@gmail.com">Email</a></nav><a class="harbor-top-button" href="#quartz-root" data-no-popover="true">Back to top <span aria-hidden="true">↑</span></a></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-474558e9.js" type="module" data-persist="true"></script></html>

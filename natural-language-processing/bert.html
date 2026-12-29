@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>BERT | Deniz Dogu</title><meta charset="utf-8"/><link rel="preload" href="../index-29320cad.css" as="style"/><link rel="preload" href="../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&amp;family=Manrope:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Deniz Dogu"/><meta property="og:title" content="BERT | Deniz Dogu"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="BERT | Deniz Dogu"/><meta name="twitter:description" content="BERT (Bidirectional Encoder Representations from Transformers) pre-trains a deep, bidirectional Transformer encoder on unlabeled text, then fine-tunes the whole model on each downstream task with just one added output layer."/><meta property="og:description" content="BERT (Bidirectional Encoder Representations from Transformers) pre-trains a deep, bidirectional Transformer encoder on unlabeled text, then fine-tunes the whole model on each downstream task with just one added output layer."/><meta property="og:image:alt" content="BERT (Bidirectional Encoder Representations from Transformers) pre-trains a deep, bidirectional Transformer encoder on unlabeled text, then fine-tunes the whole model on each downstream task with just one added output layer."/><meta property="twitter:domain" content="denizdogu.me"/><meta property="og:url" content="https://denizdogu.me/natural-language-processing/bert"/><meta property="twitter:url" content="https://denizdogu.me/natural-language-processing/bert"/><link rel="canonical" href="https://denizdogu.me/natural-language-processing/bert"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="BERT (Bidirectional Encoder Representations from Transformers) pre-trains a deep, bidirectional Transformer encoder on unlabeled text, then fine-tunes the whole model on each downstream task with just one added output layer."/><meta name="generator" content="Quartz"/><link href="../index-29320cad.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-7f220492.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-5355ef26.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-3211082a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree%3Awght%40500%3B600%3B700&amp;family=Manrope%3Aital%2Cwght%400%2C400%3B0%2C500%3B0%2C600%3B0%2C700%3B1%2C400%3B1%2C500%3B1%2C600%3B1%2C700&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://denizdogu.me/natural-language-processing/bert-og-image.webp"/><meta property="og:image:url" content="https://denizdogu.me/natural-language-processing/bert-og-image.webp"/><meta name="twitter:image" content="https://denizdogu.me/natural-language-processing/bert-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="natural-language-processing/bert" data-basepath><div id="quartz-root" class="page" data-frame="harbor"><div id="quartz-body"><div class="harbor-topbar"><div class="harbor-topbar-inner"><a class="harbor-brand" href="..">Deniz Dogu</a><nav class="harbor-nav" aria-label="Primary"><a href="../">Home</a><a href="../experience">Experience</a><a href="../portfolio/">Portfolio</a><a href="../toc">Knowledge Base</a></nav><div class="harbor-actions"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div></div><div class="left sidebar"><div class="mobile-only"><div class="spacer"></div></div><div class="explorer nav-files-container" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-189" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-189" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../natural-language-processing/">Natural Language Processing</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>BERT</a></div></nav><h1 class="article-title">BERT</h1><p show-comma="true" class="content-meta"><time datetime="2026-11-06T18:53:33.000Z">Nov 06, 2026</time><span>7 min read</span></p><ul class="tags"><li><a href="../tags/nlp" class="internal tag-link">nlp</a></li><li><a href="../tags/transformers" class="internal tag-link">transformers</a></li><li><a href="../tags/pretraining" class="internal tag-link">pretraining</a></li><li><a href="../tags/bert" class="internal tag-link">bert</a></li><li><a href="../tags/language-models" class="internal tag-link">language-models</a></li><li><a href="../tags/auto-captured" class="internal tag-link">auto-captured</a></li></ul></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><p>BERT (Bidirectional Encoder Representations from Transformers) pre-trains a deep, bidirectional Transformer <strong>encoder</strong> on unlabeled text, then fine-tunes the whole model on each downstream task with just one added output layer. Every layer conditions on left and right context at once, which earlier pre-trained models did not do.</p>
+<h2 id="why-bidirectional">Why Bidirectional<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-bidirectional" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>A word’s meaning often depends on the context after it as well as before it. In “The bank approved my loan”, a left-to-right model has seen only “The” when it builds the representation of “bank”. The BERT paper argues that one-directional restrictions are sub-optimal for sentence-level tasks and harmful for token-level tasks such as question answering, where context from both directions is crucial.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Model</th><th>Directionality</th></tr></thead><tbody><tr><td>OpenAI GPT</td><td>Left-to-right only: each token attends only to earlier tokens</td></tr><tr><td>ELMo</td><td>Two independently trained LSTMs (left-to-right and right-to-left) whose outputs are concatenated, so only <strong>shallowly</strong> bidirectional</td></tr><tr><td>BERT</td><td>Jointly conditions on both sides in <strong>all layers</strong> (deeply bidirectional)</td></tr></tbody></table></div>
+<h2 id="architecture">Architecture<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#architecture" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>BERT is a multi-layer bidirectional Transformer <strong>encoder</strong>, almost identical to the original implementation described in <a href="../natural-language-processing/attention--and--transformers" class="internal internal-link alias" data-slug="natural-language-processing/attention--and--transformers">Attention &amp; Transformers</a>. There is no decoder and no cross-attention, and the self-attention is unmasked.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Model</th><th>Layers <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></th><th>Hidden size <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span></th><th>Heads <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></th><th>Parameters</th></tr></thead><tbody><tr><td>BERT-BASE</td><td>12</td><td>768</td><td>12</td><td>110M</td></tr><tr><td>BERT-LARGE</td><td>24</td><td>1024</td><td>16</td><td>340M</td></tr></tbody></table></div>
+<p>The feed-forward size is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span> (3072 and 4096). BERT-BASE was sized to match OpenAI GPT (<a href="../natural-language-processing/gpt-1" class="internal internal-link" data-slug="natural-language-processing/gpt-1">GPT-1</a>) for a fair comparison; the critical difference is that BERT’s self-attention is bidirectional while GPT’s is restricted to the left.</p>
+<p><strong>Why only an encoder?</strong> A decoder’s causal mask exists so text can be generated one token at a time, and its cross-attention exists to read a separate source sequence. BERT needs neither. Its training task (masked language modeling) needs both sides of the context, and its outputs are one vector per input token that a small head turns into a label, tag, or answer span. The cost is that BERT cannot generate text naturally.</p>
+<h2 id="input-representation">Input Representation<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#input-representation" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>One token sequence can hold a single sentence or a sentence pair:</p>
+<pre><code>[CLS] my dog is cute [SEP] he likes play ##ing [SEP]
+</code></pre>
+<ul>
+<li><strong>WordPiece</strong> tokenization with a 30,000-token vocabulary (rare words split into pieces, as in <code>play ##ing</code>). See <a href="../natural-language-processing/tokenization" class="internal internal-link" data-slug="natural-language-processing/tokenization">Tokenization</a>.</li>
+<li><strong><code>[CLS]</code></strong> is the first token of every sequence. Its final hidden state is the aggregate representation used for classification and for next sentence prediction.</li>
+<li><strong><code>[SEP]</code></strong> separates the two sentences and ends each one.</li>
+<li><strong><code>[MASK]</code></strong> replaces tokens selected for masked language modeling (pre-training only).</li>
+<li>A token’s input is the <strong>sum of three embeddings</strong>: the token embedding, a <strong>segment</strong> embedding (sentence A or B), and a <strong>position</strong> embedding.</li>
+</ul>
+<p>The appendix says the last 10% of pre-training steps use sequences of length 512 “to learn the positional embeddings”, so BERT’s position embeddings are learned parameters (maximum length 512), not the fixed sinusoids of the original Transformer. The paper does not state this explicitly in the main text; it is inferred from the appendix.</p>
+<h2 id="pre-training-task-1-masked-language-modeling">Pre-Training Task 1: Masked Language Modeling<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#pre-training-task-1-masked-language-modeling" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>A standard language model can only be trained left-to-right or right-to-left, because with both-sided context in a multi-layer model each word could indirectly “see itself” and the prediction becomes trivial. BERT instead hides tokens and predicts them from both sides (a Cloze task).</p>
+<ol>
+<li>Select <strong>15%</strong> of all WordPiece tokens in each sequence at random.</li>
+<li>Replace each selected token as follows:</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Replacement</th><th>Probability</th><th>Example (the 4th token of “my dog is hairy” is chosen)</th></tr></thead><tbody><tr><td><code>[MASK]</code> token</td><td>80%</td><td>my dog is [MASK]</td></tr><tr><td>Random word</td><td>10%</td><td>my dog is apple</td></tr><tr><td>Unchanged</td><td>10%</td><td>my dog is hairy</td></tr></tbody></table></div>
+<ol start="3">
+<li>The final hidden vector at each selected position goes through a softmax over the vocabulary and is trained with <strong>cross-entropy</strong> against the original token.</li>
+<li>The loss is computed <strong>only at the selected positions</strong>. The other 85% of tokens are visible context with no prediction target.</li>
+</ol>
+<p><strong>The mismatch.</strong> <code>[MASK]</code> appears in pre-training but never at fine-tuning time. Using random or unchanged tokens for 20% of the selected positions means the model cannot tell which tokens it must predict or which were replaced, so it must keep a good contextual representation of every input token. Random replacement affects only 10% of 15% = 1.5% of tokens, which does not seem to harm language understanding.</p>
+<p><strong>Cost.</strong> Because only about 15% of positions give a prediction per sequence, masked LM may need more pre-training steps than a left-to-right model, which predicts at every position.</p>
+<h2 id="pre-training-task-2-next-sentence-prediction">Pre-Training Task 2: Next Sentence Prediction<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#pre-training-task-2-next-sentence-prediction" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Tasks such as question answering and natural language inference depend on the relationship between two sentences, which language modeling does not directly capture. For each example, 50% of the time sentence B really follows A (label <code>IsNext</code>) and 50% of the time it is a random sentence from the corpus (<code>NotNext</code>). The <code>[CLS]</code> vector predicts the label; the final model reaches 97 to 98% accuracy on this task. Unlike earlier work that transferred only sentence embeddings, BERT transfers all parameters. The <code>[CLS]</code> vector is not a meaningful sentence representation without fine-tuning, since it was trained only for this task.</p>
+<p><strong>Total pre-training loss</strong> is the sum of the mean masked-LM likelihood and the mean NSP likelihood:</p>
+<pre><code>L_pretrain = L_MLM + L_NSP
+</code></pre>
+<h2 id="pre-training-data-and-scale">Pre-Training Data and Scale<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#pre-training-data-and-scale" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><strong>Data:</strong> BooksCorpus (800M words) and English Wikipedia (2,500M words, text passages only). A <strong>document-level</strong> corpus is critical, because a shuffled sentence-level corpus would not provide long contiguous sequences.</li>
+<li><strong>Procedure:</strong> batches of 256 sequences of up to 512 tokens, 1,000,000 steps (about 40 epochs over the 3.3 billion words), Adam with learning rate 1e-4, dropout 0.1, GELU activation. Sequence length 128 for 90% of the steps, then 512 for the final 10%, because attention cost grows with the square of the length.</li>
+<li><strong>Compute:</strong> about 4 days on 4 Cloud TPUs (16 chips) for BERT-BASE and on 16 Cloud TPUs (64 chips) for BERT-LARGE.</li>
+</ul>
+<h2 id="fine-tuning">Fine-Tuning<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#fine-tuning" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Plug the task’s inputs and outputs into BERT and fine-tune <strong>all</strong> parameters end to end. Fine-tuning is relatively cheap: the paper’s results can be replicated in at most about an hour on a single Cloud TPU, or a few hours on a GPU. Each task gets its own fine-tuned model, all initialized from the same pre-trained weights.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Task type</th><th>Input</th><th>Output used</th><th>Loss</th></tr></thead><tbody><tr><td>Classification (sentiment)</td><td><code>[CLS] text [SEP]</code></td><td><code>[CLS]</code> vector</td><td>standard classification loss, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">softmax</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></td></tr><tr><td>Sentence-pair (entailment, paraphrase)</td><td><code>[CLS] A [SEP] B [SEP]</code></td><td><code>[CLS]</code> vector</td><td>same</td></tr><tr><td>Question answering</td><td><code>[CLS] question [SEP] passage [SEP]</code></td><td>each passage token’s vector, scored against a start vector and an end vector</td><td>sum of log-likelihoods of the correct start and end positions</td></tr><tr><td>Sequence tagging (NER)</td><td><code>[CLS] text [SEP]</code></td><td>each token’s vector</td><td>per-token classification</td></tr></tbody></table></div>
+<p>Encoding a concatenated pair with self-attention effectively includes bidirectional cross attention between the two sentences, which unifies the two stages (encode separately, then cross-attend) used by earlier approaches.</p>
+<h2 id="results">Results<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#results" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>New state of the art on eleven NLP tasks at release: GLUE score 80.5% (7.7 points absolute improvement), MultiNLI accuracy 86.7% (4.6), SQuAD v1.1 test F1 93.2 (1.5), and SQuAD v2.0 test F1 83.1 (5.1).</p>
+<h2 id="bert-vs-gpt-style-pre-training">BERT vs. GPT-Style Pre-Training<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#bert-vs-gpt-style-pre-training" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>BERT</th><th>GPT-style</th></tr></thead><tbody><tr><td>Architecture</td><td>Encoder</td><td>Decoder</td></tr><tr><td>Attention</td><td>Bidirectional</td><td>Causal mask</td></tr><tr><td>Objective</td><td>Masked LM (plus NSP)</td><td>Next-token prediction</td></tr><tr><td>Predictions per sequence</td><td>About 15% of positions</td><td>Every position</td></tr><tr><td>Train/use match</td><td>Mismatch (<code>[MASK]</code>)</td><td>Match</td></tr><tr><td>Generates text</td><td>Not naturally</td><td>Natively</td></tr><tr><td>Typical uses</td><td>Classification, tagging, QA, embeddings, ranking</td><td>Generation, dialogue, in-context learning</td></tr></tbody></table></div>
+<p>Decoder-style models became the basis of modern <a href="../natural-language-processing/large-language-models" class="internal internal-link alias" data-slug="natural-language-processing/large-language-models">Large Language Models</a> because every token is a training signal, generation is the training task, and one prompted model can serve many tasks. Encoders remain common for embeddings, retrieval, and cheap high-volume classification.</p>
+<p><em>Source: <a href="https://arxiv.org/abs/1810.04805" class="external external-link" target="_blank">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (Devlin et al., 2018). The architecture, objectives, data, and results were checked against Sections 1 to 4 and Appendix A of the paper. The comparison with GPT-style models is general knowledge, not from the paper.</em></p>
+<h2 id="related-notes">Related Notes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#related-notes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../natural-language-processing/attention--and--transformers" class="internal internal-link alias" data-slug="natural-language-processing/attention--and--transformers">Attention &amp; Transformers</a> - The Transformer encoder that BERT stacks.</li>
+<li><a href="../natural-language-processing/gpt-1" class="internal internal-link" data-slug="natural-language-processing/gpt-1">GPT-1</a> - The left-to-right pre-train and fine-tune counterpart.</li>
+<li><a href="../natural-language-processing/tokenization" class="internal internal-link" data-slug="natural-language-processing/tokenization">Tokenization</a> - WordPiece and other subword schemes.</li>
+<li><a href="../natural-language-processing/large-language-models" class="internal internal-link alias" data-slug="natural-language-processing/large-language-models">Large Language Models</a> - Decoder-style models built on the same architecture.</li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc"><button type="button" class="toc-header" aria-controls="toc-155" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#why-bidirectional" data-for="why-bidirectional">Why Bidirectional</a></li><li class="depth-0"><a href="#architecture" data-for="architecture">Architecture</a></li><li class="depth-0"><a href="#input-representation" data-for="input-representation">Input Representation</a></li><li class="depth-0"><a href="#pre-training-task-1-masked-language-modeling" data-for="pre-training-task-1-masked-language-modeling">Pre-Training Task 1: Masked Language Modeling</a></li><li class="depth-0"><a href="#pre-training-task-2-next-sentence-prediction" data-for="pre-training-task-2-next-sentence-prediction">Pre-Training Task 2: Next Sentence Prediction</a></li><li class="depth-0"><a href="#pre-training-data-and-scale" data-for="pre-training-data-and-scale">Pre-Training Data and Scale</a></li><li class="depth-0"><a href="#fine-tuning" data-for="fine-tuning">Fine-Tuning</a></li><li class="depth-0"><a href="#results" data-for="results">Results</a></li><li class="depth-0"><a href="#bert-vs-gpt-style-pre-training" data-for="bert-vs-gpt-style-pre-training">BERT vs. GPT-Style Pre-Training</a></li><li class="depth-0"><a href="#related-notes" data-for="related-notes">Related Notes</a></li><li class="overflow-end"></li></ul></div></div><footer class="harbor-footer"><nav class="harbor-footer-links" aria-label="Social"><a href="https://www.linkedin.com/in/engindenizdogu/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/engindenizdogu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://x.com/denizdou" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:e.denizdogu@gmail.com">Email</a></nav><a class="harbor-top-button" href="#quartz-root" data-no-popover="true">Back to top <span aria-hidden="true">↑</span></a></footer></div></div></body><script src="../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../postscript-474558e9.js" type="module" data-persist="true"></script></html>
